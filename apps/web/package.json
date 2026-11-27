@@ -1,0 +1,50 @@
+{
+  "name": "@ai-marketing-os/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@ai-marketing-os/ai": "workspace:*",
+    "@ai-marketing-os/db": "workspace:*",
+    "@ai-marketing-os/domain": "workspace:*",
+    "@next-auth/prisma-adapter": "^1.0.7",
+    "@prisma/client": "^6.6.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "bcryptjs": "^3.0.2",
+    "bullmq": "^5.34.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "ioredis": "5.11.1",
+    "lucide-react": "^0.475.0",
+    "next": "^15.5.29",
+    "next-auth": "^4.24.0",
+    "nodemailer": "^10.1.4",
+    "pdf-parse": "1.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.473",
+    "@remotion/player": "4.0.473",
+    "tailwind-merge": "^3.0.0",
+    "tailwindcss": "^4.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@remotion/bundler": "4.0.473",
+    "@remotion/cli": "4.0.473",
+    "@remotion/google-fonts": "4.0.473",
+    "@remotion/renderer": "4.0.473",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.0",
+    "typescript": "^5.8.0"
+  }
+}

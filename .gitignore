@@ -1,0 +1,111 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+.next-dev/
+dist/
+out/
+*.tsbuildinfo
+.turbo/
+
+# Environment / secrets
+.env
+.env.local
+
+# OAuth origin-change marker written by apps/web/src/lib/oauth-boot.ts
+.oauth-origin
+
+# Dev logs & runtime artifacts
+*.log
+.web-dev.log
+.web-dev-err.log
+dev-run.log
+dev-run-err.log
+
+# Local tooling scratch (playwright mcp, knowledge graph cache)
+.playwright-mcp/
+graphify-out/
+storage/
+
+# Collected unused / generated files (safe to delete)
+unnecessary-files/
+# ai-loop kill switch (never commit)
+.ai-loop/KILL
+
+# Embedded Python runtimes (thousands of vendored files, per-machine)
+apps/web/Python/
+apps/worker/Python/
+
+# Regenerable QA sweep output
+apps/web/button-audit-report.json
+apps/web/full-qa-sweep.json
+apps/web/full-qa-sweep.md
+apps/web/full-qa-sweep.mjs
+
+# Throwaway probe / scratch scripts
+apps/web/scripts/enqueue-probe.mts
+scripts/tmp-org-emptiness.cjs
+probe.tmp.cjs
+*.tmp.cjs
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# Generated combined documentation (regenerable from docs/ via marked + Playwright)
+docs/AI-Marketing-OS-Documentation.html
+docs/AI-Marketing-OS-Documentation.pdf
+
+
+.neon
+
+# Netlify generated deploy output (built by @netlify/plugin-nextjs, never commit)
+.netlify/
+apps/web/.netlify/
+
+# ─── QA run artifacts ───────────────────────────────────────────────────────
+# Screenshots / iteration evidence / sweep JSON are regenerable and huge (~25MB).
+# Keep the tracked control files (.qa/state.json, config.json, schema.md,
+# test-plan.md, SETUP_BLOCKERS.md) and the .gitkeep placeholders.
+.qa/evidence/*
+!.qa/evidence/.gitkeep
+.qa/iterations/*
+!.qa/iterations/.gitkeep
+.qa/logs/*
+!.qa/logs/.gitkeep
+.qa/*.json
+!.qa/state.json
+!.qa/config.json
+.qa/*.md
+!.qa/test-plan.md
+!.qa/schema.md
+!.qa/SETUP_BLOCKERS.md
+.qa/report.md
+# Live audit evidence (screenshots + JSON + report) is regenerable and large.
+.qa/audit/
+
+# ─── Local scratch / secrets ────────────────────────────────────────────────
+# curl cookie jars contain live CSRF/session tokens
+cookies.txt
+cookies2.txt
+*.cookies.txt
+
+# ad-hoc DB/org inspection scripts written at the repo root
+/check-db.ts
+/check-orgs.js
+/packages/db/check-*.ts
+
+# manual API probe payloads
+/test-rule.json
+/test-trigger.json
+/test-workflow.json
+
+# local file backups created by the QA editor
+/backups/
+
+# Per-machine secrets referenced by opencode.json
+.opencode/secrets/
+
+# Real production env (may contain live secrets) - tracked only as .env.production.example
+.env.production

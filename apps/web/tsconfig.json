@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // NOTE: no `baseUrl` on purpose. With `baseUrl: "."`, Turbopack resolves
+    // the bare specifier "remotion" (the npm package) against the project
+    // root first and lands on ./remotion/index.ts (the local compositions
+    // entry, which exports nothing) instead of node_modules — breaking every
+    // production build with "Export AbsoluteFill doesn't exist". tsc/Node
+    // resolve node_modules first, which is why typecheck stayed green while
+    // the build failed. `@/*` paths below work without baseUrl (TS ≥4.1).
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    "next.config.ts",
+    ".next-dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "remotion",
+    "out"
+  ]
+}

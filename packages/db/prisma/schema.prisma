@@ -1,0 +1,3837 @@
+// AI Marketing OS — Prisma schema
+// Hierarchy: User → Organization (the workspace). Every tenant-scoped entity has organizationId.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── NextAuth models ───────────────────────────────────────────────────────────
+
+/// Account-wide role. Deliberately separate from `OrganizationRole`: this is
+/// "who are you in the product", not "what can you do in this workspace".
+/// A MEMBER of the owner's workspace is still only USER here.
+///
+/// SUPERADMIN is the one role that reaches outside a single tenant — it is what
+/// `prisma/admin-seed.ts` grants. It is granted by the seed script from env
+/// vars and is never self-service, never assignable through any API route, and
+/// never inferred from a request, so there is no request path that can escalate
+/// to it.
+enum UserRole {
+  USER
+  OWNER
+  ADMIN
+  MEMBER
+  SUPERADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  /// bcrypt hash of the password, for the credentials sign-in path.
+  /// Null for an account that only ever signed in with Google — those users
+  /// have no password and must keep working when this is null. Never selected
+  /// into an API response; `selectPasswordHash` exists so it cannot be leaked by
+  /// an accidental `include`/`findUnique` that spreads the whole row.
+  passwordHash  String?
+  role          UserRole  @default(USER)
+  /// Set when an account is suspended. A suspended user keeps their row (and
+  /// their workspaces) but cannot sign in; `authorize` rejects them and the
+  /// session callback drops any live session they still hold.
+  suspendedAt   DateTime?
+  lastLoginAt   DateTime?
+  /// Server-side session revocation.
+  ///
+  /// Sessions are JWTs, so clearing the cookie on sign-out is not enough — a
+  /// copied cookie would keep working for the rest of its 30-day life. This
+  /// column is the cutoff: any session issued BEFORE this instant is treated as
+  /// signed out by the `session` callback in `@/lib/auth`, which already reads
+  /// the User row on every request. Sign-out and account suspension both bump
+  /// it, which is what makes "logged out" mean logged out server-side.
+  ///
+  /// NULL means "no cutoff" rather than a default of `now()`, because `now()`
+  /// would be a cutoff in the past relative to the session issued in the same
+  /// clock tick and would reject a brand-new, legitimate sign-in.
+  sessionsValidAfter DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+accounts          Account[]
+  sessions          Session[]
+  organizations     UserOrganization[]
+  comments             Comment[]
+  tasksCreated         CollaborationTask[]  @relation("TaskCreatedBy")
+  tasksAssigned        CollaborationTask[]  @relation("TaskAssignee")
+  approvalRequestsRequested ApprovalRequest[] @relation("ApprovalRequestRequestedBy")
+  approvalRequestsReviewed  ApprovalRequest[] @relation("ApprovalRequestReviewedBy")
+  activityLogs         ActivityLog[]
+  entityVersions       EntityVersion[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Short-lived password-reset code (6 digits, emailed).
+///
+/// Only the SHA-256 hash is stored — a read of this table must never reveal a
+/// usable code. One row per request; verification checks the latest unexpired,
+/// unused row for the email, with a small attempt cap so 1M possibilities
+/// cannot be brute-forced within the 10-minute window.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  email     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int       @default(0)
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+  @@index([expiresAt])
+}
+
+// ─── Organization (workspace) ─────────────────────────────────────────────────
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  logoUrl   String?
+  /** Workspace preferences (Settings page: locale, currency, alerts, brand defaults…). */
+  settings  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users              UserOrganization[]
+  onboardingSessions OnboardingSession[]
+  businessBrain      BusinessBrain?
+  products           Product[]
+  services           Service[]
+  audiences          Audience[]
+  brands             Brand[]
+  competitors        Competitor[]
+  competitorSnapshots CompetitorSnapshot[]
+  marketingHistory   MarketingHistory[]
+  audits             MarketingAudit[]
+  reports            MarketReport[]
+  personas           CustomerPersona[]
+  positionings       Positioning[]
+  brandNameIdeas     BrandNameIdea[]
+  brandBooks         BrandBook[]
+  strategies         MarketingStrategy[]
+  calendars          ContentCalendar[]
+  contentAssets      ContentAsset[]
+  contentBatches     ContentBatch[]
+  productImages      ProductImage[]
+  mediaAssets        MediaAsset[]
+videoProjects      VideoProject[]
+  sourceVideos       SourceVideo[]
+completeness       BusinessBrainCompleteness[]
+  repurposes         RepurposeProject[]
+  socialAccounts     SocialAccount[]
+  pendingSocialConnections PendingSocialConnection[]
+  socialWarmupTasks  SocialWarmupTask[]
+  publishTargets     PublishTarget[]
+  campaigns          Campaign[]
+  adsRecommendations AdsRecommendation[]
+  adsLaunches        AdsLaunch[]
+  postAnalytics      PostAnalytics[]
+  trends             Trend[]
+  leads              Lead[]
+  knowledgeDocuments KnowledgeDocument[]
+  journeys           CustomerJourney[]
+  experiments        Experiment[]
+  inboxMessages      InboxMessage[]
+  automationRules    AutomationRule[]
+  automationRuns     AutomationRun[]
+  automationSchedules AutomationSchedule[]
+  workflows          Workflow[]
+  workflowRuns       WorkflowRun[]
+  alerts             Alert[]
+  suggestedReplies   SuggestedReply[]
+  adAccounts         AdAccount[]
+  adCreatives        AdCreative[]
+  audienceSegments   AudienceSegment[]
+  adBudgetRecommendations AdBudgetRecommendation[]
+  adCampaigns        AdCampaign[]
+  adCampaignDaily    AdCampaignDaily[]
+  adHooks            AdHook[]
+  winningCreatives   WinningCreative[]
+  adAnalystReports   AdAnalystReport[]
+  conversionEvents   ConversionEvent[]
+  customers          Customer[]
+  deals              Deal[]
+  revenue            Revenue[]
+  learnings          MarketingLearning[]
+  memories           MarketingMemory[]
+  recommendations    Recommendation[]
+  autopilotConfigs   AutopilotConfig[]
+  marketingRules     MarketingRule[]
+  approvalRequests   ApprovalRequest[]
+  collaborationTasks CollaborationTask[]
+  comments           Comment[]
+  activityLogs       ActivityLog[]
+  entityVersions     EntityVersion[]
+  offerRecommendations OfferRecommendation[]
+  pricingSimulations    PricingSimulation[]
+  marketingHealthSnapshots MarketingHealthSnapshot[]
+  evidence            Evidence[]
+  planAssumptions     PlanAssumption[]
+  funnelFacts         FunnelFact[]
+  customerCohorts     CustomerCohort[]
+  agentCalibrations   AgentCalibration[]
+  shareTokens         ShareToken[]
+  shareViews          ShareView[]
+  landingPages        LandingPage[]
+  campaignLearnings   CampaignLearning[]
+  subscription        Subscription?
+  askConversations    AskConversation[]
+  creditWallet        AiCreditWallet?
+  creditLedger        AiCreditLedger[]
+
+  @@index([slug])
+}
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model UserOrganization {
+  id             String           @id @default(cuid())
+  userId         String
+  organizationId String
+  role           OrganizationRole @default(MEMBER)
+  createdAt      DateTime         @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+}
+
+// ─── Onboarding ────────────────────────────────────────────────────────────────
+
+enum OnboardingStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+model OnboardingSession {
+  id             String           @id @default(cuid())
+  organizationId String           @unique
+  status         OnboardingStatus @default(IN_PROGRESS)
+  currentStep    Int              @default(0)
+  completedSteps Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+// ─── Business Brain (Known Facts store) ───────────────────────────────────────
+
+enum BusinessModel {
+  B2B
+  B2C
+  B2B2C
+}
+
+enum PresenceType {
+  ONLINE
+  PHYSICAL
+  BOTH
+}
+
+enum PrimaryGoal {
+  MORE_SALES
+  MORE_LEADS
+  BRAND_AWARENESS
+  WEBSITE_TRAFFIC
+  FOLLOWERS
+  APP_DOWNLOADS
+  STORE_VISITS
+  BOOKINGS
+  WHATSAPP_CONVERSATIONS
+  EMAIL_SUBSCRIBERS
+  REPEAT_CUSTOMERS
+}
+
+enum MarketingHistoryType {
+  CAMPAIGN
+  AD
+  CONTENT
+  EMAIL
+}
+
+enum ReportType {
+  MARKET
+  COMPETITOR
+  CUSTOMER
+  TREND
+  SEO
+  WEEKLY
+}
+
+enum ReportStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum PersonaStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum PositioningStatus {
+  DRAFT
+  APPROVED
+  SUPERSEDED
+}
+
+// Shared lifecycle for user-approved AI artifacts (brand names, brand books).
+enum ApprovalStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  SUPERSEDED
+}
+
+model BusinessBrain {
+  id                     String        @id @default(cuid())
+  organizationId         String        @unique
+  businessName           String
+  industry               String
+  country                String
+  city                   String
+  websiteUrl             String?
+  businessDescription    String?
+  productsServices       Json?
+  pricingModel           Json?
+  contactInfo            Json?
+  interviewFacts         Json?
+  currency               String?
+  businessSize           String?
+  employeeCount          Int?
+  businessModel          BusinessModel?
+  presenceType           PresenceType?
+  primaryGoal            PrimaryGoal?
+  primaryGoalDescription String?
+  secondaryGoal          String?
+  onboardingCompletedAt  DateTime?
+  interviewSkippedAt    DateTime?
+  // Per-section work mode: { products: "ai"|"manual", services, audiences,
+  // brand, competitors, history, knowledge }. "ai" = AI drafts/handles it,
+  // "manual" = the user adds everything themselves.
+  aiAssist             Json?
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  organization     Organization                 @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  products         Product[]
+  services         Service[]
+  audiences        Audience[]
+  brands           Brand[]
+  competitors      Competitor[]
+  competitorSnapshots CompetitorSnapshot[]
+  marketingHistory MarketingHistory[]
+  audits           MarketingAudit[]
+  reports          MarketReport[]
+  personas         CustomerPersona[]
+  positionings     Positioning[]
+  brandNameIdeas     BrandNameIdea[]
+  brandBooks         BrandBook[]
+  strategies         MarketingStrategy[]
+  calendars          ContentCalendar[]
+  contentAssets      ContentAsset[]
+  contentBatches     ContentBatch[]
+  productImages      ProductImage[]
+  mediaAssets        MediaAsset[]
+videoProjects      VideoProject[]
+  sourceVideos       SourceVideo[]
+  completeness       BusinessBrainCompleteness?
+  repurposes         RepurposeProject[]
+socialAccounts     SocialAccount[]
+  pendingSocialConnections PendingSocialConnection[]
+  socialWarmupTasks  SocialWarmupTask[]
+  publishTargets     PublishTarget[]
+  campaigns          Campaign[]
+  adsRecommendations AdsRecommendation[]
+  adsLaunches        AdsLaunch[]
+  postAnalytics      PostAnalytics[]
+  trends             Trend[]
+  leads              Lead[]
+  knowledgeDocuments KnowledgeDocument[]
+  journeys           CustomerJourney[]
+  experiments        Experiment[]
+  inboxMessages      InboxMessage[]
+  automationRules    AutomationRule[]
+  automationSchedules AutomationSchedule[]
+  workflows          Workflow[]
+  workflowRuns       WorkflowRun[]
+  alerts             Alert[]
+  suggestedReplies   SuggestedReply[]
+  adAccounts         AdAccount[]
+  adCreatives        AdCreative[]
+  audienceSegments   AudienceSegment[]
+  adBudgetRecommendations AdBudgetRecommendation[]
+  adCampaigns        AdCampaign[]
+  adCampaignDaily    AdCampaignDaily[]
+  adHooks            AdHook[]
+  winningCreatives   WinningCreative[]
+  adAnalystReports   AdAnalystReport[]
+  conversionEvents   ConversionEvent[]
+  customers          Customer[]
+  deals              Deal[]
+  revenue            Revenue[]
+  learnings          MarketingLearning[]
+  campaignLearnings  CampaignLearning[]
+  memories           MarketingMemory[]
+  recommendations    Recommendation[]
+  autopilotConfigs   AutopilotConfig[]
+  marketingRules     MarketingRule[]
+  approvalRequests   ApprovalRequest[]
+  collaborationTasks CollaborationTask[]
+  comments           Comment[]
+  activityLogs       ActivityLog[]
+  entityVersions     EntityVersion[]
+  offerRecommendations OfferRecommendation[]
+  pricingSimulations    PricingSimulation[]
+  marketingHealthSnapshots MarketingHealthSnapshot[]
+  planAssumptions     PlanAssumption[]
+  landingPages        LandingPage[]
+}
+// ─── Product (CRUD-able) ───────────────────────────────────────────────────────
+
+model Product {
+  id             String   @id @default(cuid())
+  organizationId String
+  businessBrainId String
+
+  name            String
+  description     String?
+  price           Decimal?
+  cost            Decimal?
+  margin          Decimal?
+  features        Json?
+  benefits        Json?
+  targetCustomer  String?
+  images          Json?
+  videos          Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Service (CRUD-able) ───────────────────────────────────────────────────────
+
+model Service {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name            String
+  description     String?
+  price           Decimal?
+  benefits        Json?
+  targetCustomer  String?
+  location        String?
+  availability    String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Audience (CRUD-able) ──────────────────────────────────────────────────────
+
+model Audience {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name           String
+  description    String?
+  ageMin         Int?
+  ageMax         Int?
+  locations      Json?
+  gender         Json?
+  interests      Json?
+  incomeRange    String?
+  problems       Json?
+  goals          Json?
+  objections     Json?
+  buyingBehavior String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Brand (CRUD-able, typically one per org) ─────────────────────────────────
+
+model Brand {
+  id                   String   @id @default(cuid())
+  organizationId       String
+  businessBrainId      String
+
+  brandName             String?
+  logoUrl               String?
+  colors                Json?
+  fonts                 Json?
+  tone                  String?
+  voice                 String?
+  positioning           String?
+  tagline               String?
+  visualStyle           String?
+  forbiddenTerms        Json?
+  preferredTerminology  Json?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Competitor (CRUD-able) ────────────────────────────────────────────────────
+
+model Competitor {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name            String
+  websiteUrl      String?
+  products        Json?
+  pricing         Json?
+  socialAccounts  Json?
+  strengths       Json?
+  weaknesses      Json?
+  positioning     String?
+
+  // ─── Feature 30: Competitor Intelligence ──────────────────────────────────
+  lastAnalyzedAt DateTime?
+  intelSummary   Json?
+
+  snapshots      CompetitorSnapshot[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── CompetitorSnapshot (Feature 30: time-series intelligence per competitor) ─
+
+model CompetitorSnapshot {
+  id              String   @id @default(cuid())
+  competitorId    String
+  organizationId  String
+  businessBrainId String
+
+  platform          String?  // null = website/all
+  snapshotDate      DateTime @default(now())
+
+  postingFrequency  Json?    // { postsPerWeek, period, source }
+  contentTypes      Json?    // [{ type, percentage, examples[] }]
+  topPosts          Json?    // [{ title, url, type, engagement, date }]
+  engagement        Json?    // { followers, likes, comments, shares, growthRate }
+  products          Json?    // [{ name, description, priceRange }]
+  pricing           Json?    // { tiers[], model, range }
+  offers            Json?    // [{ type, description, estimatedValue }]
+  messaging         Json?    // { themes[], tone, keyMessages[] }
+  themes            Json?    // { emerging[], consistent[], trending[] }
+  aiInsight         Json?    // { text }
+  sourceUrl         String?
+  confidence        Float?   // 0.0–1.0
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  competitor    Competitor    @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([competitorId, snapshotDate])
+  @@index([organizationId, snapshotDate])
+  @@index([competitorId, platform])
+}
+
+// ─── Marketing History (CRUD-able) ─────────────────────────────────────────────
+
+model MarketingHistory {
+  id              String              @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  type        MarketingHistoryType
+  title       String
+  description String?
+  metrics     Json?
+  startedAt   DateTime?
+  endedAt     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Marketing Audit (for feature 3 later) ────────────────────────────────────
+
+model MarketingAudit {
+  id                String   @id @default(cuid())
+  organizationId    String
+  businessBrainId   String
+
+  // URL that was scanned. Additive, nullable: older audits without it still load.
+  sourceUrl           String?
+  scores              Json?
+  biggestOpportunity  String?
+  summary             String?
+  generatedAt         DateTime @default(now())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Market Report (for feature 3 later) ──────────────────────────────────────
+
+model MarketReport {
+  id              String      @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  type        ReportType
+  title       String
+  status      ReportStatus @default(PENDING)
+  error       String?
+  sources     Json?
+  content     Json?
+  summary     String?
+  generatedAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Customer Persona (generated from Business Brain evidence) ───────────────
+
+model CustomerPersona {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name            String
+  tagline         String?
+  status          PersonaStatus @default(PENDING)
+  error           String?
+  // Structured persona fields (see packages/domain/src/persona/types.ts).
+  ageRange        String?
+  pains           Json?
+  goals           Json?
+  objections      Json?
+  platforms       Json?
+  buyingBehavior  String?
+  evidence        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Positioning (AI-generated, user-approved marketing core) ─────────────────
+
+model Positioning {
+  id              String           @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  status          PositioningStatus @default(DRAFT)
+  error           String?
+  // The seven positioning outputs (see packages/domain/src/positioning/types.ts).
+  uvp             String?
+  statement       String?
+  taglines        Json?
+  keyBenefits    Json?
+  reasonsToBelieve Json?
+  brandPromise    String?
+  differentiators Json?
+  // Evidence trail: brain facts + report/audit ids this was derived from.
+  evidence        Json?
+  approvedAt      DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Brand Name Idea (AI-generated, user-approved) ──────────────────────────
+// For businesses without a brand, or NEW products/services that need their own
+// name. Nothing is ever registered automatically — domain/handle suggestions
+// are informational only.
+
+model BrandNameIdea {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  status          ApprovalStatus @default(DRAFT)
+  error           String?
+  // What this name is FOR: the whole business, or a specific product/service.
+  target          String
+  name            String
+  meaning         String?
+  positioning     String?
+  domainSuggestions Json?
+  socialHandleSuggestions Json?
+  evidence        Json?
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Brand Book (persistent identity system, user-approved) ─────────────────
+// One APPROVED book per organization; every future generated image/video/post
+// follows it. Syncs into the Brand entity on approval.
+
+model BrandBook {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId  String
+
+  status          ApprovalStatus @default(DRAFT)
+  error           String?
+  // Identity sections (see packages/domain/src/branding/types.ts).
+  logoConcepts    Json?
+  colorPalette    Json?
+  typography      Json?
+  visualDirection String?
+  photographyStyle String?
+  iconStyle       String?
+  graphicStyle    String?
+  // Brand guidelines: voice, tone, do/don't, imagery, layouts, messaging.
+  voice           String?
+  tone            String?
+  dos             Json?
+  donts           Json?
+  imagery         String?
+  layouts         String?
+  messaging       String?
+  evidence        Json?
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── AI Usage metering (every Gemini call, per feature) ──────────────────────
+// A log table, not an entity: organizationId is indexed for per-tenant
+// reporting but there is no relation (logs outlive nothing and are append-only).
+
+model AiUsage {
+  id             String   @id @default(cuid())
+  organizationId String
+
+  /** Which feature made the call (research/market, personas, positioning…). */
+  feature        String
+  /** Which step within the feature (phase1-narrative, phase2-synthesis…). */
+  step           String?
+  /** Model used (gemini-3.8-flash, gemini-3.5-flash-lite…). */
+  model          String
+  /** True when the call used Google Search grounding. */
+  grounded       Boolean  @default(false)
+  /** True when the call was served from an implicit/explicit cache. */
+  cached         Boolean  @default(false)
+  promptTokens     Int     @default(0)
+  completionTokens Int     @default(0)
+  totalTokens      Int     @default(0)
+  /** Milliseconds the call took. */
+  durationMs     Int     @default(0)
+  /** Whether the call succeeded (schema validation passed). */
+  success        Boolean  @default(true)
+  /** AI credits charged for this call (0 when the call failed / was refunded). */
+  credits        Int      @default(0)
+  /** Provider stop reason (MAX_TOKENS / SAFETY / RECITATION / STOP …). Null when
+   *  the provider reported none. Distinguishes a truncated answer from a schema
+   *  mismatch — without it both surface as "0 completion tokens, failed". */
+  finishReason   String?
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([feature])
+  @@index([createdAt])
+  @@index([finishReason])
+}
+
+// ─── Marketing Strategy (AI-generated, user-approved synthesis) ─────────────
+// The synthesis layer: objective → audience → positioning → offer →
+// channels → content pillars → campaigns → budget → KPIs, generated from ALL
+// approved artifacts (brain, positioning, brand book, personas, research,
+// audits, history). One APPROVED strategy per org; future content generation
+// reads it.
+
+model MarketingStrategy {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  status          ApprovalStatus @default(DRAFT)
+  error           String?
+  // The nine strategy sections (see packages/domain/src/strategy/types.ts).
+  objective       Json?
+  audience        Json?
+  positioning     Json?
+  offer           Json?
+  channels        Json?
+  contentPillars  Json?
+  campaigns       Json?
+  budget          Json?
+kpis            Json?
+  /** Warnings for missing prerequisites (e.g. no approved positioning). */
+  warnings        Json?
+  evidence        Json?
+  // ─── Feature 55: strategy evolution ────────────────────────────
+  /** 1 = original; each evolution mints a new row with version+1. */
+  version          Int       @default(1)
+  /** The strategy this one evolved from (self-relation chain). */
+  evolvedFromId    String?
+  /** Learning/memory ids this revision applied. */
+  basedOnLearnings Json?
+  /** { summary, applied: [{ area, change, reason, learningId }] }. */
+  evolutionLog     Json?
+  approvedAt      DateTime?
+  // ─── Marketing Plan workflow (versions, confidence, evidence rollup) ──
+  /** 1 = original; each regeneration mints version+1. */
+  planVersion       Int       @default(1)
+  /** The strategy this one was regenerated from (lineage chain). */
+  parentStrategyId  String?
+  /** The strategy that superseded this one (set on approval of next). */
+  supersededById    String?
+  supersededAt      DateTime?
+  /** Denormalized distinct evidence count for the plan header. */
+  evidenceCount     Int       @default(0)
+  /** Blended plan confidence 0-1 (null = not yet computed). */
+  confidenceScore   Float?
+  /** PENDING | READY | FAILED — async generation state. */
+  generationStatus  String?
+  /** Why this version was generated: user_clicked | assumption_broken | scheduled. */
+  regenerateReason  String?
+  /** Who approved (user id snapshot) + optional note. */
+  approvedBy        String?
+  approvalNotes     String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization  Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain    @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  evolvedFrom   MarketingStrategy? @relation("StrategyEvolution", fields: [evolvedFromId], references: [id], onDelete: SetNull)
+  evolvedInto   MarketingStrategy[] @relation("StrategyEvolution")
+  parentStrategy MarketingStrategy? @relation("PlanLineage", fields: [parentStrategyId], references: [id], onDelete: SetNull)
+  childStrategies MarketingStrategy[] @relation("PlanLineage")
+  supersededBy  MarketingStrategy? @relation("PlanSupersede", fields: [supersededById], references: [id], onDelete: SetNull)
+  supersededStrategies MarketingStrategy[] @relation("PlanSupersede")
+  calendars     ContentCalendar[]
+  contentAssets ContentAsset[]
+  contentBatches ContentBatch[]
+  mediaAssets        MediaAsset[]
+  videoProjects VideoProject[]
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+}
+
+// ─── Content Calendar (AI-generated, user-approved monthly plan) ─────────────
+// Turns the APPROVED marketing strategy into an executable month: one entry
+// per day, each mapped onto a strategy pillar (exact name + format) and an
+// allowed platform. One APPROVED calendar per org per month; approving a
+// draft supersedes only that month's prior APPROVED row.
+
+model ContentCalendar {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  strategyId      String
+
+  /** Which month this calendar plans, "YYYY-MM". */
+  month           String
+  status          ApprovalStatus @default(DRAFT)
+  /** Calendar entries (see packages/domain/src/content-calendar/types.ts). */
+  entries         Json?
+  /** Warnings for missing prerequisites (e.g. no approved brand book). */
+  warnings        Json?
+  /** Evidence trail: strategy/persona/brandBook ids this plan drew from. */
+  evidence        Json?
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization  Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain    @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  strategy      MarketingStrategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([businessBrainId])
+  @@index([strategyId])
+  @@index([organizationId, month])
+}
+
+// ─── Content Asset (AI-generated copy, user-approved) ────────────────────────
+// One finished piece of marketing copy — a TikTok script, an email, an ad —
+// generated from the approved strategy's pillars + brand voice. Every asset
+// carries hook/body/why/pillar and is individually approvable; publishing and
+// Features 14-15 (graphics, video) consume APPROVED assets.
+
+model ContentAsset {
+id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  strategyId      String?
+  /** The factory batch this asset was generated in (null = single generation). */
+  batchId         String?
+
+  /** Which generator produced it (see packages/domain/src/content/catalog.ts). */
+  type            String
+  /** Which tone shaped the voice (see ASSET_TONES). */
+  tone            String
+  /** Scroll-stopping hook / angle, ≤120 chars. */
+  hook            String
+  /** The copy itself, 10-4000 chars, type-appropriate. */
+  body            String
+  /** 1-3 sentences citing strategy/persona/brand-book evidence. */
+  why             String
+  /** The EXACT strategy pillar name this asset serves. */
+  pillar          String
+  /** Type-specific structure (email subject, carousel slide count, CTA text…). */
+  meta            Json?
+status          ApprovalStatus @default(DRAFT)
+  /** Evidence trail: strategy/persona/brandBook ids this copy drew from. */
+  evidence        Json?
+  /** Feature 20: AI review report ({score, verdict, issues, strengths, summary, reviewedAt}). */
+  review          Json?
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization    Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain      @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  strategy        MarketingStrategy?  @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  batch           ContentBatch?      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  /** Media generated from this asset (Features 16/17 provenance). */
+  mediaAssets     MediaAsset[]
+  /** Video-pipeline variants whose script IS this asset (Feature 16). */
+  variants        VideoVariant[]
+  /** Where this content is slated to be published (Feature 19). */
+  publishTargets  PublishTarget[]
+
+  @@index([organizationId])
+  @@index([organizationId, type])
+  @@index([batchId])
+  @@index([strategyId])
+}
+
+// ─── Content Batch (factory run: one brief → many assets) ───────────────────
+// Feature 12 orchestration: a single campaign brief generates 3-12 assets of
+// the requested types in ONE structured call. The batch groups them so they
+// can be reviewed and approved together; warnings are batch-level (evidence
+// gaps), assets carry evidence only.
+
+model ContentBatch {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  strategyId      String?
+
+  /** The campaign brief the whole batch was generated from. */
+  brief           String
+  /** The tone that shaped every asset in the batch. */
+  tone            String
+  /** Which asset types were requested (see catalog.ts). */
+  assetTypes      Json?
+  status          ApprovalStatus @default(DRAFT)
+  /** Batch-level prerequisite warnings (no brand book, no personas…). */
+  warnings        Json?
+  /** Evidence trail: strategy/persona/brandBook ids the batch drew from. */
+  evidence        Json?
+  approvedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+organization    Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain      @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  strategy        MarketingStrategy?  @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  assets          ContentAsset[]
+
+  @@index([organizationId])
+  @@index([strategyId])
+}
+
+// ─── Business Brain Completeness (score snapshot) ─────────────────────────────
+model BusinessBrainCompleteness {
+  id              String   @id @default(cuid())
+  organizationId  String   @unique
+  businessBrainId String   @unique
+
+  score        Int
+  missingItems Json?
+  checkedAt    DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+// ─── Media (Features 14 + 15: Image Studio + Video Studio) ────────────────────
+// One media domain, two studios. ProductImage is a user upload (the reference
+// photo product shots are generated from); MediaAsset is one generated image
+// or video with an async lifecycle like MarketReport (PENDING → COMPLETED /
+// FAILED — image generation is synchronous, video runs via the worker).
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+enum MediaStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+/** Feature 16: whole-pipeline lifecycle (4 variants run as one project). */
+enum PipelineStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+/** Feature 16: per-variant lifecycle (RENDERING while the Veo job runs). */
+enum VariantStatus {
+  PENDING
+  RENDERING
+  COMPLETED
+  FAILED
+}
+
+/** Feature 17: existing video ingestion lifecycle (DOWNLOADING = yt-dlp, INGESTING = upload probe). */
+enum SourceVideoStatus {
+  PENDING
+  DOWNLOADING
+  INGESTING
+  TRANSCRIBING
+  PLANNING
+  COMPLETED
+  FAILED
+}
+
+/** Feature 17: one key-moment reel cut. */
+enum ClipStatus {
+  PENDING
+  CUTTING
+  COMPLETED
+  FAILED
+}
+
+model ProductImage {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  /** Original upload filename. */
+  filename        String
+  /** Upload MIME type (image/jpeg | png | webp). */
+  mimeType        String
+  /** Upload size in bytes. */
+  sizeBytes       Int
+  /** Absolute path of the stored file on disk. */
+  filePath        String
+  /** Streaming URL (/api/media/file/:id). */
+  url             String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  mediaAssets  MediaAsset[]
+
+  @@index([organizationId])
+}
+
+model MediaAsset {
+  id              String      @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  /** Optional: reels/ingestion can generate media before any strategy is approved. */
+  strategyId      String?
+
+  /** IMAGE or VIDEO. */
+  kind            MediaKind
+  /** Catalog type (see packages/domain/src/media/catalog.ts). */
+  type            String
+  status          MediaStatus @default(PENDING)
+  /** The full prompt the asset was generated from (evidence trail). */
+  prompt          String
+  /** The ProductImage this photo-type asset was generated from (null = graphic). */
+  sourceImageId   String?
+  /** The ContentAsset script this video asset serves (Feature 16 provenance). */
+  contentAssetId  String?
+  /** Streaming URL (/api/media/file/:id). */
+  url             String?
+  /** Absolute path of the stored file on disk. */
+  filePath        String?
+  /** Failure message when status is FAILED. */
+  error           String?
+  /** Evidence trail: strategy/brandBook/persona ids this asset drew from. */
+  evidence        Json?
+  /** Model, contentType, format, durationSeconds, operationName… */
+  meta            Json?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  strategy     MarketingStrategy? @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  sourceImage  ProductImage?  @relation(fields: [sourceImageId], references: [id], onDelete: Cascade)
+  contentAsset ContentAsset?  @relation(fields: [contentAssetId], references: [id], onDelete: SetNull)
+/** Video-pipeline variant this asset renders (Feature 16). */
+  videoVariants VideoVariant[]
+  /** Reel cuts made from a source video (Feature 17). */
+  videoClips    VideoClip[]
+  /** Feature 20: schedule slots that pick this asset as their media. */
+  publishTargets PublishTarget[]
+
+  @@index([organizationId])
+  @@index([organizationId, kind])
+  @@index([sourceImageId])
+  @@index([contentAssetId])
+}
+
+// ─── Feature 16: Script → Video Pipeline ──────────────────────────────────────
+// One brief → 4 hook variants (a emotional, b curiosity, c controversial,
+// d educational) → per-variant scene plan → Veo render via the existing
+// media-video queue. The project row is the single source of truth for the
+// orchestrating worker; variants carry their script (ContentAsset) and the
+// finished MediaAsset so the Analytic Loop can attribute which style wins.
+
+model VideoProject {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  strategyId      String
+
+  /** Human label for the project. */
+  name        String
+  /** The campaign brief that produced every variant. */
+  brief       String
+  /** SHORT (vertical) or LONG (horizontal). */
+  format      String
+  /** Catalog video type (see media/catalog.ts). */
+  videoType   String
+  status      PipelineStatus @default(PENDING)
+  /** Failure message when status is FAILED. */
+  error       String?
+  /** Warnings for missing prerequisites (warn-but-proceed layers). */
+  warnings    Json?
+  /** Evidence trail: strategy/persona/brandBook ids this pipeline drew from. */
+  evidence    Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  organization  Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain      @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  strategy      MarketingStrategy  @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  variants      VideoVariant[]
+
+  @@index([organizationId, status])
+  @@index([strategyId])
+}
+
+model VideoVariant {
+  id        String        @id @default(cuid())
+  projectId String
+
+  /** a | b | c | d */
+  key       String
+  /** emotional | curiosity | controversial | educational */
+  hookType  String
+  /** The scroll-stopping hook, ≤120 chars. */
+  hook      String
+  /** The full script body (mirrors the ContentAsset body for quick reads). */
+  scriptBody String
+  status    VariantStatus @default(PENDING)
+  /** The ContentAsset SCRIPT row created for this variant. */
+  contentAssetId String?
+  /** The generated MediaAsset once RENDERING completes. */
+  mediaAssetId   String?
+  /** Streaming URL of the finished video (populated from the media asset). */
+  videoUrl   String?
+  /** Failure message when status is FAILED. */
+  error      String?
+  /** Scene plan (structured beats) the render + future assembly read. */
+  meta       Json?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  project      VideoProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  contentAsset ContentAsset?  @relation(fields: [contentAssetId], references: [id], onDelete: SetNull)
+  mediaAsset   MediaAsset?    @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([contentAssetId])
+  @@index([mediaAssetId])
+}
+
+// ─── Feature 17: Existing Video → Reels ──────────────────────────────────────
+// A source video (user upload or YouTube via yt-dlp) is transcribed (Whisper),
+// the LLM picks 3-4 key moments from the transcript, and the worker cuts each
+// into a vertical 9:16 clip with ffmpeg. Transcript + segments persist for the
+// future caption-burn/zoom steps; each clip becomes its own MediaAsset + VideoClip.
+
+model SourceVideo {
+  id              String            @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  /** UPLOAD | YOUTUBE */
+  kind         String
+  /** YouTube URL when kind is YOUTUBE (null = upload). */
+  sourceUrl    String?
+  /** Original upload filename (upload path). */
+  filename     String?
+  /** Absolute path of the stored source video on disk. */
+  storagePath  String
+  /** Probed duration in ms (ffmpeg). */
+  durationMs   Int?
+/** Whisper segments: [{startMs, endMs, text}] (persisted evidence). */
+  transcript   Json?
+  /** Feature 18: LLM summary of the source ({oneLiner, highlights, topic, keywords}). */
+  summary      Json?
+  status       SourceVideoStatus @default(PENDING)
+  /** Failure message when status is FAILED. */
+  error        String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  clips         VideoClip[]
+  repurposes    RepurposeProject[]
+
+  @@index([organizationId, status])
+}
+
+model VideoClip {
+  id            String      @id @default(cuid())
+  sourceVideoId String
+
+  /** Start of the clip in ms within the source video. */
+  startMs      Int
+  /** End of the clip in ms within the source video. */
+  endMs        Int
+  /** Human title (LLM-suggested), ≤60 chars. */
+  title        String
+/** Reel hook/caption, ≤120 chars. */
+  hook         String
+  /** Feature 18: per-clip marketing metadata ({caption, description, hashtags, repurpose}). */
+  meta         Json?
+  status       ClipStatus  @default(PENDING)
+  /** The cut reel asset once COMPLETED. */
+  mediaAssetId String?
+  /** Absolute path of the cut file (duplicated convenience for probes). */
+  filePath     String?
+  /** Failure message when status is FAILED. */
+  error        String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+sourceVideo SourceVideo   @relation(fields: [sourceVideoId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset?   @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
+
+  @@index([sourceVideoId])
+  @@index([mediaAssetId])
+}
+
+// ─── Feature 18: YouTube URL → Content Factory ────────────────────────────────
+// Runs on a COMPLETED SourceVideo: LLM summary (persisted on SourceVideo),
+// an independent 3-10 clip pack (VideoClip rows + ffmpeg 9:16 cuts) with
+// per-clip hook/caption/title/description metadata, and a channel pack
+// (ContentBatch + ContentAsset rows, strategyId NULL — repurposing must not
+// invent strategy; asset pillar = the derived source topic).
+
+enum RepurposeStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model RepurposeProject {
+  id              String           @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  sourceVideoId   String
+
+  /** Human label (derived from the source video title). */
+  name        String
+  /** Tone that shaped the channel pack (ASSET_TONES). */
+  tone        String
+  /** Which channel asset types were requested (catalog, default 5). */
+  assetTypes  Json?
+  status      RepurposeStatus @default(RUNNING)
+  /** Warnings for the repurpose run (evidence gaps). */
+  warnings    Json?
+  /** Evidence trail: sourceVideoId + derived source topic + tone. */
+  evidence    Json?
+  /** The Channel-pack ContentBatch created when the run completes. */
+  batchId     String?
+  /** Failure message when status is FAILED. */
+  error       String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  sourceVideo   SourceVideo    @relation(fields: [sourceVideoId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([sourceVideoId])
+  @@index([batchId])
+}
+
+// ─── Feature 19: Social Account Manager ───────────────────────────────────────
+// An account registry, NOT an OAuth connect flow: every organization keeps the
+// accounts it publishes to (platform + username + type + token for a later
+// publisher) and ContentAssets point at the accounts they are slated for via
+// PublishTarget. The actual publish execution is a later feature; this stores
+// the "Where do you want to publish?" checklist.
+
+enum SocialPlatform {
+  TIKTOK
+  INSTAGRAM
+  FACEBOOK
+  YOUTUBE
+  LINKEDIN
+  X
+  THREADS
+  SNAPCHAT
+}
+
+enum SocialAccountStatus {
+  ACTIVE
+  INACTIVE
+  DISCONNECTED
+}
+
+/// Per-account warm-up lifecycle. DISABLED = user opted out (normal
+/// publishing, no caps). NOT_STARTED = opted in but not started yet.
+/// IN_PROGRESS = day-by-day checklist running with daily post caps.
+/// COMPLETED = 14-day plan finished. SKIPPED = user opted out mid-run.
+enum WarmupStatus {
+  DISABLED
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum PublishTargetStatus {
+  QUEUED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+}
+
+model SocialAccount {
+  id              String             @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  /** Platform this account belongs to (TIKTOK, INSTAGRAM, …). */
+  platform      SocialPlatform
+  /** Platform-internal account id (id of the TikTok/IG/YT channel page). */
+  accountId     String
+  /** Display handle, e.g. "@businessofficial". */
+  username      String
+  /** Human label e.g. "Community Page" / "Main Channel" (suggested values). */
+  displayName   String?
+  /** Account flavor annotation: "Business Page", "Shorts Channel", "Store"… */
+  type          String?
+  /** Who added this account (display name — no real auth yet). */
+  connectedBy   String?
+  /** What publishing is allowed, e.g. ["POST", "SCHEDULE"]. */
+  permissions   Json?
+  /** Stored token for a future publisher (plaintext caveat — auth is deferred). */
+  token         String?
+  /** OAuth refresh token (TikTok / Google / X / LinkedIn / Snapchat / Threads). */
+  refreshToken  String?
+  /** When the current access token expires (null = non-expiring, e.g. Meta pages). */
+  tokenExpiresAt DateTime?
+  /** OAuth scopes granted at connect time. */
+  scope         String?
+  status        SocialAccountStatus @default(ACTIVE)
+  /// Per-account warm-up opt-in. False = normal publishing, no daily caps.
+  warmupEnabled     Boolean      @default(false)
+  warmupStatus      WarmupStatus @default(DISABLED)
+  warmupStartedAt   DateTime?
+  warmupCompletedAt DateTime?
+  warmupSkippedAt   DateTime?
+  /// 1-based day inside the 14-day plan while IN_PROGRESS.
+  warmupCurrentDay  Int          @default(1)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  organization  Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain    @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  publishTargets PublishTarget[]
+  warmupTasks    SocialWarmupTask[]
+
+  @@index([organizationId, platform])
+  @@index([organizationId, warmupStatus])
+  @@unique([organizationId, platform, username])
+}
+
+// ─── Pending social connection: "which Page did you mean?" ───────────────────
+// One Meta OAuth round trip can discover several Facebook Pages (and the
+// Instagram Business account linked to each). Importing all of them silently
+// used to blow past the plan's social-account cap — a 3-account plan became
+// "4 of 3" after a single connect. Instead the callback parks the discovered
+// channels here and sends the user to a picker, so the customer chooses which
+// Pages consume a slot. `payload` holds page tokens and is never sent to the
+// browser. Rows are short-lived (10 minutes) and deleted on confirm/cancel.
+
+model PendingSocialConnection {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  /// OAuth provider that produced the candidates ("meta").
+  provider        String
+  /// Discovered pages: [{ pageId, name, token, instagram: { id, username, name } | null }].
+  payload         Json
+  /// Session user that started the flow (null in dev mode).
+  createdBy       String?
+  expiresAt       DateTime
+  createdAt       DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([expiresAt])
+}
+
+// ─── Social account warm-up: 14-day gradual-activity plan ────────────────────
+// One row per (account, day, task). Generated on warm-up start from the domain
+// plan builder; the user ticks tasks off manually. When every task of the
+// current day is done the account advances a day; day 14 done => COMPLETED.
+// The scheduler reads the daily post cap (day 1-3: 1/day, 4-7: 2/day,
+// 8-14: 3/day) and blocks over-limit scheduling while IN_PROGRESS.
+
+model SocialWarmupTask {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  socialAccountId String
+
+  /// 1-14 inside the warm-up plan.
+  day         Int
+  /// Stable key, e.g. WATCH_30MIN, LIKE_5, COMMENT_2, FOLLOW_3, POST_1.
+  taskKey     String
+  /// Human label shown in the checklist.
+  label       String
+  /// POST tasks count against the daily publishing cap; engagement tasks don't.
+  countsAsPost Boolean @default(false)
+  completed   Boolean @default(false)
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  socialAccount SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([socialAccountId, day, taskKey])
+  @@index([organizationId, socialAccountId])
+  @@index([socialAccountId, day])
+}
+
+model PublishTarget {
+  id              String             @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  contentAssetId  String
+  socialAccountId String
+
+  status        PublishTargetStatus @default(QUEUED)
+  /** When the target is meant to go live (if scheduled). */
+  scheduledFor  DateTime?
+  /** Feature 20: schedule-slot overrides — caption, hashtags, CTA, media, campaign. */
+  caption       String?
+  hashtags      Json?
+  cta           String?
+  mediaAssetId  String?
+  campaignId    String?
+  /** Set once the (future) publisher marks it published. */
+  publishedAt   DateTime?
+  /** External platform post id after publish (future publisher). */
+  externalPostId String?
+  /** Feature 20: post-performance snapshot recorded after a successful publish (best-effort). */
+  analytics       Json?
+  analyticsFetchedAt DateTime?
+  /** Failure message when status is FAILED. */
+  error         String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  organization  Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain    @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  contentAsset  ContentAsset     @relation(fields: [contentAssetId], references: [id], onDelete: Cascade)
+  socialAccount SocialAccount    @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+  mediaAsset    MediaAsset?      @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  campaign      Campaign?        @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  postAnalytics PostAnalytics[]
+
+  @@unique([contentAssetId, socialAccountId])
+  @@index([socialAccountId])
+  @@index([mediaAssetId])
+  @@index([campaignId])
+  @@index([status])
+  @@index([scheduledFor])
+}
+
+// ─── Feature 20: Campaign (calendar grouping) ─────────────────────────────────
+// A named publishing push the calendar can group schedule slots by.
+
+enum CampaignStatus {
+  PLANNED
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+model Campaign {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  name            String
+  description     String?
+  startsAt        DateTime?
+  endsAt          DateTime?
+  status          CampaignStatus @default(PLANNED)
+  // ─── Feature-tree workspace grouping: strategy, audiences, content, budget ──
+  // Optional JSON so existing rows keep working; the builder UI writes these
+  // when a campaign is planned from an approved strategy.
+  objectives      Json?
+  audience        Json?
+  budget          Json?
+  channels        Json?
+  strategyId      String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain  BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  publishTargets PublishTarget[]
+  adCreatives    AdCreative[]
+  adBudgetRecommendations AdBudgetRecommendation[]
+
+  @@index([organizationId, status])
+}
+
+// ─── Feature 23: Google Ads — AI recommendations + launches ────────────────────
+// The AI proposes campaigns/ads, a human approves, then a launch may create
+// real Google Ads resources. Nothing auto-spends; every launch is opt-in.
+
+enum AdsRecommendationStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  LAUNCHING
+  LAUNCHED
+  FAILED
+}
+
+model AdsRecommendation {
+  id              String               @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  name            String
+  campaignType    String
+  dailyBudget     Float
+  biddingStrategy String
+  targeting       Json?
+  adGroups        Json
+  rationale       String?
+  angle           String?
+  status          AdsRecommendationStatus @default(PENDING_REVIEW)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  launch        AdsLaunch?
+
+  @@index([organizationId, status])
+}
+
+model AdsLaunch {
+  id                String             @id @default(cuid())
+  recommendationId  String             @unique
+  organizationId    String
+  businessBrainId   String
+  /** Google Ads customer ID (XXX-XXX-XXXX). */
+  customerId        String
+  status            String             @default("PENDING")
+  externalCampaignId String?
+  error             String?
+  launchedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  recommendation AdsRecommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain  BusinessBrain     @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+}
+
+// ─── Feature 25: Post analytics (normalized time-series) ──────────────────────
+// One row per (publish target, snapshot date). Replaces the one-shot JSON blob
+// on PublishTarget with queryable, aggregated post-performance data. Derived
+// metrics (engagement rate, CTR, video view rate) are computed on write.
+
+model PostAnalytics {
+  id              String   @id @default(cuid())
+  publishTargetId String
+  organizationId  String
+  businessBrainId String
+  snapshotDate    DateTime @default(now())
+
+  /** Engagement metrics as reported by the platform (null = unknown). */
+  impressions    Int?
+  reach          Int?
+  views          Int?
+  likes          Int?
+  comments       Int?
+  shares         Int?
+  /** Bookmarks/saves (Instagram). */
+  saves          Int?
+  /** Link clicks (UTM-attributed). */
+  clicks         Int?
+  /** Profile visits attributed to this post. */
+  profileVisits Int?
+  /** Video-specific views (TikTok/IG/Reels). */
+  videoViews     Int?
+  /** Total watch time in seconds (video posts, when the platform reports it). */
+  watchTimeSeconds Int?
+  /** Net new followers attributed to this post. */
+  followerGains  Int?
+  /** Clicks that became tracked leads (UTM → Lead.source campaign match). */
+  attributedLeads Int?
+  /** Clicks that became recorded conversions (won deals / completed goals). */
+  attributedConversions Int?
+
+  /** Derived: (likes + comments + shares) / impressions. */
+  engagementRate Float?
+  /** Derived: clicks / impressions. */
+  ctr            Float?
+  /** Derived: videoViews / impressions. */
+  videoViewRate  Float?
+
+  /** Raw platform response, kept for debugging/normalization drift. */
+  raw            Json?
+
+  publishTarget PublishTarget  @relation(fields: [publishTargetId], references: [id], onDelete: Cascade)
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([publishTargetId, snapshotDate])
+  @@index([organizationId, snapshotDate])
+  @@index([publishTargetId])
+  @@index([organizationId, businessBrainId])
+  @@index([snapshotDate])
+}
+
+// ─── Feature 29: Trend Intelligence — detected rising patterns ─────────────────
+
+enum TrendCategory {
+  ENGAGEMENT_SPIKE
+  CONTENT_TYPE_RISE
+  TOPIC_MOMENTUM
+  HASHTAG_WAVE
+}
+
+enum TrendStatus {
+  ACTIVE
+  EXPIRED
+  DISMISSED
+}
+
+model Trend {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  platform        SocialPlatform
+  category        TrendCategory
+  signal          String
+  momentumScore   Float
+  volumeDelta     Float?
+  samplePostIds   Json?
+  sourcePostCount Int?
+  aiInsight       Json?
+  detectedAt      DateTime       @default(now())
+  expiresAt       DateTime
+  status          TrendStatus    @default(ACTIVE)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain  BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, platform])
+  @@index([organizationId, category])
+  @@index([expiresAt, status])
+  @@index([detectedAt])
+}
+
+// ─── Phase 2 — CRM leads with AI scoring ─────────────────────────────────────
+// Leads are captured from campaigns, social, or manual entry. Scoring is
+// AI-assisted (hot/warm/cold) and stored alongside the raw engagement signals.
+
+enum LeadSource {
+  MANUAL
+  CAMPAIGN
+  SOCIAL
+  WEBSITE
+  REFERRAL
+}
+
+enum LeadStatus {
+  NEW
+  ENGAGING
+  QUALIFIED
+  LOST
+}
+
+enum LeadScore {
+  HOT
+  WARM
+  COLD
+}
+
+model Lead {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  name            String
+  email           String?
+  phone           String?
+  company         String?
+  source          LeadSource     @default(MANUAL)
+  status          LeadStatus     @default(NEW)
+  score           LeadScore?
+  scoreReason     String?
+  engagementSignals Json?
+  notes           String?
+  assignedTo      String?
+  // ─── Feature 50-51: CRM funnel + AI lead scoring ──────────────
+  /** Ad campaign this lead came from (ad → lead hop). */
+  adCampaignId    String?
+  /** Ad creative this lead clicked. */
+  adCreativeId    String?
+  /** Campaign label (from any channel). */
+  sourceCampaign  String?
+  /** Platform label (META | GOOGLE | TIKTOK | ORGANIC …). */
+  sourcePlatform  String?
+  sourceUrl       String?
+  /** Pages the lead visited (scoring behavior signal). */
+  pagesViewed     Json?
+  /** Message exchanges (scoring signal) — [{ from, body, at }]. */
+  messages        Json?
+  /** The product/service the lead is interested in. */
+  productInterest String?
+  /** 0-100 purchase intent (self-reported or inferred). */
+  purchaseIntent  Int?
+  /** Feature 51: score breakdown { score, label, factors[], reason }. */
+  scoreBreakdown  Json?
+  lastScoredAt    DateTime?
+  firstSeenAt     DateTime?
+  lastActivityAt  DateTime?
+  convertedAt     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain  BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adCampaign     AdCampaign?    @relation(fields: [adCampaignId], references: [id], onDelete: SetNull)
+  adCreative     AdCreative?    @relation(fields: [adCreativeId], references: [id], onDelete: SetNull)
+  customer       Customer?
+  deals          Deal[]
+  revenue        Revenue[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, score])
+  @@index([organizationId, source])
+  @@index([organizationId, adCampaignId])
+}
+
+// ─── Feature Tree Module 1: Knowledge Base (PDF / catalog / sales-doc index) ─
+// Stores uploaded/indexed text (PDFs, catalogs, price lists, past sales docs).
+// Binary parsing happens at the API layer; only extracted text persists here
+// so search/evidence stays queryable without a vector store.
+
+model KnowledgeDocument {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  title       String
+  /** UPLOAD | URL | PASTED */
+  sourceType  String   @default("PASTED")
+  sourceUrl   String?
+  mimeType    String?
+  sizeBytes   Int?
+  /** Extracted plain text (capped at the API layer). */
+  content     String   @db.Text
+  summary     String?
+  tags        Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+// ─── Feature Tree Module 2: Customer Journey & Funnel Builder ────────────────
+// Awareness → retention map. Stages are JSON so teams can shape 3-6 steps
+// ({ name, goal, channels[], content[], kpi }) without schema churn.
+
+model CustomerJourney {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  strategyId      String?
+
+  name        String
+  description String?
+  stages      Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+// ─── Feature Tree Module 3: Experiments (A/B tests, CPA / conversion) ───────
+
+enum ExperimentStatus {
+  DRAFT
+  RUNNING
+  COMPLETED
+  ARCHIVED
+}
+
+model Experiment {
+  id              String           @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  campaignId      String?
+
+  name        String
+  hypothesis  String?
+  variantA    Json
+  variantB    Json
+  /** CPA | CONVERSION_RATE | CTR | REVENUE */
+  metric      String             @default("CONVERSION_RATE")
+  /** Feature 47: what the test varies — HOOK | CREATIVE | HEADLINE | CTA | AUDIENCE | LANDING | OFFER | VIDEO_LENGTH */
+  dimension   String?
+  status      ExperimentStatus   @default(DRAFT)
+  result      Json?
+  winner      String?
+  /** Feature 47: confidence in the result (0-1) from the sample evidence. */
+  confidence  Float?
+  /** Feature 47: sample size evidence behind the verdict (per-variant clicks/conversions/impressions). */
+  sampleSize  Json?
+  // ─── Feature 56: AI experimentation engine ───────────────────
+  /** Suggested / actual duration in days. */
+  durationDays    Int?
+  /** Success metric label (defaults to `metric`). */
+  successMetric   String?
+  /** The AI-formulated plan { hypothesis, variants[], contentGuidance, successCriterion }. */
+  plan            Json?
+  /** One-line result summary stored with the experiment. */
+  resultSummary   String?
+  // ─── Marketing Plan linkage + live progress ──────────────────────────
+  /** Which strategy/plan produced this experiment. */
+  strategyId          String?
+  /** Current confidence 0-1 (computed by progress job). */
+  currentConfidence   Float?
+  /** Current lift vs control in percent (e.g. 18 = +18%). */
+  liftPct             Float?
+  /** Projected end date (drives "4d left" on the plan page). */
+  projectedEndAt      DateTime?
+  startedAt   DateTime?
+  endedAt     DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([organizationId, strategyId])
+  @@index([campaignId])
+}
+
+// ─── Feature 58: Campaign learnings & intelligence base ─────────────────────
+// Institutional memory of what works: AI-extracted creative insights, winning
+// ad patterns and audience behavior playbooks, curated per organization.
+// Rows are both seeded (the canonical playbook) and synthesized from real
+// experiment/campaign evidence; the studio page can also inject the derived
+// guardrail rules back into new campaign builds.
+
+model CampaignLearning {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  /** Display order (story order, not category grouping). */
+  sort            Int
+  /** TRUTH (executive meta cards) | INSIGHT (categorized learnings). */
+  kind            String   @default("INSIGHT")
+  /** creative | audience | negative | pricing | truth */
+  category        String
+  /** Badge shown on the card ("Insight #01", "TRUTH 01", null). */
+  numberBadge     String?
+  title           String
+  summary         String   @db.Text
+  /** Search keywords + filter hits. */
+  keywords        String[]
+  /** "High Confidence (+80% ROAS Factor)" */
+  confidenceLabel String?
+  /** "+34% ROAS", "2.4x CVR" */
+  metricLabel     String?
+  /** "TikTok & Reels", "Audio Strategy" */
+  channelsLabel   String?
+  /** "Creative ID: CR-082" */
+  metaLabel       String?
+  /** "Updated 4 days ago", "Sample size: 8,420 orders" */
+  sourceLabel     String?
+  /** The guardrail rule a creator can inject into a build. */
+  guardrail       String?
+  /** Optional rich compare payload (losing vs winning variant, images, etc). */
+  evidence        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, category])
+  @@index([organizationId, sort])
+}
+
+// ─── Feature Tree Module 5: Unified Inbox (AI-classified comments/messages) ──
+
+enum InboxCategory {
+  LEAD
+  COMMENT
+  QUESTION
+  COMPLAINT
+  POSITIVE
+  PURCHASE_INTENT
+  SPAM
+  OTHER
+}
+
+enum InboxStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+model InboxMessage {
+  id              String        @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  socialAccountId String?
+
+  platform  String
+  author    String
+  body      String @db.Text
+  category  InboxCategory @default(OTHER)
+  /** Why the classifier picked the category (rule snippet, ≤200 chars). */
+  categoryReason String?
+  status    InboxStatus   @default(NEW)
+  receivedAt DateTime     @default(now())
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  suggestedReply SuggestedReply?
+
+  @@index([organizationId, status])
+  @@index([organizationId, category])
+}
+
+// ─── Automation: user-defined workflows (trigger → action) ──────────────────
+// Lets users automate their work: e.g. "when a HOT lead arrives → create an
+// alert", "when inbox spam arrives → archive it automatically".
+// Triggers: LEAD_CREATED | INBOX_LEAD | INBOX_SPAM | EXPERIMENT_COMPLETED
+// Actions: CREATE_ALERT | SET_LEAD_STATUS | ARCHIVE_INBOX | MARK_INBOX_READ
+
+model AutomationRule {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name        String
+  description String?
+  trigger     String
+  enabled     Boolean  @default(true)
+  action      String
+  /** Action parameters, e.g. { severity, title } or { status }. */
+  config      Json?
+  runCount    Int      @default(0)
+  lastRunAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  runs          AutomationRun[]
+
+  @@index([organizationId, enabled])
+  @@index([organizationId, trigger])
+}
+
+model AutomationRun {
+  id              String   @id @default(cuid())
+  ruleId          String
+  organizationId  String
+  trigger         String
+  status          String   @default("OK")
+  detail          String?
+  createdAt       DateTime @default(now())
+
+  rule         AutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId, createdAt])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Unified workflows (Automation Builder) ────────────────────────────────
+// Versioned multi-step definitions shared by the builder, Ask AI proposals,
+// and the workflow worker. Legacy AutomationRule / AutomationSchedule rows are
+// preserved untouched alongside these tables.
+
+model Workflow {
+  id              String  @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name   String
+  goal   String?
+  /** Incremented on every definition save. Runs pin the version they ran. */
+  version Int @default(1)
+  /** DRAFT | ACTIVE | PAUSED */
+  status  String @default("DRAFT")
+  /** WorkflowTrigger JSON (kind, event, startAt, dates). */
+  trigger Json
+  /** WorkflowStep[] JSON (capabilityId + config per step). */
+  steps   Json
+  /** Pause everything until a human approves the launch. */
+  launchApprovalRequired Boolean @default(false)
+  /** Max AI credits per run (null = uncapped). */
+  maxCreditsPerRun Int?
+  runCount  Int       @default(0)
+  lastRunAt DateTime?
+  nextRunAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  runs          WorkflowRun[]
+  versions      WorkflowVersion[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, nextRunAt])
+}
+
+model WorkflowRun {
+  id             String @id @default(cuid())
+  workflowId     String
+  organizationId String
+  businessBrainId String?
+  /** QUEUED | RUNNING | WAITING_APPROVAL | PAUSED | COMPLETED | FAILED | CANCELLED */
+  status         String @default("QUEUED")
+  workflowVersion Int   @default(1)
+  /** Trigger snapshot + scheduling slot that caused this run. */
+  trigger Json?
+  slotIso String?
+  /** workflowId + slotIso (or manual key). Retried webhooks converge here. */
+  idempotencyKey String @unique
+  error     String?
+  startedAt DateTime?
+  finishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workflow     Workflow          @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain?  @relation(fields: [businessBrainId], references: [id], onDelete: SetNull)
+  steps        WorkflowStepRun[]
+
+  @@index([workflowId, createdAt])
+  @@index([organizationId, createdAt])
+}
+
+model WorkflowStepRun {
+  id           String @id @default(cuid())
+  runId        String
+  /** Step id from the workflow definition. */
+  stepId       String
+  capabilityId String
+  /** QUEUED | RUNNING | WAITING_APPROVAL | SKIPPED | OK | FAILED */
+  status   String @default("QUEUED")
+  input    Json?
+  output   Json?
+  durationMs Int?
+  error    String?
+  attempts Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  run WorkflowRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+  @@unique([runId, stepId])
+}
+
+// ─── Workflow definition snapshots (one row per saved version) ─────────────
+// Runs pin workflowVersion; the definition at that version is always
+// retrievable here even after later edits.
+
+model WorkflowVersion {
+  id          String @id @default(cuid())
+  workflowId  String
+  version     Int
+  /** Full { name, goal, trigger, steps } snapshot. */
+  definition  Json
+
+  createdAt DateTime @default(now())
+
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  @@unique([workflowId, version])
+  @@index([workflowId, version])
+}
+
+// ─── Recurring video/post autopilot ──────────────────────────────────────────
+// Server-side schedules processed by the worker every minute (see
+// apps/worker/src/autopilot-scheduler.ts). Unlike the old browser-side
+// AutopilotPanel loop, these survive tab close. Each due tick generates one
+// reel via POST /api/media/video/ai-shorts and dispatches it via POST
+// /api/media/video/ai-shorts/:id/dispatch with an idempotency key of
+// `autopilot-<scheduleId>-<slotIso>`.
+model AutomationSchedule {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name     String @default("Video autopilot")
+  /** Base hint the worker varies per slot (style angle + counter). */
+  prompt   String
+  style    String @default("Natural")
+  /** Display names: TikTok | Instagram | YouTube | Facebook | X | LinkedIn. */
+  platforms String[] @default(["TikTok"])
+  /** Specific social account ids. Empty = all ACTIVE accounts on the platforms. */
+  accountIds String[] @default([])
+  caption   String?
+  hashtags  String[] @default([])
+  /** VIDEO_REEL (existing reel pipeline) | TEXT_POST (content -> approve -> schedule -> publishing worker). */
+  kind String @default("VIDEO_REEL")
+  /** Only for TEXT_POST: FACEBOOK_POST | X_POST | LINKEDIN_POST. */
+  assetType String?
+  /** Only for TEXT_POST: PRODUCT | SERVICE | CUSTOM + optional row id. */
+  subjectKind String?
+  subjectId String?
+  /** HOURLY | DAILY | CUSTOM */
+  recurrence  String @default("HOURLY")
+  /** Only for CUSTOM: explicit slot datetimes. */
+  customDates  DateTime[] @default([])
+  durationSeconds Int @default(15)
+
+  startAt   DateTime @default(now())
+  nextRunAt DateTime @default(now())
+  enabled   Boolean  @default(true)
+  runCount  Int      @default(0)
+  lastRunAt DateTime?
+  lastStatus String?
+  /** Structured failure for TEXT_POST/VIDEO slots: {code, platform, retryable, fix, slotIso, at}. */
+  lastError Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, enabled, nextRunAt])
+}
+
+// ─── Persistent alerts (notification feed for dashboard + automations) ──────
+// Derived workflow nudges stay computed on read (/api/alerts); these rows are
+// durable notifications created by automations or manual "run" actions.
+
+model Alert {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String?
+
+  title    String
+  detail   String?
+  severity String   @default("info")
+  href     String?
+  read     Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain? @relation(fields: [businessBrainId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, read])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Feature 32: AI Community Manager (suggested replies + approval gate) ──
+// AI drafts a reply for each inbox message: classification, escalation flag,
+// and lead qualification. Sensitive categories (COMPLAINT, ESCALATION) or
+// explicitly-flagged messages require human approval before sending.
+
+enum ReplyStatus {
+  NONE
+  DRAFTED
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  SENT
+}
+
+model SuggestedReply {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  inboxMessageId  String   @unique
+
+  /** The drafted reply text. */
+  reply           String   @db.Text
+  /** Why the AI picked this reply (classification + reasoning snippet). */
+  rationale       String?
+  /** true when the AI recommends a human review before sending. */
+  needsApproval   Boolean  @default(true)
+  /** COMPLAINT / ESCALATION / QUESTION / LEAD_QUALIFICATION … */
+  actionType      String   @default("REPLY")
+  /** Lead qualification hint when the message looks like a buyer. */
+  leadQualification String?
+  status          ReplyStatus @default(DRAFTED)
+  /** Feedback note when a human edited/overrode the draft. */
+  humanNote       String?
+  sentAt          DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  inboxMessage    InboxMessage  @relation(fields: [inboxMessageId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+}
+
+// ─── Feature 35: Ad account connections (Meta / Google / TikTok) ────────────
+// One row per connected ad account. The Google Ads worker falls back to
+// GOOGLE_ADS_CUSTOMER_ID env when no row exists (back-compat).
+
+enum AdPlatform {
+  META
+  GOOGLE
+  TIKTOK
+}
+
+model AdAccount {
+  id              String     @id @default(cuid())
+  organizationId  String
+  businessBrainId  String
+
+  platform        AdPlatform
+  /** Provider-side account/customer id (Meta act-…, Google XXX-XXX-XXXX, TikTok advertiser id). */
+  externalAccountId String
+  /** Display name, e.g. "Business Manager — Ad Account 1". */
+  name            String
+  /** Business Manager / manager account id, when the platform has one (Meta). */
+  managerAccountId String?
+  /** Stored token for API calls (auth deferred — same caveat as SocialAccount). */
+  token           String?
+  status          String     @default("ACTIVE")
+  /** Raw capabilities/permissions the provider reported. */
+  metadata        Json?
+  lastSyncedAt    DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  organization    Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain  @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adCreatives     AdCreative[]
+  audienceSegments AudienceSegment[]
+  budgetRecommendations AdBudgetRecommendation[]
+  adCampaigns     AdCampaign[]
+  hooks           AdHook[]
+  winningCreatives WinningCreative[]
+  conversionEvents ConversionEvent[]
+
+  @@unique([organizationId, platform, externalAccountId])
+  @@index([organizationId, status])
+}
+
+// ─── Feature 37: Ad creative generator (multiple variants) ─────────────────
+// AI generates A/B/C/D variants (primary text, headline, description, CTA +
+// media concept). Each variant can be attached to a campaign and tracked.
+
+model AdCreative {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  campaignId      String?
+  adAccountId     String?
+  /** Ad campaign this creative belongs to (Feature 40) for performance rollups. */
+  adCampaignId    String?
+  /** Variant label: "A" | "B" | "C" | "D" … */
+  variant         String
+  format          String   @default("IMAGE")   // IMAGE | VIDEO | CAROUSEL
+  primaryText     String   @db.Text
+  headline        String
+  description     String?
+  cta             String?
+  /** Prompt/concept for generating the visual (fed to Image Studio). */
+  mediaPrompt     String?
+  mediaAssetId    String?
+  status          String   @default("DRAFT")   // DRAFT | APPROVED | LAUNCHED
+  performance     Json?
+  /** Feature 46: creative fatigue detector flags cumulative CTR decline. */
+  fatigued        Boolean  @default(false)
+  fatiguedAt      DateTime?
+  fatigueNote     String?
+  /** Feature 46: 5 AI-suggested refresh variations generated when fatigued. */
+  refreshSuggestions Json?
+  createdAt        DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  campaign        Campaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  adAccount      AdAccount?   @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+  adCampaign      AdCampaign? @relation(fields: [adCampaignId], references: [id], onDelete: SetNull)
+  adCampaignDaily AdCampaignDaily[]
+  hooks           AdHook[]
+  winningCreatives WinningCreative[]
+  leads           Lead[]
+  conversionEvents ConversionEvent[]
+
+  @@index([organizationId, campaignId])
+  @@index([organizationId, status])
+  @@index([organizationId, adCampaignId])
+}
+
+// ─── Feature 38: Audience builder ───────────────────────────────────────────
+// Named audience definitions the ads engine can target: cold/warm segments,
+// website visitors, engaged users, customers, lookalikes (where supported),
+// and retargeting pools. Bound to a platform ad account when synced.
+
+model AudienceSegment {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adAccountId     String?
+
+  name            String
+  /** COLD | WARM | WEBSITE_VISITORS | ENGAGED | CUSTOMERS | LOOKALIKE | RETARGETING */
+  type            String
+  description     String?
+  /** Definition payload: rules, source lists, lookalike seed, size hint. */
+  definition      Json
+  /** Provider-side audience id once synced (Meta custom audience, Google list…). */
+  externalAudienceId String?
+  /** Best-known size from the provider. */
+  approxSize      Int?
+  status          String   @default("DRAFT")  // DRAFT | SYNCED | FAILED
+  lastSyncedAt    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: SetNull)
+  adAccount      AdAccount?   @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+  adCampaigns    AdCampaign[]
+
+  @@index([organizationId, type])
+  @@index([organizationId, status])
+}
+
+// ─── Feature 39: Ad budget optimizer ────────────────────────────────────────
+// Compares CPA/ROAS across campaigns/platforms once enough data accumulates
+// and recommends reallocations. Recommendations are human-reviewed before any
+// spend changes — never auto-applied.
+
+model AdBudgetRecommendation {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adAccountId     String?
+  campaignId      String?
+
+  /** The campaign/platform pair being compared, e.g. "Meta — Campaign A". */
+  subject         String
+  cpa             Float?
+  roas            Float?
+  spend           Float?
+  /** RECOMMENDATION: scale_up | scale_down | hold | investigate | stop */
+  recommendation  String
+  reasoning       String   @db.Text
+  confidence     String   @default("MEDIUM")  // LOW | MEDIUM | HIGH
+  /** Estimated weekly delta if applied, in the org currency. */
+  estimatedImpact Float?
+  status          String   @default("PENDING") // PENDING | APPROVED | DISMISSED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adAccount      AdAccount?   @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+  campaign       Campaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Feature 40: Ad campaigns + daily metrics (performance dashboard) ───────
+// One AdCampaign row per platform ad campaign; AdCampaignDaily stores the
+// raw daily reporting snapshot (spend / impressions / reach / clicks / leads /
+// conversions / revenue / frequency). A daily row may be scoped to one
+// creative (adCreativeId) so per-creative analytics (Feature 41) and fatigue
+// detection (Feature 46) share the same source of truth. Metrics are ingested
+// from the platform adapter or recorded manually — no platform data is
+// invented.
+
+model AdCampaign {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adAccountId     String?
+  audienceSegmentId String?
+
+  name               String
+  /** META | GOOGLE | TIKTOK */
+  platform           String
+  /** lead_gen | conversions | brand | traffic | … (free-form) */
+  objective          String?
+  dailyBudget        Float?
+  /** ACTIVE | PAUSED | COMPLETED */
+  status             String   @default("ACTIVE")
+  /** Provider-side campaign id once synced with the platform. */
+  externalCampaignId String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain   BusinessBrain    @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adAccount       AdAccount?       @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+  audienceSegment AudienceSegment? @relation(fields: [audienceSegmentId], references: [id], onDelete: SetNull)
+  dailyMetrics    AdCampaignDaily[]
+  creatives       AdCreative[]
+  leads           Lead[]
+  conversionEvents ConversionEvent[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, platform])
+}
+
+model AdCampaignDaily {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adCampaignId    String
+  /** When set, this row is one creative's metrics inside the campaign. */
+  adCreativeId    String?
+
+  forDate      DateTime
+  impressions  Float    @default(0)
+  reach        Float    @default(0)
+  clicks       Float    @default(0)
+  spend        Float    @default(0)
+  leads        Float    @default(0)
+  conversions  Float    @default(0)
+revenue      Float    @default(0)
+  /** Impressions ÷ reach (how often each person saw the ad). Null when reach data is missing. */
+  frequency    Float?
+  /** Raw provider payload for debugging. */
+  raw          Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adCampaign   AdCampaign  @relation(fields: [adCampaignId], references: [id], onDelete: Cascade)
+  adCreative   AdCreative? @relation(fields: [adCreativeId], references: [id], onDelete: SetNull)
+
+  @@unique([adCampaignId, adCreativeId, forDate])
+  @@index([organizationId, forDate])
+  @@index([organizationId, adCreativeId])
+}
+
+// ─── Feature 42: Hook intelligence ───────────────────────────────────────────
+// Stores the hook line (and video asset when present) per platform/audience
+// with its measured CTR / watch time / conversions / CPA / revenue so the AI
+// can learn which hook types win. `hookType` is classified deterministically
+// by keyword rules; `performance.insights` holds the pattern-discovery pass
+// output (best/worst hook types + optional LLM narrative).
+
+enum HookType {
+  CURIOSITY
+  DISCOUNT
+  EDUCATION
+  SOCIAL_PROOF
+  URGENCY
+  PAIN_POINT
+  RESULT
+  QUESTION
+  OTHER
+}
+
+model AdHook {
+  id              String     @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adCreativeId    String?
+  adAccountId     String?
+
+  text          String   @db.Text
+  hookType      HookType @default(OTHER)
+  platform      String
+  objective     String?
+  /** Free-text audience the hook ran against (segment name or description). */
+  audienceLabel String?
+  /** Video / image asset the hook opened into (media asset id, not URL). */
+  mediaAssetId  String?
+
+  impressions     Float @default(0)
+  clicks          Float  @default(0)
+  conversions     Float  @default(0)
+  watchTimeSeconds Float @default(0)
+  ctr             Float?
+  cpa             Float?
+  revenue         Float?
+  /** Snapshot + AI pattern insights ({ pattern, bestHookTypes[], worstHookTypes[], narrative }). */
+  performance     Json?
+  /** TRACKING | WINNING | LOSING | ARCHIVED */
+  status          String   @default("TRACKING")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adCreative    AdCreative?  @relation(fields: [adCreativeId], references: [id], onDelete: SetNull)
+  adAccount     AdAccount?   @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, hookType])
+  @@index([organizationId, status])
+}
+
+// ─── Feature 43: Winning creative memory ─────────────────────────────────────
+// Long-term "marketing memory": the hooks, headlines, images, videos, CTAs,
+// audiences, offers, platforms and posting times that have actually won, with
+// the evidence and metrics that made them winners. The scan promotes proven
+// elements from creative analytics + hook intelligence; the memory feeds
+// refresh suggestions for fatigued creatives (Feature 46).
+
+enum WinningElementType {
+  HOOK
+  HEADLINE
+  IMAGE
+  VIDEO
+  CTA
+  AUDIENCE
+  OFFER
+  PLATFORM
+  TIME
+}
+
+model WinningCreative {
+  id              String             @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  sourceCreativeId String?
+  adAccountId     String?
+
+  elementType WinningElementType
+  /** The winning element itself (hook text, headline, CTA, audience name, offer…). */
+  value       String     @db.Text
+  /** Where it won: { sourceCreativeId, campaignIds[], platform, date }. */
+  evidence    Json?
+  /** Why it won: { ctr, cpa, roas, clicks, conversions } of the winning run. */
+  metrics     Json?
+  timesWon    Int        @default(1)
+  lastWonAt   DateTime?
+  /** ACTIVE | ARCHIVED */
+  status      String     @default("ACTIVE")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  sourceCreative AdCreative?  @relation(fields: [sourceCreativeId], references: [id], onDelete: SetNull)
+  adAccount     AdAccount?    @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, elementType])
+  @@index([organizationId, status])
+}
+
+// ─── Feature 44: AI ad analyst (daily report) ────────────────────────────────
+// One row per org/day produced by the scheduled ad-intel worker (or manual
+// run): headline summary, metric deltas vs the previous period, and optional
+// LLM narrative comparing campaigns, creatives, and platforms.
+
+model AdAnalystReport {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  reportDate  DateTime
+  type        String   @default("DAILY")
+  summary     String?  @db.Text
+  /** Narrative sections (LLM or data-only fallback): { sections[], actionItems[] }. */
+  content     Json?
+  /** Metric deltas vs previous period: { spend, cpa, ctr, roas, perCampaign, perPlatform }. */
+  metrics     Json?
+  /** LLM findings: anomalies + opportunities the report called out. */
+  insights    Json?
+  status      String   @default("COMPLETED")
+  generatedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportDate])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Feature 48: Conversion tracking (ad → click → website → lead → purchase) ──
+// Every touchpoint of a customer journey is one row. `conversionId` groups the
+// journey (one click → website visit → lead → purchase = one conversion id, one
+// `sourceKey` per touch). PURCHASE rows carry revenue in `value`. Multi-touch
+// attribution (Feature 49) is computed over these events.
+
+enum ConversionFunnelStage {
+  AD_CLICK
+  WEBSITE_VISIT
+  LEAD
+  PURCHASE
+}
+
+model ConversionEvent {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  adCampaignId    String?
+  adCreativeId    String?
+  adAccountId     String?
+
+  /** External dedupe key (e.g. {click_id}, {gclid}, {fbclid}). Unique per org. */
+  sourceKey     String
+  /** Customer journey grouping — all touches of one conversion share this. */
+  conversionId  String
+  eventType     ConversionFunnelStage
+  /** Revenue captured at PURCHASE (and optionally value at earlier stages). */
+  value         Float?
+  /** META | GOOGLE | TIKTOK | WEBSITE | CRM … */
+  source        String?
+  occurredAt    DateTime
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  adCampaign    AdCampaign?   @relation(fields: [adCampaignId], references: [id], onDelete: SetNull)
+  adCreative    AdCreative?   @relation(fields: [adCreativeId], references: [id], onDelete: SetNull)
+  adAccount     AdAccount?    @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, sourceKey])
+  @@index([organizationId, eventType])
+  @@index([organizationId, conversionId])
+  @@index([organizationId, occurredAt])
+}
+
+// ─── Feature 50: CRM — customers, deals, revenue ─────────────────────────────
+// The Ad → Lead → Customer → Revenue chain: an ad campaign/creative produces a
+// Lead (Native to the existing Lead model), a lead converts to a Customer, and
+// a Customer generates Revenue rows. Deals track the pipeline in between.
+// Every hop keeps the source (campaign / platform / product) so learning
+// (Feature 53) and sales insights (Feature 52) can attribute across sources.
+
+model Customer {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  /** The lead this customer converted from (null = imported customer). */
+  leadId          String?  @unique
+
+  name            String
+  email           String?
+  phone           String?
+  company         String?
+  /** ACTIVE | CHURNED | VIP */
+  status          String    @default("ACTIVE")
+  /** Rolling total of Revenue.amount for this customer. */
+  totalRevenue    Float     @default(0)
+  firstPurchaseAt DateTime?
+  lastPurchaseAt  DateTime?
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  lead          Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  deals         Deal[]
+  revenue       Revenue[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+}
+
+model Deal {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  leadId          String?
+  customerId      String?
+
+  title            String
+  value            Float    @default(0)
+  /** NEW | QUALIFIED | PROPOSAL | NEGOTIATION | CLOSED_WON | CLOSED_LOST */
+  stage            String   @default("NEW")
+  /** OPEN | WON | LOST */
+  status           String   @default("OPEN")
+  probability      Float?
+  expectedCloseDate DateTime?
+  closedAt         DateTime?
+  /** Source attribution carried through the deal. */
+  sourceCampaign   String?
+  sourcePlatform   String?
+  note             String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  lead          Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  customer      Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([organizationId, stage])
+  @@index([leadId])
+  @@index([customerId])
+}
+
+model Revenue {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  customerId      String?
+  leadId          String?
+
+  amount          Float
+  currency        String?
+  /** Campaign attribution label (free text / campaign name). */
+  sourceCampaign  String?
+  /** Platform attribution label (META | GOOGLE | TIKTOK | ORGANIC …). */
+  sourcePlatform  String?
+  /** Which product the revenue came from. */
+  product         String?
+  occurredAt      DateTime @default(now())
+  /** External dedupe key (e.g. invoice id). Unique when present. */
+  sourceKey       String?
+  createdAt       DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  customer      Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  lead          Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, sourceKey])
+  @@index([organizationId, occurredAt])
+  @@index([customerId])
+  @@index([organizationId, sourcePlatform])
+  @@index([organizationId, product])
+}
+
+// ─── Feature 53: AI Marketing Learning Engine ─────────────────────────────────
+// The core intellectual system. Each row is one derived, evidence-backed
+// finding (e.g. "Men 25–34 · Instagram · Educational Reels → problem-focused
+// hooks earn 2.4× CTR"). Evidence records the campaigns/creatives/impressions
+// behind the finding so confidence is auditable, not claimed.
+
+enum LearningConfidence {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model MarketingLearning {
+  id              String            @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  /** Audience label the finding applies to (e.g. "Men 25–34"). */
+  audience        String?
+  /** Platform label (INSTAGRAM | TIKTOK | META | GOOGLE …). */
+  platform        String?
+  /** Content/creative type the finding is about (e.g. "Educational Reels"). */
+  contentTopic    String?
+  /** The finding itself. */
+  finding         String   @db.Text
+  confidence      LearningConfidence
+  /** Evidence { campaigns, creatives, impressions, clicks, conversions, ctr, cpa }. */
+  evidence        Json?
+  /** What produced it: AD_ANALYTICS | HOOKS | CRM | CONTENT | EXPERIMENT. */
+  source          String   @default("AD_ANALYTICS")
+  /** ACTIVE | ARCHIVED */
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([organizationId, source])
+  @@index([organizationId, platform])
+}
+
+// ─── Feature 54: Marketing Memory (permanent learned-facts DB) ────────────────
+// The 10 winning-element categories the business has proven over time. Entries
+// are promoted from WinningCreative rows, learnings, and experiments; the
+// memory feeds strategy evolution, experiment formation, and content refreshes.
+
+enum MemoryElementType {
+  AUDIENCE
+  PLATFORM
+  FORMAT
+  HOOK
+  OFFER
+  CTA
+  CREATIVE
+  TIME
+  PRICE_POINT
+  CAMPAIGN
+}
+
+model MarketingMemory {
+  id              String             @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  elementType MemoryElementType
+  /** The winning element itself (hook text, audience name, price point…). */
+  value       String   @db.Text
+  /** Evidence { source, winningCreativeIds, campaigns, metrics }. */
+  evidence    Json?
+  /** How many times this element has been reconfirmed as a winner. */
+  confirmations Int    @default(1)
+  /** ACTIVE | ARCHIVED */
+  status      String   @default("ACTIVE")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, businessBrainId, elementType, value])
+  @@index([organizationId, elementType])
+  @@index([organizationId, status])
+}
+
+// ─── Feature 57: AI Recommendations Center ────────────────────────────────────
+// Durable, actionable command-center items. Rows are generated deterministically
+// from performance data (anomalies, winning outliers, stale tactics), carry a
+// priority + an action verb/button target, and move through OPEN → (ACKNOWLEDGED
+// | DONE | DISMISSED) as the owner acts on them.
+
+enum RecommendationPriority {
+  URGENT
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum RecommendationStatus {
+  OPEN
+  ACKNOWLEDGED
+  DONE
+  DISMISSED
+}
+
+model Recommendation {
+  id              String                @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  priority  RecommendationPriority @default(MEDIUM)
+  /** PERFORMANCE | CONTENT | AUDIENCE | BUDGET | PROCESS */
+  category  String
+  title     String
+  detail    String   @db.Text
+  /** FIX | GENERATE | REVIEW | ADJUST */
+  action    String   @default("REVIEW")
+  /** Short button label ("Fix it", "Generate content", "Review"). */
+  actionLabel String?
+  /** UI deep-link the action button opens. */
+  href      String?
+  /** What detected it: ANOMALY | WINNING_CREATIVE | CONTENT_REUSE | BUDGET. */
+  source    String   @default("ANALYSIS")
+  /** Context payload (entity ids, metrics) for the remediation UI. */
+  payload   Json?
+  status    RecommendationStatus @default(OPEN)
+  // ─── Marketing Plan workflow ─────────────────────────────────────────
+  /** DRAFT | PUBLISH | RESTRICTED | FINANCIAL — action-type tier. */
+  tier      String   @default("draft")
+  /** KNOWN | INFERRED | PREDICTED — deterministic from evidence source. */
+  epistemic String   @default("inferred")
+  /** Blended confidence 0-1 (null = not yet scored). */
+  confidence Float?
+  /** Confidence breakdown { llmRaw, completeness, calibrationFactor }. */
+  confidenceBreakdown Json?
+  /** Which strategy/plan produced this (plain id, indexed). */
+  strategyId String?
+  /** Evidence row ids backing this recommendation. */
+  evidenceIds String[] @default([])
+  /** Who/what created it (agent name). */
+  createdByAgent String?
+  /** Measured outcome once DONE: positive | negative | neutral. */
+  outcome   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId, strategyId])
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([organizationId, priority])
+  @@index([organizationId, source])
+}
+
+// ─── Feature 58: AI Autopilot Levels ──────────────────────────────────────────
+// One config per business brain. ASSISTANT = AI recommends, human executes;
+// COPILOT = AI prepares, human approves, AI executes; AUTOPILOT = AI executes
+// within user-defined limits. `limits` holds the guardrails:
+//   { maxDailyBudgetIncreasePct, maxDailySpend, requireApprovalBeforePublish,
+//     requireBrandCompliance, allowedActions[] }
+
+enum AutopilotLevel {
+  ASSISTANT
+  COPILOT
+  AUTOPILOT
+}
+
+model AutopilotConfig {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  level   AutopilotLevel @default(ASSISTANT)
+  enabled Boolean        @default(false)
+  limits  Json?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, businessBrainId])
+  @@index([organizationId, level])
+}
+
+// ─── Feature 59: AI Marketing Rules ───────────────────────────────────────────
+// Owner-defined guardrails every AI agent inherits. Rules are injected into
+// generation/approval prompts and enforced by a compliance check on candidate
+// copy (forbidden words/phrases, required elements like CTA or logo mentions).
+
+enum RuleType {
+  FORBID
+  REQUIRE
+}
+
+model MarketingRule {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  type       RuleType
+  /** DISCOUNT | COMPETITOR | POLITICAL | MEDICAL | WORD | CTA | LOGO | CLAIM | OTHER */
+  category   String
+  /** The forbidden word/phrase, or the element that must appear. */
+  value      String   @db.Text
+  description String?
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, enabled])
+  @@index([organizationId, category])
+}
+
+// ─── Features 60–61: Approval System + Collaboration ─────────────────────────
+// F60: production entities (content asset/batch, strategy, campaign, ad
+// creative, email, landing page, calendar) ride a multi-stage workflow:
+// AI Draft → Manager Review → (Client Review) → Approved → Scheduled. Each
+// request freezes a snapshot of the entity at submission and keeps a stage
+// timeline; nothing publishes until every stage in its workflow is complete.
+//
+// F61: collaboration — threaded comments + @mentions, tasks + assignments,
+// approvals, frozen entity versions, and a full change-history feed.
+
+enum ApprovalWorkflow {
+  // AI draft → internal reviewer → approved.
+  INTERNAL
+  // AI draft → internal reviewer → client → approved (typical agency mode).
+  AGENCY
+}
+
+enum ApprovalStage {
+  AI_DRAFT
+  MANAGER_REVIEW
+  CLIENT_REVIEW
+  APPROVED
+  SCHEDULED
+  REJECTED
+}
+
+/** Who performed an approval action (used for stage transitions). */
+enum ApprovalActor {
+  MANAGER
+  CLIENT
+  SYSTEM
+}
+
+model ApprovalRequest {
+  id              String           @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  requestedById   String?
+
+  /** The thing being approved (multi-typed entity pointer + frozen snapshot). */
+  entityType      String
+  entityId        String
+  title           String
+  /** Frozen copy of the entity's content at submission time. */
+  snapshot        Json?
+  /** INTERNAL | AGENCY — which stage chain this request runs through. */
+  workflow        ApprovalWorkflow @default(AGENCY)
+  /** Current stage of the AI → Manager → [Client] → Approved → Scheduled chain. */
+  stage           ApprovalStage    @default(AI_DRAFT)
+  /** Internal reviewer responsible for the MANAGER_REVIEW stage. */
+  assignedReviewerId String?
+  /** Manager decision. */
+  managerApproved Boolean?
+  /** Client decision (AGENCY workflow). */
+  clientApproved  Boolean?
+  clientName      String?
+  clientEmail     String?
+  /** Where it should go live once approved (sets stage → SCHEDULED). */
+  scheduledFor    DateTime?
+  /** Free-text: submitter note, reviewer feedback, rejection reason. */
+  note            String?
+  submittedAt     DateTime?
+  managerReviewedAt DateTime?
+  clientReviewedAt  DateTime?
+  approvedAt      DateTime?
+  scheduledAt     DateTime?
+  dueAt           DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  organization      Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain     BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  requestedBy       User?         @relation("ApprovalRequestRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
+  assignedReviewer  User?         @relation("ApprovalRequestReviewedBy", fields: [assignedReviewerId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, stage])
+  @@index([entityType, entityId])
+  @@index([assignedReviewerId])
+}
+
+enum TaskStatus {
+  OPEN
+  IN_PROGRESS
+  DONE
+  ARCHIVED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model CollaborationTask {
+  id              String       @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  createdById     String?
+  assigneeId      String?
+  /** Optional pointer to the entity this task is about (content, campaign…). */
+  entityType      String?
+  entityId        String?
+  title           String
+  description     String?
+  status          TaskStatus   @default(OPEN)
+  priority        TaskPriority @default(MEDIUM)
+  dueAt           DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  createdBy  User? @relation("TaskCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  assignee   User? @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([organizationId, assigneeId])
+  @@index([organizationId, entityType, entityId])
+}
+
+model Comment {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  authorId        String?
+  entityType      String
+  entityId        String
+  body            String
+  parentId        String?
+  /** Resolved @mention targets: [{ name, userId }] for the mention surface. */
+  mentions        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  author        User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([organizationId, createdAt])
+}
+
+// ─── F61: change history + frozen entity versions (audit trail) ───────────────
+
+enum ActivityAction {
+  CREATED
+  UPDATED
+  STATUS_CHANGED
+  VERSIONED
+  SUBMITTED
+  APPROVED
+  REJECTED
+  SCHEDULED
+  COMMENTED
+  ASSIGNED
+  TASK_COMPLETED
+  PUBLISHED
+}
+
+model ActivityLog {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  userId          String?
+  entityType      String
+  entityId        String
+  action          ActivityAction
+  detail          Json?
+  createdAt       DateTime       @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, entityType, entityId, createdAt])
+  @@index([organizationId, createdAt])
+}
+
+model EntityVersion {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  createdById     String?
+  entityType      String
+  entityId        String
+  version         Int
+  /** Frozen copy of the entity at snapshot time. */
+  snapshot        Json?
+  reason          String?
+  createdAt       DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+  createdBy     User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([entityType, entityId, version])
+  @@index([organizationId, entityType, entityId])
+}
+
+// ─── Feature 75-80, 85-86: Revenue Intelligence Suite ────────────────────────
+// Derivative persistence for the executive layer: persisted offer options,
+// pricing simulations, and monthly health snapshots so results are auditable.
+
+enum OfferRecommendationType {
+  HERO
+  BUNDLE
+  VOLUME
+  CATEGORY_PROMO
+}
+
+enum OfferRecommendationStatus {
+  OPEN
+  ADOPTED
+  DISMISSED
+}
+
+model OfferRecommendation {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  productIds      Json
+  offerType       OfferRecommendationType
+  headline        String
+  discountPct     Float?
+  priceFloor      Float?
+  marginAfter     Float
+  viable          Boolean
+  rationale       String
+  status          OfferRecommendationStatus @default(OPEN)
+  generatedBy     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+}
+
+enum PricingRecommendation {
+  RAISE
+  LOWER
+  KEEP
+}
+
+model PricingSimulation {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  productId       String
+
+  productName         String
+  currentPrice        Float
+  newPrice            Float
+  priceDeltaPct       Float
+  volumeDeltaPct      Float
+  projectedUnits      Float
+  projectedRevenue    Float
+  currentContribution Float
+  projectedContribution Float
+  contributionDelta   Float
+  revenueMaxPrice     Float
+  priceFloor          Float
+  elasticity          Float   @default(-2)
+  recommendation      PricingRecommendation
+  createdAt           DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+model MarketingHealthSnapshot {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  composite  Int
+  rating     String
+  weakest    String?
+  dimensions Json
+
+  revenueLast30 Float
+  revenuePrev30 Float
+  roas          Float
+  leadCount     Int
+  leadPrev      Int
+  conversions   Int
+
+  createdAt DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+// ─── Marketing Plan workflow: evidence, assumptions, funnel rollup ─────────
+// Evidence (§6.3): every fact the AI cites, dedup'd, with a typed source so
+// epistemic badges (known/inferred/predicted) are deterministic.
+
+enum EvidenceSource {
+  BUSINESS_BRAIN
+  APPROVED_DOCUMENT
+  ANALYTICS_FACT
+  CRM_RECORD
+  AD_PLATFORM
+  ATTRIBUTION_MODEL
+  SCORING_MODEL
+  FORECAST_ENGINE
+  LLM_ANALYSIS
+}
+
+model Evidence {
+  id              String         @id @default(cuid())
+  organizationId  String
+  businessBrainId String?
+
+  source      EvidenceSource
+  /** FK to the underlying row (order id, report id, analytics fact id…). */
+  sourceId    String?
+  sourceType  String?
+  /** Human-readable summary shown behind "View evidence". */
+  excerpt     String?
+  rawValue    Json?
+  /** business | product | campaign | channel + optional scope id. */
+  scope       String? 
+  scopeId     String?
+  observedAt  DateTime @default(now())
+  validFrom   DateTime @default(now())
+  validUntil  DateTime?
+  createdAt   DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, source])
+  @@index([organizationId, scope, scopeId])
+  @@index([organizationId, observedAt])
+}
+
+// Assumptions: live risk dependencies of a plan. Written by the Strategy
+// Agent at generation time, validated by a nightly job. Breakage creates a
+// new recommendation (REVISE_PLAN) on the same plan.
+
+enum AssumptionState {
+  HOLDING
+  AT_RISK
+  BROKEN
+  RESOLVED
+  OBSOLETE
+}
+
+model PlanAssumption {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+  /** Which strategy/plan this assumption belongs to (nullable = business-wide). */
+  strategyId      String?
+
+  key             String
+  label           String
+  category        String   @default("METRIC_STABILITY")
+  currentValue    Float?
+  unit            String?
+  baselineValue   Float?
+  baselineWindow  String?  @default("30d")
+  minValue        Float?
+  maxValue        Float?
+  tolerancePct    Float?
+  evidenceIds     String[] @default([])
+  sourceType      String?
+  epistemic       String   @default("predicted")
+  severity        String   @default("IMPORTANT")
+  impactIfBroken  String?
+  state           AssumptionState @default(HOLDING)
+  lastCheckedAt   DateTime @default(now())
+  brokenAt        DateTime?
+  brokenValue     Float?
+  resolvedAt      DateTime?
+  createdByAgent  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, strategyId, key])
+  @@index([organizationId, state])
+  @@index([organizationId, strategyId])
+}
+
+// Funnel rollup: one row per org per day per stage, written nightly by the
+// rollup job from ad_metrics + leads + customers. Dashboards read this
+// (30 rows), never raw events.
+
+enum FunnelStage {
+  IMPRESSIONS
+  CLICKS
+  LEADS
+  MQLS
+  CUSTOMERS
+}
+
+model FunnelFact {
+  id            String      @id @default(cuid())
+  organizationId String
+  date          DateTime    @db.Date
+  stage         FunnelStage
+  value         Int         @default(0)
+  sourceDomain  String?
+  confidence    String?     @default("high")
+  attributionModel String?
+  campaignBreakdown Json?
+  createdAt     DateTime    @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, date, stage])
+  @@index([organizationId, date])
+}
+
+// LTV cohorts, recomputed weekly (too expensive per request).
+
+model CustomerCohort {
+  id            String   @id @default(cuid())
+  organizationId String
+  cohortMonth   DateTime @db.Date
+  customerCount Int      @default(0)
+  revenueMonth1 Float    @default(0)
+  revenueMonth3 Float    @default(0)
+  revenueMonth6 Float    @default(0)
+  revenueMonth12 Float   @default(0)
+  ltv12mo       Float    @default(0)
+  computedAt    DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, cohortMonth])
+  @@index([organizationId, cohortMonth])
+}
+
+// Agent calibration: empirical accuracy per agent + task type, updated
+// nightly from recommendation outcomes. Feeds the confidence blend.
+
+model AgentCalibration {
+  id                String   @id @default(cuid())
+  organizationId    String?
+  agentName         String
+  taskType          String
+  windowSize        Int      @default(100)
+  correctCount      Int      @default(0)
+  totalCount        Int      @default(0)
+  calibrationFactor Float    @default(1.0)
+  lastUpdatedAt     DateTime @default(now())
+
+  organization  Organization?  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, agentName, taskType])
+}
+
+// Share tokens: scoped read-only public links for plans.
+
+enum ShareScope {
+  FULL_PLAN
+  SUMMARY_ONLY
+  CUSTOM
+}
+
+model ShareToken {
+  id              String     @id @default(cuid())
+  organizationId  String
+  /** SHA-256 hex of the token — raw token is returned once, never stored. */
+  tokenHash       String     @unique
+  /** Strategy/plan id being shared. */
+  strategyId      String
+  createdBy       String?
+  scope           ShareScope @default(FULL_PLAN)
+  includedSections String[]  @default([])
+  expiresAt       DateTime?
+  revokedAt       DateTime?
+  maxViews        Int?
+  viewCount       Int        @default(0)
+  requirePassword Boolean    @default(false)
+  passwordHash    String?
+  createdAt       DateTime   @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  views         ShareView[]
+
+  @@index([organizationId, strategyId])
+}
+
+model ShareView {
+  id            String   @id @default(cuid())
+  organizationId String
+  shareTokenId  String
+  ipHash        String?
+  userAgent     String?
+  referrer      String?
+  viewedAt      DateTime @default(now())
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  shareToken    ShareToken @relation(fields: [shareTokenId], references: [id], onDelete: Cascade)
+
+  @@index([shareTokenId, viewedAt])
+}
+
+// ─── Landing Pages (Campaign landers: section-stack builder) ─────────────────
+// Section-stack builder, not a free-form site builder. Each page is a hero +
+// an ordered sections array [{ id, type, visible, order, props }]. Status is a
+// plain string (DRAFT | IN_REVIEW | LIVE | ARCHIVED) validated in the API layer.
+
+model LandingPage {
+  id              String   @id @default(cuid())
+  organizationId  String
+  businessBrainId String
+
+  name          String
+  slug          String
+  /** DRAFT | IN_REVIEW | LIVE | ARCHIVED */
+  status        String   @default("DRAFT")
+  /** product | lead-magnet | event | custom */
+  template      String   @default("product")
+  trafficSource String?
+  /** lead | purchase | booking | signup | other */
+  goal          String?
+  personaId     String?
+  campaignId    String?
+  /** Structured hero: { headline, subhead, cta, imageUrl }. */
+  hero          Json?
+  /** Ordered section stack: [{ id, type, visible, order, props }]. */
+  sections      Json?
+  /** SEO: { title, description, ogImage }. */
+  seo           Json?
+  /** Id of the parent page this was duplicated from as an A/B variant. */
+  variantOfId   String?
+  /** Linked experiment id (variant test). */
+  abTestId      String?
+  /** Public preview token (raw, revocable) for the /lp/[token] preview page. */
+  previewToken  String?  @unique
+  /** Custom hostname serving this page (e.g. shop.example.com). Globally unique, lowercase. */
+  customDomain  String?  @unique
+  publishedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  businessBrain BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, slug])
+  @@index([organizationId, status])
+  @@index([businessBrainId])
+}
+
+// ─── Billing: plans, entitlements, subscriptions ─────────────────────────────
+// Limits are per-ORGANIZATION, not per-user: workspaces, brands, social
+// accounts and AI credits are all org-scoped in this schema, so that is the
+// unit that gets metered. A subscription is 1:1 with an Organization.
+//
+// Plan limits (workspaces/brands/social/seats) and the AI credit wallet are
+// deliberately separate: the subscription says what the workspace may have,
+// the wallet says how much AI it may burn this period.
+//
+// There is no hard-coded tier check anywhere in the app. Every gate reads the
+// Plan row through `@/lib/billing`, so changing a limit or a price is a data
+// edit, not a deploy.
+
+enum PlanTier {
+  FREE
+  PRO
+  GROWTH
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+  PAUSED
+}
+
+/// A sellable tier. Seeded from the PLAN_CATALOG in @ai-marketing-os/domain so
+/// the UI, the entitlement checks and the seed can never disagree on the caps.
+model Plan {
+  id          String   @id @default(cuid())
+  tier        PlanTier @unique
+  name        String
+  description String?
+  priceCents  Int      @default(0)
+  currency    String   @default("usd")
+  /// Billing period: "month" | "year".
+  interval    String   @default("month")
+  /** Creem product id for this tier (null for the free tier / local dev). */
+  creemProductId String? @unique
+  /** Numeric caps: { workspaces, brands, socialAccounts, seats, aiCreditsMonthly }. */
+  limits      Json?
+  /** Boolean flags: { attributionModels, experiments, creativeFatigue, … }. */
+  features    Json?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subscriptions Subscription[]
+
+  @@index([isActive, sortOrder])
+}
+
+/// The org's paid state. An org with no row here is on FREE — absence is the
+/// default, so a brand-new workspace is never locked out of the app.
+model Subscription {
+  id                   String             @id @default(cuid())
+  organizationId       String             @unique
+  planId               String
+  status               SubscriptionStatus @default(ACTIVE)
+
+  creemCustomerId     String?            @unique
+  creemSubscriptionId String?            @unique
+  creemProductId      String?
+  currentPeriodEnd    DateTime?
+  cancelAtPeriodEnd   Boolean            @default(false)
+  trialEndsAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  plan         Plan         @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([status])
+}
+
+/// Processed Creem event ids. Creem retries on any non-2xx and delivers
+/// duplicates, so a handler that is not idempotent will double-apply. The
+/// primary key IS the Creem event id, which makes the replay check a single
+/// insert that fails on the second delivery.
+model CreemEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+/// AI credit wallet: one row per org, the spendable balance for the period.
+/// Monthly grants + rollover are applied lazily on read (see @/lib/credits),
+/// so no cron is needed to keep balances current.
+model AiCreditWallet {
+  id                String   @id @default(cuid())
+  organizationId    String   @unique
+  /// Spendable right now (monthly grant + rollover + top-ups − spend).
+  balance           Int      @default(0)
+  /// Monthly allocation from the plan at the time of the last grant.
+  monthlyAllocation Int      @default(0)
+  /// Rollover carried into this period (capped at 2× allocation, 1 month).
+  rolloverCredits   Int      @default(0)
+  /// Start of the period the balance belongs to (UTC month start).
+  periodStart       DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+/// AI credit ledger: every grant/spend/refund/topup as an auditable row.
+/// The wallet balance is the source of truth for gating; this table is the
+/// receipt roll the Credit Usage page reads.
+model AiCreditLedger {
+  id             String   @id @default(cuid())
+  organizationId String
+  /// Negative = spend, positive = grant/topup/refund.
+  amount         Int
+  /// monthly_grant | rollover | usage | topup | refund | adjustment
+  reason         String
+  /// Feature tag that spent the credits (media-video, strategy, …).
+  feature        String?
+  step           String?
+  /// AiUsage.id when this entry paid for a recorded call.
+  referenceId    String?
+  /// Creem event/checkout id for top-ups.
+  providerRef    String?  @unique
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@index([referenceId])
+}
+
+/// Ask AI chat history. One conversation per topic thread; the dialog
+/// auto-creates it on the first question (title = truncated question) and
+/// appends both sides of every exchange so users can resume instead of
+/// re-asking. Org-scoped with cascade delete like every other workspace table.
+model AskConversation {
+  id             String   @id @default(cuid())
+  organizationId String
+  title          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  messages     AskMessage[]
+
+  @@index([organizationId, updatedAt])
+}
+
+model AskMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  /// "user" | "ai"
+  role           String
+  text           String   @db.Text
+  createdAt      DateTime @default(now())
+
+  conversation AskConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}

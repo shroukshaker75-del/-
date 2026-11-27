@@ -1,0 +1,105 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { resolveOrganizationId } from "@/lib/org";
+import {
+  advanceApprovalById,
+  assignApprovalReviewer,
+  deleteApprovalRequest,
+  getApprovalRequest,
+} from "@/lib/approval-features";
+
+const AdvanceSchema = z.object({
+  actor: z.enum(["MANAGER", "CLIENT", "SYSTEM"]),
+  approved: z.boolean(),
+  userId: z.string().optional(),
+  note: z.string().optional().or(z.literal("")),
+  scheduledFor: z.string().datetime().optional().or(z.literal("")),
+});
+
+const AssignSchema = z.object({
+  assignedReviewerId: z.string().nullable(),
+});
+
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const organizationId = await resolveOrganizationId(req);
+  if (!organizationId) {
+    return NextResponse.json({ error: "Organization required" }, { status: 403 });
+  }
+  const { id } = await params;
+  const request = await getApprovalRequest(organizationId, id);
+  if (!request) {
+    return NextResponse.json({ error: "Approval request not found" }, { status: 404 });
+  }
+  return NextResponse.json({ request });
+}
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const organizationId = await resolveOrganizationId(req);
+  if (!organizationId) {
+    return NextResponse.json({ error: "Organization required" }, { status: 403 });
+  }
+  const { id } = await params;
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  if (rawBody && typeof rawBody === "object" && "assignedReviewerId" in rawBody &&
+    !("actor" in rawBody)) {
+    const parsed = AssignSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Validation failed", issues: parsed.error.flatten() }, { status: 400 });
+    }
+    const updated = await assignApprovalReviewer(
+      organizationId,
+      id,
+      parsed.data.assignedReviewerId,
+    );
+    return NextResponse.json({ request: updated });
+  }
+
+  const parsed = AdvanceSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Validation failed", issues: parsed.error.flatten() }, { status: 400 });
+  }
+  try {
+    const request = await advanceApprovalById(organizationId, id, {
+      actor: parsed.data.actor,
+      approved: parsed.data.approved,
+      userId: parsed.data.userId,
+      note: parsed.data.note || null,
+      scheduledFor: parsed.data.scheduledFor ? new Date(parsed.data.scheduledFor) : undefined,
+    });
+    return NextResponse.json({ request });
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to advance approval" },
+      { status: 400 },
+    );
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const organizationId = await resolveOrganizationId(req);
+  if (!organizationId) {
+    return NextResponse.json({ error: "Organization required" }, { status: 403 });
+  }
+  const { id } = await params;
+  const existing = await getApprovalRequest(organizationId, id);
+  if (!existing) {
+    return NextResponse.json({ error: "Approval request not found" }, { status: 404 });
+  }
+  await deleteApprovalRequest(organizationId, id);
+  return NextResponse.json({ ok: true });
+}

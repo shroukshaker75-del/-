@@ -1,0 +1,46 @@
+{
+  "name": "ai-marketing-os",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @ai-marketing-os/web dev",
+    "build": "pnpm --filter @ai-marketing-os/db generate && pnpm --filter @ai-marketing-os/web build",
+    "start": "pnpm --filter @ai-marketing-os/web start",
+    "db:generate": "pnpm --filter @ai-marketing-os/db generate",
+    "db:push": "pnpm --filter @ai-marketing-os/db push",
+    "db:migrate": "pnpm --filter @ai-marketing-os/db migrate",
+    "typecheck": "pnpm --filter @ai-marketing-os/web typecheck",
+    "worker": "pnpm --filter @ai-marketing-os/worker start:prod",
+    "typecheck:worker": "pnpm --filter @ai-marketing-os/worker lint"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "msgpackr-extract"
+    ],
+    "overrides": {
+      "postcss": "^8.5.23",
+      "deepmerge-ts": "^8.0.0",
+      "source-map-js": "^1.2.2",
+      "sharp": "^0.35.5",
+      "next": "^15.5.29",
+      "undici": "^7.30.2",
+      "ws": "^8.23.0",
+      "fast-uri": "^3.1.9",
+      "esbuild": "^0.28.2",
+      "minimatch": "^11.0.9",
+      "glob": "^14.0.6",
+      "@neon/config>zod": "^4.6.6",
+      "@neon/env>zod": "^4.6.6"
+    }
+  },
+  "packageManager": "pnpm@10.0.0"
+}

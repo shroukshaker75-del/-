@@ -1,0 +1,605 @@
+@import "tailwindcss";
+
+/* Bind Tailwind's `dark:` variant to the app theme toggle instead of the OS
+   setting. Without this, `dark:*` utilities keyed off prefers-color-scheme and
+   silently did nothing when the user picked a theme in-app. */
+@custom-variant dark (&:where([data-theme="vibrant"] *, [data-theme="midnight"] *));
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AI Marketing OS — Design System
+   Light (default, clean command-center) + Vibrant dark purple + Midnight.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* Light (default) — soft gray-blue canvas, white cards, indigo primary */
+  --background: #fbfbfd;
+  --foreground: #101422;
+
+  --card: #ffffff;
+  --card-foreground: #131636;
+
+  --popover: #ffffff;
+  --popover-foreground: #131636;
+
+  --inset: #e9ecf4;
+
+  --primary: #483ce4;
+  --primary-foreground: #ffffff;
+
+  --secondary: #eceef6;
+  --secondary-foreground: #23264d;
+
+  --muted: #eceef6;
+  --muted-foreground: #667085;
+
+  --accent: #e6e9f3;
+  --accent-foreground: #131636;
+
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+
+  --border: #e5e8f1;
+  --border-strong: #d5d9e6;
+  --input: #e0e4ee;
+  --ring: #483ce4;
+
+  /* Light surface recipe (flat white, soft shadow) */
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+
+  /* Aurora intensity (0 = hidden) */
+  --aurora-opacity: 0;
+
+  /* Module accent colors */
+  --mod-brain: #7c3aed;
+  --mod-strategy: #0284c7;
+  --mod-campaigns: #ea580c;
+  --mod-create: #db2777;
+  --mod-social: #059669;
+  --mod-analyze: #0891b2;
+  --mod-automation: #65a30d;
+  --mod-settings: #64748b;
+
+  /* Extended semantic palette — surfaces and status tones used by the
+     report-style pages (research, calendar, execution-plan, meta).
+     --ink-2/--ink-3 are deliberately separate from --muted-foreground:
+     these pages use a much darker secondary body ink than the app default. */
+  --tint: #eff4ff;
+  --tint-soft: #e5eeff;
+  --tint-strong: #dce9ff;
+
+  --ink-2: #464554;
+  --ink-3: #767586;
+
+  --success: #006c49;
+  --success-strong: #005236;
+  --success-soft: #6ffbbe;
+
+  --lavender: #6b38d4;
+  --lavender-soft: #e9ddff;
+  --lavender-ink: #23005c;
+
+  --warning: #b45309;
+  --warning-soft: #fdf0f0;
+
+  --radius: 0.75rem;
+}
+
+[data-theme="vibrant"] {
+  color-scheme: dark;
+  /* Vibrant (default) — deep-space indigo with aurora glows */
+  --background: #07070f;
+  --foreground: #f4f6ff;
+
+  --card: #0d0d1c;
+  --card-foreground: #f4f6ff;
+
+  --popover: #12122a;
+  --popover-foreground: #f4f6ff;
+
+  --inset: #050510;
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1b1b32;
+  --secondary-foreground: #e8e6ff;
+
+  --muted: #151529;
+  --muted-foreground: #9b98bd;
+
+  --accent: #1f1f3d;
+  --accent-foreground: #f4f6ff;
+
+  --destructive: #e11d48;
+  --destructive-foreground: #fff1f2;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.09);
+  --ring: #8b5cf6;
+
+  /* Glass surface recipe */
+  --glass: rgba(13, 13, 28, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+
+  /* Aurora intensity (0 = hidden) */
+  --aurora-opacity: 0.55;
+
+  /* Module accent colors */
+  --mod-brain: #a78bfa;
+  --mod-strategy: #38bdf8;
+  --mod-campaigns: #fb923c;
+  --mod-create: #f472b6;
+  --mod-social: #34d399;
+  --mod-analyze: #22d3ee;
+  --mod-automation: #a3e635;
+  --mod-settings: #94a3b8;
+
+  /* Extended semantic palette */
+  --tint: #1b1b32;
+  --tint-soft: #151529;
+  --tint-strong: #1f1f3d;
+
+  --ink-2: #a8a8c4;
+  --ink-3: #76768c;
+
+  --success: #34d399;
+  --success-strong: #6ee7b7;
+  --success-soft: rgba(52, 211, 153, 0.16);
+
+  --lavender: #c4b5fd;
+  --lavender-soft: rgba(167, 139, 250, 0.16);
+  --lavender-ink: #ddd6fe;
+
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+
+  --radius: 0.75rem;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  /* Midnight — pure black, zero aurora, maximum focus */
+  --background: #000000;
+  --foreground: #fafafa;
+
+  --card: #0a0a0c;
+  --card-foreground: #fafafa;
+
+  --popover: #0e0e11;
+  --popover-foreground: #fafafa;
+
+  --inset: #040405;
+
+  --primary: #f4f4f5;
+  --primary-foreground: #18181b;
+
+  --secondary: #1a1a1e;
+  --secondary-foreground: #fafafa;
+
+  --muted: #131316;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #1a1a1e;
+  --accent-foreground: #fafafa;
+
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fef2f2;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.09);
+  --ring: #3f3f46;
+
+  --glass: rgba(10, 10, 12, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.04);
+
+  --aurora-opacity: 0;
+
+  --mod-brain: #a78bfa;
+  --mod-strategy: #38bdf8;
+  --mod-campaigns: #fb923c;
+  --mod-create: #f472b6;
+  --mod-social: #34d399;
+  --mod-analyze: #22d3ee;
+  --mod-automation: #a3e635;
+  --mod-settings: #94a3b8;
+
+  /* Extended semantic palette */
+  --tint: #1a1a1e;
+  --tint-soft: #131316;
+  --tint-strong: #1f1f23;
+
+  --ink-2: #a8a8c4;
+  --ink-3: #76768c;
+
+  --success: #4ade80;
+  --success-strong: #86efac;
+  --success-soft: rgba(74, 222, 128, 0.16);
+
+  --lavender: #c4b5fd;
+  --lavender-soft: rgba(167, 139, 250, 0.16);
+  --lavender-ink: #ddd6fe;
+
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-inset: var(--inset);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mod-brain: var(--mod-brain);
+  --color-mod-strategy: var(--mod-strategy);
+  --color-mod-campaigns: var(--mod-campaigns);
+  --color-mod-create: var(--mod-create);
+  --color-mod-social: var(--mod-social);
+  --color-mod-analyze: var(--mod-analyze);
+  --color-mod-automation: var(--mod-automation);
+  --color-mod-settings: var(--mod-settings);
+  --color-tint: var(--tint);
+  --color-tint-soft: var(--tint-soft);
+  --color-tint-strong: var(--tint-strong);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+
+/* Default border color. Scoped away from `.lp-scope` (public landing pages)
+   because unlayered author CSS beats Tailwind's layered `border-*` utilities —
+   without the `:not()` every `border-slate-800` etc. would collapse to
+   `var(--border)`. */
+*:not(.lp-scope *) {
+  border-color: var(--border);
+}
+
+/* Public landing pages: own dark palette + modern type stack, independent of
+   the app's light/vibrant/midnight theme. */
+.lp-scope {
+  color-scheme: dark;
+  font-family:
+    Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.011em;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 40%, transparent);
+  color: #fff;
+}
+
+/* Native form popups (<select> dropdown lists, date/calendar pickers) are
+   rendered by the browser, not Tailwind. `color-scheme` above picks the right
+   light/dark chrome; this fallback forces <option> rows to follow the app
+   theme in browsers that paint them from author CSS (white-on-white otherwise). */
+select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/* ─── Aurora backdrop ─────────────────────────────────────────────────────── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: var(--aurora-opacity);
+  background:
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(124, 58, 237, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 88% 0%, rgba(217, 70, 239, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(34, 211, 238, 0.08), transparent 60%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+
+/* Fine grain so large dark surfaces don't band */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 1%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(2%, -1%, 0) scale(1.02);
+  }
+}
+
+/* ─── Glass surface ────────────────────────────────────────────────────────── */
+
+.glass {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-strong {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 16px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+/* ─── Gradient text ────────────────────────────────────────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(120deg, #a78bfa 0%, #f0abfc 50%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Primary glow ────────────────────────────────────────────────────────── */
+
+.glow-primary {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 4px 24px -4px color-mix(in srgb, var(--primary) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ─── Agent thinking shimmer (MagicUI pattern) ─────────────────────────────── */
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes thinker-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.shimmer-border {
+  position: relative;
+}
+
+.shimmer-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    110deg,
+    rgba(39, 39, 42, 0.8) 20%,
+    #f472b6 40%,
+    #818cf8 60%,
+    rgba(39, 39, 42, 0.8) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.thinker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+  animation: thinker-pulse 1.2s ease-in-out infinite;
+}
+
+.thinker-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.thinker-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ─── Light-theme compat shim ────────────────────────────────────────────────
+   The codebase was authored dark-first with hard-coded white overlays and
+   neon status colors. These unlayered rules remap the common patterns to
+   light equivalents via attribute-substring selectors (the literal Tailwind
+   class text inside quotes needs no escaping), so every page flips without
+   per-file edits. Unlayered author CSS beats Tailwind's layered utilities;
+   :hover rules come last so hover feedback still works. */
+
+[data-theme="light"] .glass {
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(19, 22, 54, 0.04),
+    0 8px 24px -12px rgba(19, 22, 54, 0.1);
+}
+
+[data-theme="light"] .glass-strong {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(19, 22, 54, 0.05);
+}
+
+[data-theme="light"] body::after {
+  opacity: 0;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(120deg, #6d28d9 0%, #9333ea 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* White overlay surfaces → subtle ink tints */
+[data-theme="light"] [class*="bg-white/[0.02]"] { background-color: rgba(19, 22, 54, 0.025); }
+[data-theme="light"] [class*="bg-white/[0.03]"] { background-color: rgba(19, 22, 54, 0.035); }
+[data-theme="light"] [class*="bg-white/[0.04]"] { background-color: rgba(19, 22, 54, 0.05); }
+[data-theme="light"] [class*="bg-white/[0.05]"] { background-color: rgba(19, 22, 54, 0.06); }
+[data-theme="light"] [class*="bg-white/[0.06]"] { background-color: rgba(19, 22, 54, 0.06); }
+[data-theme="light"] [class*="bg-white/[0.08]"] { background-color: rgba(19, 22, 54, 0.09); }
+[data-theme="light"] [class*="bg-white/[0.12]"] { background-color: rgba(19, 22, 54, 0.13); }
+[data-theme="light"] [class*="bg-white/[0.16]"] { background-color: rgba(19, 22, 54, 0.16); }
+[data-theme="light"] [class*="bg-white/10"] { background-color: rgba(19, 22, 54, 0.1); }
+[data-theme="light"] [class*="border-white/10"] { border-color: #dfe3ee; }
+
+/* Hover feedback still deepens in light mode */
+[data-theme="light"] [class*="hover:bg-white/[0.04]"]:hover { background-color: rgba(19, 22, 54, 0.07); }
+[data-theme="light"] [class*="hover:bg-white/[0.05]"]:hover { background-color: rgba(19, 22, 54, 0.07); }
+[data-theme="light"] [class*="hover:bg-white/[0.06]"]:hover { background-color: rgba(19, 22, 54, 0.09); }
+
+/* Neon status text → contrast-safe shades on white */
+[data-theme="light"] [class*="text-emerald-400"] { color: #059669; }
+[data-theme="light"] [class*="text-emerald-200"] { color: #047857; }
+[data-theme="light"] [class*="text-sky-400"] { color: #0284c7; }
+[data-theme="light"] [class*="text-amber-400"] { color: #b45309; }
+[data-theme="light"] [class*="text-amber-200"] { color: #b45309; }
+[data-theme="light"] [class*="text-rose-400"] { color: #e11d48; }
+[data-theme="light"] [class*="text-zinc-300"] { color: #52525b; }
+[data-theme="light"] [class*="text-violet-200"] { color: #6d28d9; }
+[data-theme="light"] [class*="text-fuchsia-300"] { color: #a21caf; }
+[data-theme="light"] [class*="text-[hsl(258,90%,80%)]"] { color: #5b21b6; }
+
+/* Modal scrim stays dim but lighter */
+[data-theme="light"] [class*="bg-black/70"] { background-color: rgba(19, 22, 54, 0.45); }
+
+/* Scrollbars */
+[data-theme="light"] * {
+  scrollbar-color: rgba(19, 22, 54, 0.18) transparent;
+}
+
+[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background: rgba(19, 22, 54, 0.16);
+  background-clip: content-box;
+}
+
+[data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(19, 22, 54, 0.28);
+  background-clip: content-box;
+}
+
+/* ─── Motion preferences ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
