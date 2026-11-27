@@ -1,12 +1,13 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { prisma, Prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { burnBottomCaptions, type SubtitleStyle } from "@/lib/video-postprocess";
-import { burnCaptionsWithPythonEngine, hasPythonTranscriptionEngine, styleKeyForSource } from "@/lib/transcription-engine";
-import { decideRestyle } from "@/lib/remotion/engine-router";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { burnBottomCaptions, type SubtitleStyle } from "@/features/short-video/server/video-postprocess";
+import { burnCaptionsWithPythonEngine, hasPythonTranscriptionEngine, styleKeyForSource } from "@/features/short-video/server/transcription-engine";
+import { decideRestyle } from "@/features/short-video/server/remotion/engine-router";
 
 // POST /api/media/video/clips/:id/restyle — re-burn styled kinetic subtitles
 // onto a COMPLETED reel cut (first option: real re-render, wired to the page's
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -139,7 +140,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
     let renderer: "remotion" | "ffmpeg" | "python" = "ffmpeg";
     if (!decideRestyle().legacy) {
       try {
-        const { renderRestyle } = await import("@/lib/remotion/edit-render");
+        const { renderRestyle } = await import("@/features/short-video/server/remotion/edit-render");
         const out = await renderRestyle(input, { text, style });
         burned = out.buffer;
         renderer = "remotion";

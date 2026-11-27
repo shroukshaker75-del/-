@@ -129,7 +129,7 @@ export function scoreLead(ctx: LeadScoringContext): LeadScoreResult {
     factors.push({ name: "status", points: statusBoost, note: `Lead status is ${ctx.status}.` });
   }
 
-  let score = Math.max(0, Math.min(100, factors.reduce((sum, f) => sum + f.points, 0)));
+  const score = Math.max(0, Math.min(100, factors.reduce((sum, f) => sum + f.points, 0)));
   const label: LeadScoreLabel = score >= HOT_THRESHOLD ? "HOT" : score >= WARM_THRESHOLD ? "WARM" : "COLD";
 
   const hadSignals =

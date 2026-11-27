@@ -1,11 +1,12 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@ai-marketing-os/db";
+import "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { enqueueWorkflow } from "@/lib/automation-queue";
-import { AUTOMATION_ACTIONS } from "@/lib/automations";
-import { extractPlatforms, requireActiveSocialAccounts } from "@/lib/social-gate";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { enqueueWorkflow } from "@/server/queues/automation-queue";
+import { AUTOMATION_ACTIONS } from "@/features/automations/server/automations";
+import { extractPlatforms, requireActiveSocialAccounts } from "@/features/publishing/server/accounts";
 
 // ─── Workflow types (matching worker) ─────────────────────────────────────────
 const WorkflowStepSchema = z.object({
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

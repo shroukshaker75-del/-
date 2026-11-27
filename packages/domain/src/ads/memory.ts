@@ -3,7 +3,7 @@
 // remembers proven hooks/headlines/CTAs and can suggest fatigue fixes and
 // variations later (Features 46/47). Pairs with the WinningCreative model.
 
-import { round2, MIN_CLICKS_TO_ACT, MIN_CONVERSIONS_TO_ACT } from "./optimizer";
+import { MIN_CLICKS_TO_ACT, MIN_CONVERSIONS_TO_ACT } from "./optimizer";
 import type { CreativeScore, CreativeMetric } from "./creative-analytics";
 
 export type WinningElementType =
@@ -59,7 +59,7 @@ export function extractHookFromPrimaryText(text: string): string {
   return firstSentence.length >= 6 ? firstSentence : t.slice(0, 60).trim();
 }
 
-const METRIC_FOR: Record<CreativeMetric, keyof CreativeScore> = {
+const _METRIC_FOR: Record<CreativeMetric, keyof CreativeScore> = {
   cpa: "cpa",
   ctr: "ctr",
   roas: "roas",

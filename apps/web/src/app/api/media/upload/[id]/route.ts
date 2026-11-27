@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import { unlink } from "node:fs/promises";
 
 // DELETE /api/media/upload/:id — remove an uploaded product photo

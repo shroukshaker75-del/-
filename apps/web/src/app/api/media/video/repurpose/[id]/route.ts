@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/media/video/repurpose/[id] — poll one repurpose run.
 // Returns the project + source (summary/transcript) + clips (with per-clip

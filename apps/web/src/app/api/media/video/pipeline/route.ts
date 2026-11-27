@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
@@ -6,10 +7,10 @@ import {
   HOOK_KEYS,
   MANDATED_HOOK_TYPES,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { gatherContentEvidence } from "@/lib/content-evidence";
-import { enqueueVideoPipeline } from "@/lib/pipeline-queue";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { gatherContentEvidence } from "@/features/content/server/evidence";
+import { enqueueVideoPipeline } from "@/server/queues/pipeline-queue";
 
 // POST /api/media/video/pipeline — start a Script → Video pipeline project
 // Body: { name, brief, format (SHORT|LONG), videoType, organizationId? }
@@ -25,7 +26,7 @@ import { enqueueVideoPipeline } from "@/lib/pipeline-queue";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

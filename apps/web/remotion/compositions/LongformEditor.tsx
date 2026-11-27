@@ -59,7 +59,7 @@ export const LongformEditor: React.FC<LongformEditorProps> = ({
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {placed.map((seg, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`keep-${i}`}
           from={seg.timelineFrom}
           durationInFrames={Math.max(1, Math.round(seg.durationFrames))}
@@ -77,7 +77,7 @@ export const LongformEditor: React.FC<LongformEditorProps> = ({
       ))}
       {safeInserts.map((ins, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`ins-${i}`}
           from={Math.max(0, Math.round(ins.atFrame))}
           durationInFrames={Math.max(1, Math.round(ins.durationFrames))}
@@ -94,7 +94,7 @@ export const LongformEditor: React.FC<LongformEditorProps> = ({
       ))}
       {safeCaptions.map((cue, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`cap-${i}`}
           from={Math.max(0, Math.round(cue.startFrame))}
           durationInFrames={Math.max(1, Math.round(cue.endFrame - cue.startFrame))}

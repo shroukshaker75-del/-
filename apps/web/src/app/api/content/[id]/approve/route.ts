@@ -1,8 +1,9 @@
+import { getCurrentUser } from "@/server/auth/session";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { findIntegrityViolations } from "@/lib/brand-voice";
-import { logActivity } from "@/lib/approval-features";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { findIntegrityViolations } from "@/features/business-brain/server/brand-voice";
+import { logActivity } from "@/features/approvals/server/service";
 
 // POST /api/content/:id/approve — approve a content asset
 //
@@ -18,6 +19,7 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  if (!await getCurrentUser()) return NextResponse.json({ error: "HUMAN_APPROVAL_REQUIRED" }, { status: 401 });
   const { id } = await params;
 
   const organizationId = await resolveOrganizationId(req);

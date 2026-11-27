@@ -1,7 +1,8 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma, Prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { generateReelsCaption } from "@/lib/reels-caption";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { generateReelsCaption } from "@/features/short-video/server/reels-caption";
 
 // POST /api/media/video/clips/:id/caption — Gemini smart caption for one clip.
 // Body: { tone?: string, platforms?: string[] }
@@ -22,7 +23,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
 
   let body: { tone?: string; platforms?: string[] } = {};
   try {
-    body = (await req.json()) as typeof body;
+    body = (await readJson(req)) as typeof body;
   } catch {
     body = {};
   }

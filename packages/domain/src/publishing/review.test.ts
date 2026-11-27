@@ -32,7 +32,7 @@ test("publishing review: buildReviewPrompt renders copy + channel context", () =
 });
 
 test("publishing review: returns structured review on first pass", async () => {
-  const generate = async () => goodReview;
+  const generate = async <T>() => goodReview as T;
   const review = await reviewAsset({ layers: { asset: target }, generateStructuredOutput: generate });
   assert.equal(review.verdict, "PASS");
   assert.equal(review.score, 88);
@@ -41,10 +41,10 @@ test("publishing review: returns structured review on first pass", async () => {
 
 test("publishing review: repairs once when the model returns a bad shape", async () => {
   let calls = 0;
-  const generate = async () => {
+  const generate = async <T>() => {
     calls += 1;
-    if (calls === 1) return { score: "nope", verdict: "PASS" };
-    return goodReview;
+    if (calls === 1) return { score: "nope", verdict: "PASS" } as T;
+    return goodReview as T;
   };
   const review = await reviewAsset({ layers: { asset: target }, generateStructuredOutput: generate });
   assert.equal(calls, 2);
@@ -52,7 +52,7 @@ test("publishing review: repairs once when the model returns a bad shape", async
 });
 
 test("publishing review: throws ReviewError when repair also fails", async () => {
-  const generate = async () => ({ score: "nope" });
+  const generate = async <T>() => ({ score: "nope" }) as T;
   await assert.rejects(
     reviewAsset({ layers: { asset: target }, generateStructuredOutput: generate }),
     ReviewError,

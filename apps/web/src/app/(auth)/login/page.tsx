@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { getEnabledOAuthProviders } from "@/lib/auth";
-import LoginForm from "./login-form";
+import { getEnabledOAuthProviders } from "@/server/auth/auth";
+import LoginForm from "../../../features/auth/components/login-form";
 
 /**
  * Server component: decides which OAuth providers to offer, then renders the form.

@@ -91,7 +91,7 @@ export function applyAutopilotGate(
   }
 
   // AUTOPILOT — every constraint must pass.
-  const reasons: string[] = [];
+  const _reasons: string[] = [];
   const allowedKinds: string[] = limits?.allowedActions?.length ? limits.allowedActions : [...AUTOPILOT_KINDS];
   if (!allowedKinds.includes(action.action)) {
     return {

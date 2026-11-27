@@ -1,3 +1,4 @@
+import { publicFetch } from "../server/public-fetch";
 import { ScrapeError } from "./errors";
 
 // ─── Direct fetch strategy ────────────────────────────────────────────────────
@@ -23,9 +24,10 @@ export async function fetchPage(url: string, timeoutMs = 15_000): Promise<Fetche
   const startedAt = Date.now();
 
   try {
-    const response = await fetch(url, {
-      redirect: "follow",
-      signal: controller.signal,
+    const response = await publicFetch(url, {
+
+
+      method: "GET",
       headers: {
         "User-Agent": USER_AGENT,
         Accept:

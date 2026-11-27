@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import {
@@ -16,12 +17,12 @@ import {
   type MediaEvidence,
   type MediaPromptLayers,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { InsufficientCreditsError, toProviderErrorResponse } from "@/lib/ai-gateway";
-import { getCreditBalance, refundCredits, reserveCredits } from "@/lib/credits";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { InsufficientCreditsError, toProviderErrorResponse } from "@/server/ai/ai-gateway";
+import { getCreditBalance, refundCredits, reserveCredits } from "@/server/ai/credits";
 import { CREDIT_COSTS } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { gatherContentEvidence } from "@/lib/content-evidence";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { gatherContentEvidence } from "@/features/content/server/evidence";
 import { readFile } from "node:fs/promises";
 
 // POST /api/media/image — generate one image (synchronous)
@@ -74,7 +75,7 @@ function recordImageUsage(
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

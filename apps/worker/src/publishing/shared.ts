@@ -1,4 +1,4 @@
-import type IORedis from "ioredis";
+import IORedis from "ioredis";
 import { prisma } from "@ai-marketing-os/db";
 
 export function recordUsage(
@@ -99,7 +99,7 @@ export function errorMessage(error: unknown): string {
 export function createConnection(): IORedis {
   const url = process.env.REDIS_URL;
   if (!url) throw new Error("REDIS_URL is not set — cannot create queue producer connection");
-  return new (require("ioredis"))(url, { maxRetriesPerRequest: null }) as IORedis;
+  return new IORedis(url, { maxRetriesPerRequest: null });
 }
 
 export async function fallbackBrainId(organizationId: string): Promise<string | null> {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/media/video/reels — the org's finished reel cuts (all sources),
 // newest first. Reels are MediaAsset rows (kind VIDEO, type INSTAGRAM_REEL)

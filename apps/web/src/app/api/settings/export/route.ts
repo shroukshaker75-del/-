@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/settings/export — "Export Workspace Telemetry": a real JSON export
 // of the workspace (org, preferences, counts + id/title rows for every major

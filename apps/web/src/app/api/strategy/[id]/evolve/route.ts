@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { evolveStrategyFromEvidence } from "@/lib/learning-features";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { evolveStrategyFromEvidence } from "@/features/agents/server/learning";
 
 // POST /api/strategy/[id]/evolve — Feature 55: mint a new DRAFT strategy version
 // by evolving the current one against learnings, memory and revenue/spend stats.

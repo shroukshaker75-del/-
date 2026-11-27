@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { resolveCallerRole } from "@/lib/plan-workflow";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { resolveCallerRole } from "@/features/strategy/server/plan-workflow";
 
 const ShareCreateSchema = z.object({
   scope: z.enum(["FULL_PLAN", "SUMMARY_ONLY", "CUSTOM"]).optional(),
@@ -39,7 +40,7 @@ export async function POST(
 
   let body: unknown = {};
   try {
-    body = await req.json();
+    body = await readJson(req);
   } catch {
     body = {};
   }

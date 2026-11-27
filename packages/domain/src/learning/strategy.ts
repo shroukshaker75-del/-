@@ -46,7 +46,7 @@ export function evolveStrategyVersion(input: StrategyEvolutionInput): StrategyEv
 
   const memoryValues = (type: string) =>
     memory.filter((m) => m.elementType === type).map((m) => m.value);
-  const memoryEvidence = (type: string) => memory.filter((m) => m.elementType === type);
+  const _memoryEvidence = (type: string) => memory.filter((m) => m.elementType === type);
 
   // 1) Platforms proven in memory/learnings → shift channel weight.
   const winPlatforms = [

@@ -1,7 +1,8 @@
+import { readFormData } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // POST /api/settings/brand-assets — workspace logo / favicon upload.
 // Body: multipart FormData with `slot` ("brandMark" | "favicon") + `file`.
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
 
   let form: FormData;
   try {
-    form = await req.formData();
+    form = await readFormData(req);
   } catch {
     return NextResponse.json({ error: "Expected multipart/form-data body" }, { status: 400 });
   }

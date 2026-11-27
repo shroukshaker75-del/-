@@ -2,7 +2,7 @@ import { ScrapeResultSchema, type ScrapeResult } from "../scanner/types";
 import { ScrapeError } from "./errors";
 import { extractFromHtml, type PageContentDoc } from "./extract";
 import { renderWithPlaywright } from "./playwright";
-import { fetchPage, type FetchedPage } from "./http";
+import { fetchPage } from "./http";
 import { normalizeUrl } from "./normalize";
 import { computeLinkStats, computeSiteSignals } from "./signals";
 

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { normalizeAuthOrigin } from "./src/lib/public-origin";
+import { normalizeAuthOrigin } from "./src/server/auth/public-origin";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -52,18 +52,12 @@ preloadRepoEnv();
 // `redirect_uri_mismatch`: the Console held the tunnel URI while the app sent
 // localhost. NextAuth v4 always trusts NEXTAUTH_URL over the request Host, so a
 // stale value fails silently instead of falling back. Deriving both removes the
-// class of bug entirely — see src/lib/public-origin.ts.
+// class of bug entirely — see src/server/auth/public-origin.ts.
 normalizeAuthOrigin();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // ESLint does not gate the build. It runs as its own CI step instead
-  // (.github/workflows/ci.yml), so lint findings are visible and tracked
-  // without a first deploy being blocked on 193 pre-existing style errors
-  // (126 unused vars, 18 exhaustive-deps, 16 empty blocks, 15 <img> warnings).
-  // Removing this line is the goal once that backlog is cleared.
-  eslint: { ignoreDuringBuilds: true },
   // `next dev` and `next build`/`next start` both default to `.next`, so running
   // a dev server against a production checkout silently interleaves turbopack's
   // dev chunks with the built output. The result is a `.next` that is neither
@@ -112,9 +106,8 @@ const nextConfig: NextConfig = {
   //
   // CSP runs in Report-Only mode on purpose: Next.js injects inline scripts
   // and Turbopack dev needs 'unsafe-eval', so an enforcing policy written
-  // blind would break the app. Violations report to /api/csp-report; the
-  // e2e suite exercises every page, and Phase 4 flips this to enforcing once
-  // the report stream is clean. HSTS is production-only (localhost is HTTP).
+  // blind would break the app. The policy remains report-only pending browser
+  // coverage; no E2E suite or CSP promotion is implied. HSTS is production-only.
   async headers() {
     const security = [
       { key: "X-Content-Type-Options", value: "nosniff" },

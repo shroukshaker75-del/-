@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { prisma, Prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { generateAssetTags } from "@/lib/creative-tags";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { generateAssetTags } from "@/features/image-generation/server/tags";
 
 // POST /api/creative-library/tag-batch — Gemini auto-tag up to 20 assets.
 // Body: { ids: string[] }. Sequential (one lite call each), returns per-asset
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

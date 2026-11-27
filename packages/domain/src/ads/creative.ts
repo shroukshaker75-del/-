@@ -1,4 +1,4 @@
-import { z } from "zod";
+import "zod";
 import { CreativeBundleSchema } from "./types";
 import type { CreativeBundle, CreativeContext, GenerateCreatives } from "./types";
 

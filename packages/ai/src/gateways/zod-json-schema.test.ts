@@ -21,7 +21,7 @@ test("converts objects with nested properties and required keys", () => {
 
 test("derives array bounds from min/max, which is what stops runaway output", () => {
   const schema = z.object({ reviews: z.array(z.object({ quote: z.string() })).min(2).max(3) });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   const reviews = node.properties.reviews;
   assert.equal(reviews.type, "array");
   assert.equal(reviews.minItems, 2);
@@ -31,7 +31,7 @@ test("derives array bounds from min/max, which is what stops runaway output", ()
 });
 
 test("a max-only array is still capped", () => {
-  const node = zodToResponseSchema(z.array(z.string()).max(4)) as any;
+  const node = zodToResponseSchema(z.array(z.string()).max(4)) as SchemaNode;
   assert.equal(node.maxItems, 4);
   assert.equal(node.minItems, undefined);
 });
@@ -41,7 +41,7 @@ test("string and number checks become length and range bounds", () => {
     copy: z.string().trim().max(400),
     rating: z.number().min(1).max(5),
   });
-  const props = (zodToResponseSchema(schema) as any).properties;
+  const props = (zodToResponseSchema(schema) as SchemaNode).properties;
   assert.equal(props.copy.maxLength, 400);
   assert.equal(props.rating.minimum, 1);
   assert.equal(props.rating.maximum, 5);
@@ -52,7 +52,7 @@ test("a defaulted key is not demanded back from the model", () => {
     headline: z.string().default(""),
     perks: z.array(z.string()).max(5).default([]),
   });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   // Gemini rejects a request that lists a defaulted key as required: the model
   // would be told to always send it, and Zod would not care either way.
   assert.equal(node.required, undefined);
@@ -62,7 +62,7 @@ test("a defaulted key is not demanded back from the model", () => {
 
 test("only optional keys leave `required`; a nullable key is still required", () => {
   const schema = z.object({ a: z.string().optional(), b: z.string().nullable(), c: z.string() });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   // `.nullable()` means "the key must be there and may be null", which is a
   // stronger demand than `.optional()`. Demanding it is correct.
   assert.deepEqual(node.required, ["b", "c"]);
@@ -72,7 +72,7 @@ test("only optional keys leave `required`; a nullable key is still required", ()
 
 test("enums and literals collapse to a string enum", () => {
   const schema = z.object({ goal: z.enum(["lead", "purchase"]), kind: z.literal("x") });
-  const props = (zodToResponseSchema(schema) as any).properties;
+  const props = (zodToResponseSchema(schema) as SchemaNode).properties;
   assert.deepEqual(props.goal, { type: "string", enum: ["lead", "purchase"] });
   assert.deepEqual(props.kind, { type: "string", enum: ["x"] });
 });
@@ -98,12 +98,12 @@ test("never emits keywords Gemini does not implement", () => {
 });
 
 test("keeps `type` as the first key so the enum/type pair stays ordered", () => {
-  const node = zodToResponseSchema(z.enum(["a", "b"])) as any;
+  const node = zodToResponseSchema(z.enum(["a", "b"])) as SchemaNode;
   assert.deepEqual(Object.keys(node), ["type", "enum"]);
 });
 
 test("picks a concrete union member instead of an empty schema", () => {
-  const node = zodToResponseSchema(z.union([z.string(), z.number()])) as any;
+  const node = zodToResponseSchema(z.union([z.string(), z.number()])) as SchemaNode;
   assert.equal(node.type, "string");
 });
 
@@ -136,7 +136,7 @@ test("an array nested in an array's items carries no count bound", () => {
       )
       .max(20),
   });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   const items = node.properties.competitors.items;
   // The outer array keeps its bound: it is not nested in another array.
   assert.equal(node.properties.competitors.maxItems, 20);
@@ -150,7 +150,7 @@ test("the nested rule reaches through an object inside the array", () => {
   const schema = z.object({
     rows: z.array(z.object({ detail: z.object({ tags: z.array(z.string()).max(4) }) })),
   });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   const tags = node.properties.rows.items.properties.detail.properties.tags;
   assert.equal(tags.type, "array");
   assert.equal(tags.maxItems, undefined);
@@ -160,7 +160,7 @@ test("bounds inside a plain nested object are kept", () => {
   // Only arrays inside an array's `items` are affected; an array under an
   // object property is an ordinary place for a bound.
   const schema = z.object({ audience: z.object({ problems: z.array(z.string()).max(50) }) });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   assert.equal(node.properties.audience.properties.problems.maxItems, 50);
 });
 
@@ -180,7 +180,7 @@ test("drops bounds once the schema is over budget, keeping the shape", () => {
       ]),
     ) as Record<string, z.ZodTypeAny>,
   );
-  const node = zodToResponseSchema(wide) as any;
+  const node = zodToResponseSchema(wide) as SchemaNode;
   const first = node.properties.field0;
   assert.equal(first.type, "object");
   assert.equal(first.properties.entries.type, "array");
@@ -194,7 +194,9 @@ test("a small schema keeps every bound", () => {
     headline: z.string().max(80),
     cards: z.array(z.object({ title: z.string().max(40) })).max(3),
   });
-  const node = zodToResponseSchema(schema) as any;
+  const node = zodToResponseSchema(schema) as SchemaNode;
   assert.equal(node.properties.headline.maxLength, 80);
   assert.equal(node.properties.cards.maxItems, 3);
 });
+
+type SchemaNode = { properties: Record<string, SchemaNode>; items: SchemaNode; type: string; required: string[]; enum: unknown[]; [key: string]: unknown };

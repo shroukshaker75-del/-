@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { WorkflowDraftSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { definitionOf, fullValidate, loadWorkflow, simulateDraft } from "@/lib/workflows";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { definitionOf, fullValidate, loadWorkflow, simulateDraft } from "@/features/automations/server/workflows";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // POST /api/workflows/[id]/dry-run — simulated execution, zero side effects.
 // Resolves every step in order: config shapes, capability availability,
@@ -23,7 +24,7 @@ export async function POST(
   }
   let rawBody: unknown = {};
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     // Empty body → dry-run the saved definition.
   }

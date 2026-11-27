@@ -1,11 +1,12 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { WorkflowDraftSchema } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { requireActiveSocialAccounts } from "@/lib/social-gate";
-import { fullValidate } from "@/lib/workflows";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { requireActiveSocialAccounts } from "@/features/publishing/server/accounts";
+import { fullValidate } from "@/features/automations/server/workflows";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // GET /api/workflows — list definitions with run counts
 // POST /api/workflows — validate + save as DRAFT (version 1)
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
   if (!brain) return brainMissingResponse();
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

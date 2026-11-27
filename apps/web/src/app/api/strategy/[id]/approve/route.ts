@@ -1,7 +1,8 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { resolveCallerRole } from "@/lib/plan-workflow";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { resolveCallerRole } from "@/features/strategy/server/plan-workflow";
 
 // POST /api/strategy/:id/approve — approve a marketing strategy.
 //
@@ -29,7 +30,7 @@ export async function POST(
 
   let notes: string | undefined;
   try {
-    const body = (await req.json()) as { notes?: unknown };
+    const body = (await readJson(req)) as { notes?: unknown };
     if (typeof body.notes === "string") notes = body.notes.slice(0, 500);
   } catch {
     // no body — fine

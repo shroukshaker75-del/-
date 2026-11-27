@@ -1,12 +1,13 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { generateShortFilm } from "@/lib/short-video-mcp";
-import { fetchPexelsShort, pexelsConfigured } from "@/lib/pexels-shorts";
-import { planScenes } from "@/lib/short-video-scenes";
-import { renderViralShort } from "@/lib/viral-shorts";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { generateShortFilm } from "@/features/short-video/server/short-video-mcp";
+import { fetchPexelsShort, pexelsConfigured } from "@/features/short-video/server/pexels-shorts";
+import { planScenes } from "@/features/short-video/server/short-video-scenes";
+import { renderViralShort } from "@/features/short-video/server/viral-shorts";
 
 // POST /api/media/video/ai-shorts — generate a vertical short from a text prompt.
 // Three engines, tried in order:
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
 async function generateAiShort(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -130,7 +131,7 @@ async function generateAiShort(req: NextRequest) {
   // must not wait that long — browsers/proxies kill hung requests with a
   // bare "fetch failed". Cap the synchronous wait at 2 min: a fast render
   // still wins, a slow one falls through to the viral engine now.
-  const needsNonEnglishVoice = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0590-\u05FF\u0900-\u097F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\u0400-\u04FF\u0E00-\u0E7F]/.test(prompt);
+  const needsNonEnglishVoice = /(?:[\u0600-\u06FF]|[\u0750-\u077F]|[\u08A0-\u08FF]|[\uFB50-\uFDFF]|[\uFE70-\uFEFF]|[\u0590-\u05FF]|[\u0900-\u097F]|[\u4E00-\u9FFF]|[\u3040-\u30FF]|[\uAC00-\uD7AF]|[\u0400-\u04FF]|[\u0E00-\u0E7F])/u.test(prompt);
   // Intentional routing, NOT a failure — keep it out of user-facing errors.
   let engine1Error: string | null = null;
   const mcpAllowed = wantVoiceover && wantCaptions && !needsNonEnglishVoice;

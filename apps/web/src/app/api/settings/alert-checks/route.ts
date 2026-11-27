@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { getWorkspacePrefs } from "@/lib/workspace-prefs";
-import { formatWorkspaceMoney } from "@/lib/workspace-format";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getWorkspacePrefs } from "@/features/workspace/server/preferences";
+import { formatWorkspaceMoney } from "@/features/workspace/contracts/format";
 
 // POST /api/settings/alert-checks — run the Alert Dispatch Matrix checks.
 // Body (optional): { checks?: ("briefing" | "churn" | "spike")[] } — defaults
@@ -178,7 +179,7 @@ export async function POST(req: NextRequest) {
 
   let requested: Check[] | null = null;
   try {
-    const body = (await req.json()) as { checks?: unknown };
+    const body = (await readJson(req)) as { checks?: unknown };
     if (Array.isArray(body.checks)) {
       requested = body.checks.filter((c): c is Check => (CHECKS as readonly string[]).includes(String(c)));
     }

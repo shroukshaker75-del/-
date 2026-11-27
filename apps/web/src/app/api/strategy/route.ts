@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { Prisma, prisma } from "@ai-marketing-os/db";
@@ -11,9 +12,9 @@ import {
   type StrategyEvidence,
   type StrategyEvidenceLayers,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, toProviderErrorResponse } from "@/server/ai/ai-gateway";
 
 const ExtendedBodySchema = StrategyRequestSchema.extend({
   basedOnPlanId: z.string().trim().min(1).max(64).optional(),
@@ -33,7 +34,7 @@ const ExtendedBodySchema = StrategyRequestSchema.extend({
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -317,7 +318,7 @@ async function emitPlanDependencies(
 ): Promise<void> {
   try {
     const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-    const [adDaily, leadTotal, qualifiedTotal, customerTotal, revenueAgg] = await Promise.all([
+    const [adDaily, leadTotal, _qualifiedTotal, customerTotal, revenueAgg] = await Promise.all([
       prisma.adCampaignDaily.aggregate({
         where: { organizationId, forDate: { gte: since } },
         _sum: { impressions: true, clicks: true, spend: true },

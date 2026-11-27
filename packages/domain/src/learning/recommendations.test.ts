@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateRecommendations } from "./recommendations";
-import type { RecommendationSource } from "./recommendations";
+
 
 test("critical anomaly becomes an URGENT Fix-it card", () => {
   const out = generateRecommendations({

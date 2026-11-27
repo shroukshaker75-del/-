@@ -10,11 +10,12 @@
     "openai": "^6.0.0",
     "zod": "^3.24.0"
   },
-    "scripts": {
-      "test": "tsx --test \"src/**/*.test.ts\"",
-      "lint": "tsc --noEmit",
-      "lint:eslint": "eslint src --ext .ts"
-    },
+  "scripts": {
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "lint": "eslint src",
+    "lint:eslint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit --incremental false -p tsconfig.json"
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.8.0"

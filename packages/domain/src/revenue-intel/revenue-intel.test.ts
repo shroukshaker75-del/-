@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rankProducts, contributionMargin, marketingEfficiency, productHealth } from "./economics.ts";
-import { scoreHealth } from "./health.ts";
-import { forecastRanges, nextPeriodForecast } from "./forecasting.ts";
-import { generateOfferOptions, maxSafeDiscount, marginAfterDiscount, evaluateOffer } from "./offers.ts";
-import { simulatePriceChange, revenueMaxPrice } from "./pricing.ts";
-import { buildExecBrief, nextActions } from "./executive.ts";
+import { rankProducts, contributionMargin, marketingEfficiency, productHealth } from "./economics";
+import { scoreHealth } from "./health";
+import { forecastRanges, nextPeriodForecast } from "./forecasting";
+import { generateOfferOptions, maxSafeDiscount, marginAfterDiscount, evaluateOffer } from "./offers";
+import { simulatePriceChange, revenueMaxPrice } from "./pricing";
+import { buildExecBrief, nextActions } from "./executive";
 
 test("contributionMargin clamps and protects against zero price", () => {
   assert.equal(contributionMargin(100, 60), 0.4);

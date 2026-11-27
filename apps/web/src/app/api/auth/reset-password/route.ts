@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { confirmPasswordReset } from "@/lib/password-reset";
-import { describePasswordProblem, checkPassword } from "@/lib/password";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
+import { confirmPasswordReset } from "@/server/auth/password-reset";
+import { describePasswordProblem, checkPassword } from "@/server/auth/password";
 
 /**
  * POST /api/auth/reset-password — consume a 6-digit code, set a new password.
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
 
   let raw: unknown;
   try {
-    raw = await req.json();
+    raw = await readJson(req);
   } catch {
     return Response.json(
       { error: "INVALID_CODE", message: "That code didn't work. Request a new one and try again." },

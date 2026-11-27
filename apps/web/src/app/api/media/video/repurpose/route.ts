@@ -1,10 +1,11 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
 import { REPURPOSE_RECIPES, RepurposeRequestSchema } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { enqueueRepurpose } from "@/lib/repurpose-queue";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { enqueueRepurpose } from "@/server/queues/repurpose-queue";
 
 // POST /api/media/video/repurpose — turn a COMPLETED source video into the
 // full content system (summary + clip pack + channel pack).
@@ -19,7 +20,7 @@ import { enqueueRepurpose } from "@/lib/repurpose-queue";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

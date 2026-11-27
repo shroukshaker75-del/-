@@ -26,7 +26,7 @@ function okHookOutput() {
 
 async function stub(format: "fixed" | "invalid-once" | "invalid-always" | "throw-once") {
   let calls = 0;
-  const generateStructuredOutput = async <T>(_prompt: string, schema: unknown): Promise<T> => {
+  const generateStructuredOutput = async <T>(_prompt: string, _schema: unknown): Promise<T> => {
     calls += 1;
     if (format === "fixed") return okHookOutput() as T;
     if (format === "throw-once") {

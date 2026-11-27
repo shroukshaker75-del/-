@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { generateRecommendationCards } from "@/lib/learning-features";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { generateRecommendationCards } from "@/features/agents/server/learning";
 
-const GenerateSchema = z.object({
+const _GenerateSchema = z.object({
   action: z.literal("generate").optional(),
 });
 

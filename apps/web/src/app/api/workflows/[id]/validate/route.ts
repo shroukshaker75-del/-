@@ -1,7 +1,8 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { WorkflowDraftSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { definitionOf, fullValidate, loadWorkflow } from "@/lib/workflows";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { definitionOf, fullValidate, loadWorkflow } from "@/features/automations/server/workflows";
 
 // POST /api/workflows/[id]/validate — full static + live validation.
 // Body may carry an unsaved { draft } to validate work-in-progress.
@@ -17,7 +18,7 @@ export async function POST(
   }
   let rawBody: unknown = {};
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     // Empty body → validate the saved definition.
   }

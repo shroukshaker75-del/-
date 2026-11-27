@@ -1,17 +1,18 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { pexelsConfigured } from "@/lib/pexels-shorts";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { pexelsConfigured } from "@/features/short-video/server/pexels-shorts";
 import {
   VIDEO_PLATFORMS,
   aspectForPlatform,
   normalizeVideoType,
   type VideoPlatform,
-} from "@/lib/youtube-video";
-import { renderYoutubeVideo } from "@/lib/youtube-video";
-import { sweepStalePendingVideos } from "@/lib/stale-video-sweep";
+} from "@/features/short-video/server/youtube-video";
+import { renderYoutubeVideo } from "@/features/short-video/server/youtube-video";
+import { sweepStalePendingVideos } from "@/features/short-video/server/stale-video-sweep";
 
 // POST /api/media/video/youtube — generate a minutes-long platform video.
 // Body: { prompt (≥10 chars), targetMinutes? (1-5, default 2),
@@ -35,7 +36,7 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

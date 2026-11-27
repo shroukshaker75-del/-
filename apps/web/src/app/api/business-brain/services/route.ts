@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { ServiceInputSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId, orgErrorResponse, OrgAccessError, resolveOrgContext } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { describeError, toErrorBody } from "@/lib/error-guidance";
+import { resolveOrganizationId, orgErrorResponse, OrgAccessError, resolveOrgContext } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { describeError, toErrorBody } from "@/shared/errors/guidance";
 
 /**
  * A 400 that the UI can act on. Returns the shared contract (code + guidance)
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

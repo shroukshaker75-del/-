@@ -1,7 +1,8 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@ai-marketing-os/db";
-import { requireOrg, orgErrorResponse, OrgAccessError } from "@/lib/org";
+import { requireOrg, orgErrorResponse, OrgAccessError } from "@/server/tenancy/org";
 
 // DELETE /api/settings/workspace — "Delete Workspace" (Danger Zone, gated).
 // Body: { confirm: "<org slug>" } — must type the slug exactly. OWNER only:
@@ -25,7 +26,7 @@ export async function DELETE(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

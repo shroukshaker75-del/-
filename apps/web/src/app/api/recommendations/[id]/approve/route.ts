@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { tierForRecommendation, workflowForTier } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { resolveCallerRole } from "@/lib/plan-workflow";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { resolveCallerRole } from "@/features/strategy/server/plan-workflow";
 
 // POST /api/recommendations/:id/approve — create an ApprovalRequest from a
 // recommendation (reuse of the F60 approval system). Draft tier + OWNER/ADMIN

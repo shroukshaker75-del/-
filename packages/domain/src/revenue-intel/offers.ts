@@ -52,7 +52,7 @@ export function evaluateOffer(marginPct: number, discountPct: number, extraCostP
   marginAfter: number;
   viable: boolean;
 } {
-  const floor = Math.max(0, marginPct - discountPct - extraCostPct);
+  const _floor = Math.max(0, marginPct - discountPct - extraCostPct);
   const marginAfter = marginAfterDiscount(marginPct + extraCostPct * -1, discountPct);
   void marginAfter;
   // Introduce extra cost properly: pretreat margin as (margin - extraCost).

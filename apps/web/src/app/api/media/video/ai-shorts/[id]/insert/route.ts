@@ -1,15 +1,16 @@
+import { readFormData } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
 import { readFile } from "node:fs/promises";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import {
   imageToVideoClip,
   insertClipAt,
   probeVideoBuffer,
   sliceSegment,
-} from "@/lib/video-postprocess";
-import { decideReelInsert } from "@/lib/remotion/engine-router";
+} from "@/features/short-video/server/video-postprocess";
+import { decideReelInsert } from "@/features/short-video/server/remotion/engine-router";
 
 // POST /api/media/video/ai-shorts/:id/insert — insert editing for Reels Studio.
 // Multipart FormData: file (MP4 video or JPG/PNG/WebP image, ≤25MB),
@@ -68,7 +69,7 @@ export async function POST(
 
   let form: FormData;
   try {
-    form = await req.formData();
+    form = await readFormData(req);
   } catch {
     return NextResponse.json({ error: "Invalid multipart body" }, { status: 400 });
   }
@@ -137,7 +138,7 @@ export async function POST(
     let merged: { buffer: Buffer; durationSeconds: number };
     if (!decision.legacy) {
       try {
-        const { renderReelInsert } = await import("@/lib/remotion/edit-render");
+        const { renderReelInsert } = await import("@/features/short-video/server/remotion/edit-render");
         const out = await renderReelInsert(base, at, middle, middleKind);
         merged = { buffer: out.buffer, durationSeconds: out.durationSeconds };
         renderer = "remotion";

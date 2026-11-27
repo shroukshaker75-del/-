@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import { prisma, Prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { generateAssetTags } from "@/lib/creative-tags";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { generateAssetTags } from "@/features/image-generation/server/tags";
 
 // POST /api/creative-library/:id/tag — Gemini auto-tag one asset.
 // Grounded on prompt + type + filename (+ SVG text for vectors). Persists to

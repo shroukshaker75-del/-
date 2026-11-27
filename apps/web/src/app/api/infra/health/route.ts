@@ -1,7 +1,8 @@
+import { redisOptions } from "@ai-marketing-os/domain/server";
 import { NextResponse } from "next/server";
 import IORedis from "ioredis";
 import { prisma } from "@ai-marketing-os/db";
-import { isAuthRequired } from "@/lib/org";
+import { isAuthRequired } from "@/server/tenancy/org";
 
 // GET /api/infra/health — infrastructure health for monitors and the QA
 // harness. Deliberately NOT tenant-scoped and NOT authenticated: it reports
@@ -23,11 +24,8 @@ async function checkDb(): Promise<boolean> {
 async function checkRedis(): Promise<boolean> {
   if (!process.env.REDIS_URL?.trim()) return false;
   try {
-    const url = new URL(process.env.REDIS_URL);
     const redis = new IORedis({
-      host: url.hostname || "127.0.0.1",
-      port: url.port ? Number(url.port) : 6379,
-      password: url.password ? decodeURIComponent(url.password) : undefined,
+      ...redisOptions(process.env.REDIS_URL),
       maxRetriesPerRequest: 1,
       connectTimeout: 1_500,
       retryStrategy: () => null,
@@ -54,21 +52,12 @@ export async function GET() {
   // that should be login-first boots with the gate off, and the host + flag
   // presence diagnoses "which database am I even talking to" without ever
   // printing credentials or secret values.
-  let dbHost = "";
-  try {
-    dbHost = new URL(process.env.DATABASE_URL ?? "").host;
-  } catch {
-    dbHost = "";
-  }
   return NextResponse.json(
     {
       ok,
       db,
       redis,
       authRequired: isAuthRequired(),
-      dbHost,
-      hasSecret: Boolean(process.env.NEXTAUTH_SECRET?.trim()),
-      hasDbUrl: Boolean(process.env.DATABASE_URL?.trim()),
     },
     { status: ok ? 200 : 503 },
   );

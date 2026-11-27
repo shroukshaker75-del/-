@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-27",
+  "runtime": "Node 22.22.3 isolated",
+  "install": "pnpm 10.0.0 frozen offline PASS",
+  "prisma": {
+    "validation": "PASS",
+    "generation": "6.19.3 PASS",
+    "freshBaselineDiff": "No difference detected",
+    "nonemptyInitialization": "refused as required"
+  },
+  "tests": {
+    "domain": 478,
+    "ai": 65,
+    "db": 33,
+    "worker": 35,
+    "web": 10,
+    "total": 621,
+    "failures": 0,
+    "skipped": 0,
+    "originalTotal": 599,
+    "originalFilesRetained": 76
+  },
+  "httpSmoke": {
+    "checks": 8,
+    "result": "PASS",
+    "externalCalls": false,
+    "childStopped": true
+  },
+  "typecheck": {
+    "web": 0,
+    "worker": 0,
+    "domain": 0,
+    "ai": 0,
+    "db": 0
+  },
+  "lint": "PASS",
+  "boundaries": {
+    "modules": 643,
+    "clientRoots": 70,
+    "failures": 0
+  },
+  "navigation": {
+    "literalDestinations": 62,
+    "missing": 0
+  },
+  "workerBuild": "PASS",
+  "webBuild": {
+    "compile": "PASS",
+    "types": "PASS",
+    "staticPages": 99,
+    "standalonePackaging": "FAIL Windows symlink EPERM"
+  },
+  "unverified": [
+    "live Redis/Docker",
+    "authenticated browser E2E",
+    "existing database upgrade bridge",
+    "media binaries/render E2E",
+    "live OAuth/email/AI/social publishing"
+  ],
+  "readiness": "NOT READY",
+  "rootTypecheck": "PASS (portable current-Node runner)",
+  "ownedServices": {
+    "temporaryNextServer": "stopped",
+    "disposablePostgresCluster": "stopped"
+  }
+}

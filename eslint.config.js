@@ -6,10 +6,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     ignores: [
-      "node_modules/**",
-      ".next/**",
-      "dist/**",
-      "out/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/.next-dev/**",
+      "**/dist/**",
+      "**/out/**",
       "build/**",
       ".turbo/**",
       ".opencode/**",
@@ -26,13 +27,14 @@ export default tseslint.config(
       "_not_needed/**",
       "*.config.ts",
       "*.config.js",
-      "next-env.d.ts",
+      "**/next-env.d.ts",
       "tsbuildinfo/**",
       "pnpm-lock.yaml",
       "package-lock.json",
       "yarn.lock",
     ],
   },
+  { files: ["**/*.js", "**/*.mjs"], languageOptions: { globals: { process: "readonly", console: "readonly", Buffer: "readonly", URL: "readonly", fetch: "readonly", Request: "readonly", Response: "readonly", Headers: "readonly", setTimeout: "readonly", clearTimeout: "readonly", AbortSignal: "readonly" } } },
   {
     files: ["**/*.ts", "**/*.tsx"],
     rules: {

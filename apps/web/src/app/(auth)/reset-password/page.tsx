@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ResetForm from "./reset-form";
+import ResetForm from "../../../features/auth/components/reset-form";
 
 /** Enter the emailed 6-digit code + a new password. */
 export default function ResetPasswordPage() {

@@ -1,8 +1,4 @@
-import {
-  capPromptText,
-  sanitizePromptArray,
-  sanitizePromptField,
-} from "../prompt-utils";
+import { capPromptText, sanitizePromptField } from "../prompt-utils";
 import { FORMAT_LABELS, VIDEO_TYPE_LABELS } from "../media/catalog";
 import {
   serializeBrain,
@@ -11,7 +7,7 @@ import {
   serializeProducts,
   serializeStrategy,
 } from "../media/prompt";
-import { HOOK_VARIANTS, MANDATED_HOOK_TYPES } from "./pipeline-types";
+import { HOOK_VARIANTS } from "./pipeline-types";
 
 // ─── Feature 16: pipeline prompt builders ────────────────────────────────────
 // Mirror the content/media promptware: every prompt embeds the Brain + brand

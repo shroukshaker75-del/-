@@ -1,5 +1,5 @@
 import NextAuth from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions } from "@/server/auth/auth";
 
 /**
  * The NextAuth handler — every `/api/auth/*` route except the two of ours that

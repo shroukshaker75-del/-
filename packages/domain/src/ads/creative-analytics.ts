@@ -3,7 +3,7 @@
 // a winner so the system "learns" which creative wins. Feeding the winner into
 // the winning-creative memory (Feature 43) is the caller's job.
 
-import { MIN_CLICKS_TO_ACT, MIN_CONVERSIONS_TO_ACT, round2 } from "./optimizer";
+import { MIN_CLICKS_TO_ACT, MIN_CONVERSIONS_TO_ACT } from "./optimizer";
 import { summarizePerformance, type AdMetricRow, type PerformanceSummary } from "./analytics";
 
 export interface CreativeEvidence {

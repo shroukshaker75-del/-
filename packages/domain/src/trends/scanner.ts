@@ -1,4 +1,4 @@
-import type { TrendCategory, TrendDataPoint, TrendItem } from "./types";
+import type { TrendDataPoint, TrendItem } from "./types";
 
 /**
  * Maximum age (ms) for a trend before it's considered expired.

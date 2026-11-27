@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, Info, RefreshCw, XCircle } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import type { ErrorDescription } from "@/lib/error-guidance";
+import type { ErrorDescription } from "@/shared/errors/guidance";
 
 /**
  * Renders any API error as an actionable card: what happened, why, and the

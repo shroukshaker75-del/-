@@ -3,11 +3,7 @@ import type {
   LinkedInMediaType,
   LinkedInPostType,
 } from "./types";
-import {
-  LinkedInPostTypeSchema,
-  LinkedInMediaTypeSchema,
-  LinkedInAudienceSchema,
-} from "./types";
+import "./types";
 
 // ─── Feature 24: LinkedIn catalog ─────────────────────────────────────────────
 // Constants the worker adapter and web UI share about LinkedIn publishing.

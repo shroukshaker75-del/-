@@ -4,7 +4,7 @@
 
 import React from "react";
 import { Composition } from "remotion";
-// eslint-disable-next-line import/no-unresolved
+// Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
 import { loadFont } from "@remotion/google-fonts/Inter";
 import { ReelEditor, REEL_FPS, REEL_HEIGHT, REEL_WIDTH, defaultReelProps } from "./compositions/ReelEditor";
 import {

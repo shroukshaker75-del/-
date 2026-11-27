@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { Prisma, prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { clearWorkspacePrefsCache } from "@/lib/workspace-prefs";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { clearWorkspacePrefsCache } from "@/features/workspace/server/preferences";
 
 // GET /api/settings — workspace profile + preferences + real header stats.
 // PATCH /api/settings — persist them. Body: { name?, slug?, preferences? }.
@@ -130,7 +131,7 @@ export async function PATCH(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

@@ -38,7 +38,7 @@ export function isTaskOverdue<T extends TaskLike>(
 }
 
 /** Urgency-first ordering: open before done, then priority, then due date. */
-export function sortTasks<T extends TaskLike>(tasks: T[], now: Date = new Date()): T[] {
+export function sortTasks<T extends TaskLike>(tasks: T[], _now: Date = new Date()): T[] {
   const activeFirst = (s: TaskStatusName): number => (s === "OPEN" || s === "IN_PROGRESS" ? 0 : 1);
   return [...tasks].sort((a, b) => {
     const byStatus = activeFirst(a.status) - activeFirst(b.status);
@@ -87,7 +87,7 @@ export function summarizeTasks<T extends TaskLike>(tasks: T[], now: Date = new D
 export function extractMentions(body: string): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
-  const re = /@([\w.\-]+)/g;
+  const re = /@([\w.-]+)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(body)) !== null) {
     const name = m[1].toLowerCase();

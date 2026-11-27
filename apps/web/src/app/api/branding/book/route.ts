@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { readJson } from "@/server/http/body";
+import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
 import {
@@ -7,10 +8,10 @@ import {
   runBrandBook,
   type BrandingEvidence,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
-import { findFreshGeneration } from "@/lib/llm-cache";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, toProviderErrorResponse } from "@/server/ai/ai-gateway";
+import { findFreshGeneration } from "@/server/ai/llm-cache";
 
 // POST /api/branding/book â€” generate the complete brand book
 // GET  /api/branding/book â€” latest brand books (approved first)
@@ -18,7 +19,7 @@ import { findFreshGeneration } from "@/lib/llm-cache";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest) {
       }),
   );
   if (fresh) {
-    const { id, createdAt, approvedAt, evidence, status, businessBrainId, organizationId: _org, ...book } =
+    const { id, createdAt, approvedAt: _approvedAt, evidence: _evidence, status: _status, businessBrainId: _businessBrainId, organizationId: _org, ...book } =
       fresh[0];
     return NextResponse.json(
       { bookId: id, book, cached: true, cachedAt: createdAt },

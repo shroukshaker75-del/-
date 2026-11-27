@@ -1,12 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import {
-  detectEngagementSpikes,
-  detectRisingSegments,
-  TREND_TTL_MS,
-  MIN_DATA_POINTS,
-  MIN_CONTENT_TYPE_LIFT_PCT,
-} from "./scanner";
+import { detectEngagementSpikes, detectRisingSegments, TREND_TTL_MS, MIN_DATA_POINTS } from "./scanner";
 import type { TrendDataPoint } from "./types";
 
 function dp(

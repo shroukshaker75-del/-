@@ -1,12 +1,13 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import {
   requireActiveSocialAccounts,
   requirePublishableAccountIds,
-} from "@/lib/social-gate";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+} from "@/features/publishing/server/accounts";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // PATCH /api/automation-schedules/[id] — { enabled?, recurrence?, ... } (toggle mostly)
 // DELETE /api/automation-schedules/[id] — remove the schedule
@@ -16,10 +17,10 @@ const PatchSchema = z.object({
   prompt: z.string().trim().min(10).max(2000).optional(),
   style: z.string().trim().min(1).max(40).optional(),
   kind: z.enum(["VIDEO_REEL", "TEXT_POST"]).optional(),
-  assetType: z.enum(["FACEBOOK_POST", "X_POST", "LINKEDIN_POST"]).optional(),
+  assetType: z.enum(["FACEBOOK_POST", "LINKEDIN_POST"]).optional(),
   subjectKind: z.enum(["PRODUCT", "SERVICE", "CUSTOM"]).optional(),
   subjectId: z.string().trim().max(64).optional(),
-  platforms: z.array(z.enum(["TikTok", "Instagram", "YouTube", "Facebook", "X", "LinkedIn"])).min(1).max(3).optional(),
+  platforms: z.array(z.enum(["Facebook", "Instagram", "YouTube", "LinkedIn"])).min(1).max(4).optional(),
   accountIds: z.array(z.string().trim().min(1).max(64)).max(10).optional(),
   caption: z.string().trim().max(2200).optional().or(z.literal("")),
   hashtags: z.array(z.string().trim().min(1).max(60)).max(30).optional(),
@@ -44,7 +45,7 @@ export async function PATCH(
   }
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

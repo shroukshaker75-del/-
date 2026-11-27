@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { aggregateFunnel } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/strategy/:id/plan — Marketing Plan aggregator (read-only).
 // Reads pre-computed rollups first (FunnelFact, PlanAssumption, Evidence,
@@ -166,7 +166,7 @@ export async function GET(
 
   // ── Funnel: rollup first, raw fallback ──
   let funnel: ReturnType<typeof aggregateFunnel>;
-  let funnelFromRollup = funnelFacts.length > 0;
+  const funnelFromRollup = funnelFacts.length > 0;
   if (funnelFromRollup) {
     funnel = aggregateFunnel(funnelFacts.map((f) => ({ stage: f.stage, value: f.value })));
   } else {

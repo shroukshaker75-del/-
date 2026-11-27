@@ -1,13 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MeteredGateway, type MeterableGateway } from "./meter";
-import type {
-  AiCallRecord,
-  AiUsageSink,
-  LLMOptions,
-  LLMResponse,
-  StructuredOutputOptions,
-} from "./types";
+import type { AiCallRecord, AiUsageSink, LLMResponse, StructuredOutputOptions } from "./types";
 
 /**
  * Every failure below is a real response this app has actually received from a
@@ -46,7 +40,7 @@ function deadProvider(model: string, message: string) {
       state.calls += 1;
       throw new Error(message);
     },
-    generateStructuredOutput: async <T>() => {
+    generateStructuredOutput: async <_T>() => {
       state.calls += 1;
       throw new Error(message);
     },
@@ -312,7 +306,7 @@ function truncatingProvider(model: string, finishReason: string) {
       state.calls += 1;
       throw new Error("unused");
     },
-    generateStructuredOutput: async <T>() => {
+    generateStructuredOutput: async <_T>() => {
       state.calls += 1;
       gateway.lastStructuredFinishReason = finishReason;
       throw new Error("LLM response did not contain a valid JSON object: {\"cut\": ...");
@@ -368,7 +362,7 @@ test("a truncated fallback does not stop the walk", async () => {
 test("a clean schema error still stops the walk (not a truncation)", async () => {
   const primary: MeterableGateway = {
     generateText: async () => ({ text: "" }),
-    generateStructuredOutput: async <T>() => {
+    generateStructuredOutput: async <_T>() => {
       throw new Error("LLM response did not contain a valid JSON object: {\"oops\"}");
     },
     setLiteModel: () => {},
@@ -470,7 +464,7 @@ test("a provider that throws on tier switch stays in the chain", async () => {
   const primary = deadProvider("primary", PROVIDER_FAILURES[0]![1]);
   const stubborn: MeterableGateway = {
     generateText: async () => ({ text: "" }),
-    generateStructuredOutput: async <T>() => {
+    generateStructuredOutput: async <_T>() => {
       throw new Error("402 Insufficient account funds");
     },
     setLiteModel: () => {

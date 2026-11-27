@@ -1,11 +1,8 @@
 import type { SocialPlatform } from "@ai-marketing-os/domain";
 import type { PlatformAdapter, PublishError } from "./types";
-import { createTikTokProvider } from "./tiktok";
-import { createMetaFacebookProvider, createMetaInstagramProvider, createMetaThreadsProvider } from "./meta";
+import { createMetaFacebookProvider, createMetaInstagramProvider } from "./meta";
 import { createLinkedInProvider } from "./linkedin";
 import { createYouTubeProvider } from "./youtube";
-import { createXProvider } from "./x";
-import { createSnapchatProvider } from "./snapchat";
 
 // ─── Feature 21: Platform adapter registry ────────────────────────────────────
 // The only place providers are wired in. Adding a platform = a new adapter
@@ -55,13 +52,9 @@ export class PublishAdapterError extends Error {
 
 /** Wire in the built-in providers once at worker startup. */
 export function registerBuiltinAdapters(extra?: PlatformAdapter[]): void {
-  registerAdapter(createTikTokProvider());
   registerAdapter(createMetaFacebookProvider());
   registerAdapter(createMetaInstagramProvider());
-  registerAdapter(createMetaThreadsProvider());
   registerAdapter(createLinkedInProvider());
   registerAdapter(createYouTubeProvider());
-  registerAdapter(createXProvider());
-  registerAdapter(createSnapchatProvider());
   for (const adapter of extra ?? []) registerAdapter(adapter);
 }

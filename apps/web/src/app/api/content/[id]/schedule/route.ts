@@ -1,10 +1,13 @@
+import { readJson } from "@/server/http/body";
+import { getCurrentUser } from "@/server/auth/session";
+import { recordHumanPublishingApproval } from "@ai-marketing-os/db";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { Prisma } from "@ai-marketing-os/db";
 import { ScheduleRequestSchema, aggregateAssetStatus, warmupDailyCap } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { hasStoredToken } from "@/lib/social-gate";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { hasStoredToken } from "@/features/publishing/server/accounts";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // POST /api/content/:id/schedule — schedule release slots (Feature 20)
 //
@@ -23,11 +26,14 @@ export async function POST(
   const rl = await checkRateLimit("PUBLISH", req);
   if (!rl.allowed) return rateLimitResponse(rl.resetMs);
 
+  if (req.headers.get("x-human-publishing-approval") !== "true") return NextResponse.json({ error: "HUMAN_APPROVAL_REQUIRED", message: "Confirm the reviewed content and destinations." }, { status: 409 });
+  const human = await getCurrentUser();
+  if (!human) return NextResponse.json({ error: "HUMAN_APPROVAL_REQUIRED" }, { status: 401 });
   const { id } = await params;
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -70,7 +76,7 @@ export async function POST(
   // ─── Resolve + validate org-scoped refs (accounts, media, campaign) ───────
   const accountIds = slots.map((s) => s.accountId);
   const accounts = await prisma.socialAccount.findMany({
-    where: { id: { in: accountIds }, organizationId, status: "ACTIVE" },
+    where: { id: { in: accountIds }, organizationId, status: "ACTIVE", platform: { in: ["YOUTUBE", "FACEBOOK", "INSTAGRAM", "LINKEDIN"] } },
     select: {
       id: true,
       username: true,
@@ -108,7 +114,7 @@ export async function POST(
     // Count already-scheduled targets on the same calendar day (UTC date part).
     const dayKey = (d: Date) => d.toISOString().slice(0, 10);
     const slotDays = slots.map((s) => ({ accountId: s.accountId, day: dayKey(new Date(s.scheduledFor)) }));
-    const days = [...new Set(slotDays.map((s) => s.day))];
+    const _days = [...new Set(slotDays.map((s) => s.day))];
     const existing = await prisma.publishTarget.findMany({
       where: {
         organizationId,
@@ -259,6 +265,7 @@ export async function POST(
             scheduledFor: true,
           },
         });
+        await recordHumanPublishingApproval(tx, organizationId, row.id, human.id);
         upserted.push(row);
       }
 

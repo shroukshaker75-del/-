@@ -1,10 +1,11 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
 import { readFile } from "node:fs/promises";
-import { resolveOrganizationId } from "@/lib/org";
-import { probeVideoBuffer, trimClipRange } from "@/lib/video-postprocess";
-import { decideReelTrim } from "@/lib/remotion/engine-router";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { probeVideoBuffer, trimClipRange } from "@/features/short-video/server/video-postprocess";
+import { decideReelTrim } from "@/features/short-video/server/remotion/engine-router";
 
 // POST /api/media/video/ai-shorts/:id/edit — Reels Studio editor save.
 //
@@ -51,7 +52,7 @@ export async function POST(
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -129,7 +130,7 @@ export async function POST(
       const decision = decideReelTrim();
       if (!decision.legacy) {
         try {
-          const { renderReelTrim } = await import("@/lib/remotion/edit-render");
+          const { renderReelTrim } = await import("@/features/short-video/server/remotion/edit-render");
           const out = await renderReelTrim(source, trimStart, end);
           buffer = out.buffer;
           durationSeconds = out.durationSeconds;

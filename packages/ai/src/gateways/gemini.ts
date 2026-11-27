@@ -248,7 +248,7 @@ export class GeminiGateway implements LLMGateway {
     };
 
     let result: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
-    try {
+    {
       result = await retryWithBackoff(
         async () => {
           try {
@@ -265,8 +265,6 @@ export class GeminiGateway implements LLMGateway {
         },
         isTransientGeminiError,
       );
-    } catch (error) {
-      throw error;
     }
 
     // Record usage where the metering wrapper can read it (structured output

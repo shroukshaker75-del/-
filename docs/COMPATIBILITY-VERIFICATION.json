@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-27",
+  "node": "v22.22.3",
+  "originalPackageEntries": 423,
+  "removedOriginalPackageEntries": [],
+  "changedExistingDirectDependencies": [],
+  "changedHistoricalMigrations": [],
+  "originalTestFiles": 76,
+  "removedOriginalTestFiles": [],
+  "moveCount": 156,
+  "missingMoveDestinations": []
+}

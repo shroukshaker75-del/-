@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
@@ -45,9 +45,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "sourceVideoId required" }, { status: 400 });
   }
   const organizationId = await resolveOrganizationId(req);
+  if (!organizationId) return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
 
   const source = await prisma.sourceVideo.findFirst({
-    where: organizationId ? { id: sourceVideoId, organizationId } : { id: sourceVideoId },
+    where: { id: sourceVideoId, organizationId },
     select: { storagePath: true },
   });
   if (!source?.storagePath) {

@@ -1,4 +1,4 @@
-import { AuthError, authErrorResponse, getCurrentUser } from "@/lib/session";
+import { AuthError, authErrorResponse, getCurrentUser } from "@/server/auth/session";
 
 /**
  * GET /api/auth/me — who am I.

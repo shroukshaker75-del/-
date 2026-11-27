@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@ai-marketing-os/db";
 import { CalendarEntrySchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // PATCH /api/content-calendar/:id — edit a DRAFT calendar's entries.
 // Body: { entries: CalendarEntry[] }
@@ -33,7 +34,7 @@ export async function PATCH(
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

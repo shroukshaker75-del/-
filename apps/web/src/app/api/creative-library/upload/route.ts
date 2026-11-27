@@ -1,8 +1,9 @@
+import { readFormData } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // POST /api/creative-library/upload — vector brand-asset upload (multipart).
 // Accepts .svg (sanitized) and .eps files, ≤25MB. Stored on disk via the
@@ -26,7 +27,7 @@ function sanitizeSvg(text: string): string {
   out = out.replace(/<!DOCTYPE[\s\S]*?>/gi, "");
   out = out.replace(/<script[\s\S]*?<\/script\s*>/gi, "");
   out = out.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-  out = out.replace(/(href|xlink:href)\s*=\s*("|\')\s*javascript:[^"\']*("|\')/gi, '$1="#"');
+  out = out.replace(/(href|xlink:href)\s*=\s*("|')\s*javascript:[^"']*("|')/gi, '$1="#"');
   out = out.replace(/<foreignObject[\s\S]*?<\/foreignObject\s*>/gi, "");
   return out;
 }
@@ -45,7 +46,7 @@ export async function POST(req: NextRequest) {
 
   let form: FormData;
   try {
-    form = await req.formData();
+    form = await readFormData(req);
   } catch {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
   }

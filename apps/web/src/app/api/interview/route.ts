@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { readJson } from "@/server/http/body";
+import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
   BrainSnapshotSchema,
@@ -15,13 +16,13 @@ import { getLLMGateway, hasLLMProviderConfigured } from "@ai-marketing-os/ai";
 import type { LLMGateway } from "@ai-marketing-os/ai";
 import type { InterviewFacts } from "@ai-marketing-os/domain";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrgContext, orgErrorResponse, OrgAccessError } from "@/lib/org";
+import { resolveOrgContext, orgErrorResponse, OrgAccessError } from "@/server/tenancy/org";
 import {
   ensureBrainForInterview,
   persistInterviewFacts,
-} from "@/lib/interview-persist";
-import { getMeteredGateway, isProviderBusyError, toSpendCapResponse } from "@/lib/ai-gateway";
-import { gatewayToInterviewLLM } from "@/lib/interview-llm";
+} from "@/features/onboarding/server/persist";
+import { getMeteredGateway, isProviderBusyError, toSpendCapResponse } from "@/server/ai/ai-gateway";
+import { gatewayToInterviewLLM } from "@/features/onboarding/server/llm";
 
 // â”€â”€â”€ Request contract â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // The chat client is the source of truth for conversation history; the server
@@ -69,7 +70,7 @@ async function resolveInterviewOrg(req: NextRequest): Promise<InterviewOrg> {
 export async function POST(req: NextRequest) {
   let raw: unknown;
   try {
-    raw = await req.json();
+    raw = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

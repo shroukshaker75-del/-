@@ -1,13 +1,5 @@
-import type {
-  MetaMediaType,
-  MetaPostType,
-  MetaTarget,
-} from "./types";
-import {
-  MetaTargetSchema,
-  MetaMediaTypeSchema,
-  MetaPostTypeSchema,
-} from "./types";
+import type { MetaMediaType, MetaTarget } from "./types";
+import "./types";
 
 // ─── Feature 22: Meta catalog ─────────────────────────────────────────────────
 // Constants the worker adapter and web UI share about Meta publishing.

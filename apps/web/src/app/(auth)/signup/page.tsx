@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { getEnabledOAuthProviders } from "@/lib/auth";
-import SignupForm from "./signup-form";
+import { getEnabledOAuthProviders } from "@/server/auth/auth";
+import SignupForm from "../../../features/auth/components/signup-form";
 
 export default function SignupPage() {
   return (

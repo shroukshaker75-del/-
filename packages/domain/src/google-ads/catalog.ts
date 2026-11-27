@@ -3,11 +3,7 @@ import type {
   AdsCampaignType,
   AdsStatus,
 } from "./types";
-import {
-  AdsCampaignTypeSchema,
-  AdsBiddingStrategySchema,
-  AdsStatusSchema,
-} from "./types";
+import "./types";
 
 // ─── Feature 23: Google Ads catalog ───────────────────────────────────────────
 // Constants for the recommendation + approval + launch workflow. Nothing here

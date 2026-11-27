@@ -1,0 +1,17 @@
+# Contributing
+
+Use the [nine feature ownership records](docs/FEATURES.md) to choose scope. Branch from the reviewed shared foundation using feature/onboarding, feature/strategy-calendar, feature/image-generation, feature/short-video, feature/agents-autopilot, feature/automations, feature/publishing, feature/analytics or feature/intelligence. Use fix/<topic> or docs/<topic> for smaller changes. Agree shared-file ownership before parallel work.
+
+Keep Next route files focused on transport/routing and put cohesive UI/application logic in features/<feature>. Server-only code belongs in feature/server or shared server infrastructure; browser contracts must not transitively import Prisma, AI SDKs, Node modules or secrets. Use domain/client for browser-safe business rules and domain/server for Node policies. Do not add empty abstraction layers or duplicate authorization between web and worker.
+
+Use small reviewable commits with a concrete prefix such as feat:, fix:, refactor:, test: or docs:. Describe the resulting behavior. Do not commit .env, generated output, local databases, media or credentials. Preserve .vscode ownership, original copyright/license material and media attribution. No dependency version changes without explicit review; install using the frozen lockfile.
+
+Every PR should state the trigger/problem, resulting behavior, relevant API/queue/schema changes, verification performed and limitations. Run Prisma generation/validation, all workspace typechecks, relevant/full tests as appropriate, lint, boundaries and routes. Attempt production build when server/build configuration changes; document environment failures instead of suppressing errors. Changes to auth, tenancy, credits or publishing require negative and concurrency regressions where relevant. Default tests must not use paid AI, live accounts or real publishing.
+
+Coordinate edits to Prisma schema/migrations, shared domain exports, queue/job contracts, AI factory/metering, auth/tenant resolution, publishing proof, root manifests/lockfile, feature gates and worker registration. Preserve API paths and payload compatibility; document intentional security restrictions and migrate callers together. Do not extend supported publishing platforms as incidental cleanup.
+
+The database owner controls migration reconciliation. Never rewrite applied migrations, reset a shared database, drop data or run historical migrate deploy blindly. Propose measured, data-preserving changes with a clone rehearsal, backup/restore plan and explicit execution authorization. See [DATABASE.md](docs/DATABASE.md). The fresh-init script is only for an empty loopback project database.
+
+Always derive human identity from a valid session and validate organization membership/entity ownership. A client organization/reviewer/author ID is untrusted. Do not use machine credentials for approval. Publishing must retain the final worker authorization gate and exact reviewed content/media binding. Never bypass failing Redis authentication limits to make development appear functional. Restrict TRUST_PROXY to controlled forwarding infrastructure.
+
+Keep documentation aligned with code. Missing capability interfaces are feature-owner work, not grounds to delete their domain engines or invent successful mock responses. Update the ownership record and known issues when a gap is closed and distinguish fixture checks from live integration verification.

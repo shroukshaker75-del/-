@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/strategy/:id/channels — Channel Strategy slice (Module 2)
 // Returns the AI-scored platform recommendations stored on the strategy.

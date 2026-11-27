@@ -1,10 +1,11 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { WorkflowDraftSchema } from "@ai-marketing-os/domain";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { definitionOf, fullValidate, loadWorkflow } from "@/lib/workflows";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { definitionOf, fullValidate, loadWorkflow } from "@/features/automations/server/workflows";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // GET /api/workflows/[id] — definition + versions + recent runs
 // PATCH — save new version ({ draft }) | rename | status (DRAFT/ACTIVE/PAUSED)
@@ -53,7 +54,7 @@ export async function PATCH(
   }
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

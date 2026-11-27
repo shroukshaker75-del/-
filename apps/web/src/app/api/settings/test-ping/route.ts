@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // POST /api/settings/test-ping — the Alert Dispatch Matrix "Send Test Ping".
 // Creates a real info Alert on the org (visible on /alerts), proving the

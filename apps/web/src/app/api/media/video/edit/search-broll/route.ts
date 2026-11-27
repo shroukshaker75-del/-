@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { pexelsConfigured } from "@/lib/pexels-shorts";
-import { searchBroll } from "@/lib/edit-engine";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { pexelsConfigured } from "@/features/short-video/server/pexels-shorts";
+import { searchBroll } from "@/features/short-video/server/edit-engine";
 
 // POST /api/media/video/edit/search-broll — Pexels candidate scenes for a
 // B-roll insert. Body: { query, orientation? (landscape|portrait) }.
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

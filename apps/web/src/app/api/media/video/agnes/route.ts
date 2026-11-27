@@ -1,10 +1,11 @@
+import { AGNES_ASPECT_PRESETS } from "@/features/short-video/contracts/generation";
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { writeMediaFile } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import {
-  AGNES_ASPECT_PRESETS,
   agnesConfigured,
   agnesVideoModel,
   buildSystematicAgnesPrompt,
@@ -12,15 +13,15 @@ import {
   renderAgnesVideo,
   type AgnesAspectId,
   type AgnesRenderResult,
-} from "@/lib/agnes-video";
-import { normalizeVideoType } from "@/lib/youtube-video";
+} from "@/features/short-video/server/agnes-video";
+import { normalizeVideoType } from "@/features/short-video/server/youtube-video";
 import {
   DURATION_VARIANCE_SECONDS,
   concatVideos,
   finalizeVideo,
   probeVideoBuffer,
   toImageDataUri,
-} from "@/lib/video-postprocess";
+} from "@/features/short-video/server/video-postprocess";
 
 // POST /api/media/video/agnes — generate an AI video with Agnes (text2video or
 // img2video). Second generator alongside the ffmpeg studio: Agnes renders a
@@ -245,7 +246,7 @@ async function composeAgnesToDuration(opts: {
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

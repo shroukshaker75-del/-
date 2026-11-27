@@ -1,7 +1,8 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { WorkflowDraftSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { fullValidate, simulateDraft } from "@/lib/workflows";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { fullValidate, simulateDraft } from "@/features/automations/server/workflows";
 
 // POST /api/workflows/dry-run-draft — simulated execution of an unsaved
 // builder draft. Zero side effects; labeled simulated in the response.
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest) {
   }
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

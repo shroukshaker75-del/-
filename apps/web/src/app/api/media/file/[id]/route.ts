@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
@@ -77,20 +77,19 @@ export async function GET(
   // is optional here: when present it scopes the lookup (tenancy check),
   // when absent we fall back to the unguessable asset id alone.
   const organizationId = await resolveOrganizationId(req);
+  if (!organizationId) return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
 
   // Generated assets first, then uploads — first hit wins.
   // Some writers persist url as the storage key (writeMediaFile name) rather
   // than the asset id (e.g. `${clip.id}-styled`), so when the asset-id lookup
   // misses, fall back to a filePath scan for that key.
   let mediaAsset = await prisma.mediaAsset.findFirst({
-    where: organizationId ? { id, organizationId } : { id },
+    where: { id, organizationId },
     select: { filePath: true, meta: true },
   });
   if (!mediaAsset?.filePath) {
     mediaAsset = await prisma.mediaAsset.findFirst({
-      where: organizationId
-        ? { filePath: { contains: id }, organizationId }
-        : { filePath: { contains: id } },
+      where: { url: `/api/media/file/${id}`, organizationId },
       select: { filePath: true, meta: true },
     });
   }

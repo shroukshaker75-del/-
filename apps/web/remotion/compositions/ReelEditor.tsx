@@ -58,7 +58,7 @@ export const ReelEditor: React.FC<ReelEditorProps> = ({
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {placed.map((seg, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`seg-${i}`}
           from={seg.timelineFrom}
           durationInFrames={Math.max(1, Math.round(seg.durationFrames))}
@@ -76,7 +76,7 @@ export const ReelEditor: React.FC<ReelEditorProps> = ({
       ))}
       {safeInserts.map((ins, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`ins-${i}`}
           from={Math.max(0, Math.round(ins.atFrame))}
           durationInFrames={Math.max(1, Math.round(ins.durationFrames))}
@@ -105,7 +105,7 @@ export const ReelEditor: React.FC<ReelEditorProps> = ({
       ))}
       {safeCaptions.map((cue, i) => (
         <Sequence
-          // eslint-disable-next-line react/no-array-index-key
+          // Legacy tooling note: framework-specific rule is not part of this ESLint configuration.
           key={`cap-${i}`}
           from={Math.max(0, Math.round(cue.startFrame))}
           durationInFrames={Math.max(1, Math.round(cue.endFrame - cue.startFrame))}

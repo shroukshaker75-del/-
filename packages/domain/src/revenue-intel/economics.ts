@@ -67,7 +67,7 @@ export function rankProducts(inputs: ProductEconInput[], roasByProduct: Record<s
   }));
   const medianRevenue = median(withMargin.map((p) => p.revenue));
   const intel: ProductIntel[] = withMargin
-    .map((p, i) => {
+    .map((p, _i) => {
       const contributionProfit = p.revenue * p.marginPct;
       return {
         id: p.id,

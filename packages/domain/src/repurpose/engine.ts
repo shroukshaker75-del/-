@@ -20,7 +20,7 @@ import type {
 import type {
   ContentFactorySchemaContext,
 } from "../content/types";
-import type { Transcript } from "../video/reels-types";
+
 
 // ─── Feature 18: repurpose engine (provider-agnostic, mirror video/reels-engine) ─
 // Three LLM steps (summary, clip pack, channel pack) each with ONE repair pass.

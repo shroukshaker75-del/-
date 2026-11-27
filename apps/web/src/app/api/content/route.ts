@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
@@ -10,10 +11,10 @@ import {
   type ContentPromptLayers,
   type AssetRequestContext,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
-import { gatherContentEvidence } from "@/lib/content-evidence";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, toProviderErrorResponse } from "@/server/ai/ai-gateway";
+import { gatherContentEvidence } from "@/features/content/server/evidence";
 
 // POST /api/content — generate one specialized marketing asset
 // Body: { type, tone, brief, productName?, publishTargets?: [{accountId, scheduledFor?}], organizationId? }
@@ -31,7 +32,7 @@ import { gatherContentEvidence } from "@/lib/content-evidence";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

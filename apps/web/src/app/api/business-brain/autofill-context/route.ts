@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { describeAutofillContext } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
 
 export const runtime = "nodejs";
 

@@ -229,7 +229,6 @@ completeness       BusinessBrainCompleteness[]
   creditWallet        AiCreditWallet?
   creditLedger        AiCreditLedger[]
 
-  @@index([slug])
 }
 
 enum OrganizationRole {
@@ -2482,7 +2481,7 @@ model AudienceSegment {
   updatedAt       DateTime @updatedAt
 
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: SetNull)
+  businessBrain   BusinessBrain @relation(fields: [businessBrainId], references: [id], onDelete: Restrict)
   adAccount      AdAccount?   @relation(fields: [adAccountId], references: [id], onDelete: SetNull)
   adCampaigns    AdCampaign[]
 

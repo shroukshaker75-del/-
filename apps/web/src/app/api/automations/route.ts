@@ -1,13 +1,14 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Queue } from "bullmq";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { AUTOMATION_ACTIONS, AUTOMATION_TRIGGERS } from "@/lib/automations";
-import { extractPlatforms, requireActiveSocialAccounts } from "@/lib/social-gate";
-import { redisConfigured, redisConnectionOptions } from "@/lib/redis-queue";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { AUTOMATION_ACTIONS, AUTOMATION_TRIGGERS } from "@/features/automations/server/automations";
+import { extractPlatforms, requireActiveSocialAccounts } from "@/features/publishing/server/accounts";
+import { redisConfigured, redisConnectionOptions } from "@/server/queues/redis-queue";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // GET /api/automations — list rules with recent runs
 // POST /api/automations — create a rule:
@@ -148,7 +149,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

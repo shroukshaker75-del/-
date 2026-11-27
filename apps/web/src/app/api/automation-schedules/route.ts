@@ -1,20 +1,21 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { requireActiveSocialAccounts } from "@/lib/social-gate";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { requireActiveSocialAccounts } from "@/features/publishing/server/accounts";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // GET /api/automation-schedules — list recurring video/post autopilots
 // POST /api/automation-schedules — create one:
 // { name?, prompt, style?, platforms?, accountIds?, caption?, hashtags?,
 //   recurrence, customDates?, durationSeconds?, startAt?, enabled? }
 
-const DISPLAY_PLATFORMS = ["TikTok", "Instagram", "YouTube", "Facebook", "X", "LinkedIn"] as const;
-const VIDEO_PLATFORMS = ["TikTok", "Instagram", "YouTube"] as const;
-const TEXT_PLATFORMS = ["Facebook", "X", "LinkedIn"] as const;
-const TEXT_ASSET_TYPES = ["FACEBOOK_POST", "X_POST", "LINKEDIN_POST"] as const;
+const DISPLAY_PLATFORMS = ["Facebook", "Instagram", "YouTube", "LinkedIn"] as const;
+const VIDEO_PLATFORMS = ["Facebook", "Instagram", "YouTube", "LinkedIn"] as const;
+const TEXT_PLATFORMS = ["Facebook", "LinkedIn"] as const;
+const TEXT_ASSET_TYPES = ["FACEBOOK_POST", "LINKEDIN_POST"] as const;
 
 const ScheduleCreateSchema = z.object({
   name: z.string().trim().min(1).max(120).optional(),
@@ -24,7 +25,7 @@ const ScheduleCreateSchema = z.object({
   assetType: z.enum(TEXT_ASSET_TYPES).optional(),
   subjectKind: z.enum(["PRODUCT", "SERVICE", "CUSTOM"]).optional(),
   subjectId: z.string().trim().min(1).max(64).optional(),
-  platforms: z.array(z.enum(DISPLAY_PLATFORMS)).min(1).max(3).optional(),
+  platforms: z.array(z.enum(DISPLAY_PLATFORMS)).min(1).max(4).optional(),
   accountIds: z.array(z.string().trim().min(1).max(64)).max(10).optional(),
   caption: z.string().trim().max(2200).optional().or(z.literal("")),
   hashtags: z.array(z.string().trim().min(1).max(60)).max(30).optional(),
@@ -59,7 +60,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -79,7 +80,7 @@ export async function POST(req: NextRequest) {
   // TEXT_POST needs an explicit copy type; VIDEO_REEL keeps the old reel pipeline.
   if (kind === "TEXT_POST" && !d.assetType) {
     return NextResponse.json(
-      { error: "TEXT_POST needs assetType: FACEBOOK_POST | X_POST | LINKEDIN_POST" },
+      { error: "TEXT_POST needs assetType: FACEBOOK_POST | LINKEDIN_POST" },
       { status: 400 },
     );
   }
@@ -92,13 +93,13 @@ export async function POST(req: NextRequest) {
   const wanted = d.platforms ?? [];
   if (kind === "VIDEO_REEL" && wanted.some((p) => !(VIDEO_PLATFORMS as readonly string[]).includes(p))) {
     return NextResponse.json(
-      { error: "VIDEO_REEL supports only TikTok | Instagram | YouTube — use TEXT_POST for Facebook | X | LinkedIn" },
+      { error: "VIDEO_REEL supports only TikTok | Instagram | YouTube — use TEXT_POST for Facebook | LinkedIn" },
       { status: 400 },
     );
   }
   if (kind === "TEXT_POST" && wanted.some((p) => !(TEXT_PLATFORMS as readonly string[]).includes(p))) {
     return NextResponse.json(
-      { error: "TEXT_POST supports only Facebook | X | LinkedIn" },
+      { error: "TEXT_POST supports only Facebook | LinkedIn" },
       { status: 400 },
     );
   }
@@ -128,9 +129,7 @@ export async function POST(req: NextRequest) {
       );
     }
   }
-  if ((d.platforms ?? []).length === 0 && (d.accountIds ?? []).length === 0) {
-    // Platforms default to TikTok below; explicit empty would schedule nowhere.
-  }
+
 
   const now = new Date();
   const start = parseWhen(d.startAt, now);
@@ -173,7 +172,7 @@ export async function POST(req: NextRequest) {
       name: d.name?.trim() || (kind === "TEXT_POST" ? "Post autopilot" : "Video autopilot"),
       prompt: d.prompt.trim(),
       style: d.style?.trim() || "Natural",
-      platforms: d.platforms ?? (kind === "TEXT_POST" ? ["Facebook"] : ["TikTok"]),
+      platforms: d.platforms ?? (kind === "TEXT_POST" ? ["Facebook"] : ["YouTube"]),
       accountIds: (d.accountIds ?? []).map((s) => s.trim()).filter(Boolean),
       caption: d.caption?.trim() || null,
       hashtags: (d.hashtags ?? []).map((s) => s.trim().replace(/^#+/, "").toLowerCase()).filter(Boolean),

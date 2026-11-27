@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/strategy/:id/budget — Budget Planner slice (Module 2)
 // Returns the AI spend allocation (organic / testing / paid) stored on the strategy.

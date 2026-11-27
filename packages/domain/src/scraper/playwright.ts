@@ -1,4 +1,5 @@
-import { USER_AGENT } from "./http";
+import { publicFetch } from "../server/public-fetch";
+import "./http";
 
 // ─── Playwright strategy ──────────────────────────────────────────────────────
 // Primary path: real headless Chromium so JavaScript-heavy sites (SPAs, client
@@ -25,11 +26,16 @@ export async function renderWithPlaywright(
 
     const browser = await chromium.launch({ headless: true });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1280, height: 900 },
-        userAgent: USER_AGENT,
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      await context.route("**/*", async route => {
+        try {
+          if (route.request().method() !== "GET") return await route.abort();
+          const response = await publicFetch(route.request().url(), { method: "GET" });
+          await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
+        } catch { await route.abort(); }
       });
-
+      const page = await context.newPage();
+      await page.setViewportSize({ width: 1280, height: 900 });
       const startedAt = Date.now();
       const response = await page.goto(url, {
         waitUntil: "domcontentloaded",

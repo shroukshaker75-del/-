@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { Prisma, prisma } from "@ai-marketing-os/db";
@@ -13,11 +14,11 @@ import {
   type ContentPromptLayers,
   type ContentVariantsSchemaContext,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, isProviderBusyError, toSpendCapResponse } from "@/lib/ai-gateway";
-import { isSpendCapError } from "@/lib/spend-guard";
-import { gatherContentEvidence } from "@/lib/content-evidence";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, isProviderBusyError, toSpendCapResponse } from "@/server/ai/ai-gateway";
+import { isSpendCapError } from "@/server/ai/spend-guard";
+import { gatherContentEvidence } from "@/features/content/server/evidence";
 
 // POST /api/content/batch — generate 2-3 distinct variants of ONE asset type
 // in a single endpoint call, grouped under one ContentBatch row (batchId =
@@ -70,7 +71,7 @@ function sleep(ms: number): Promise<void> {
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -190,7 +191,7 @@ export async function POST(req: NextRequest) {
     const schemaContext: AssetRequestContext = { pillars: pillarNames, type, tone };
     try {
       return await runContentAsset({ layers, schemaContext, generateStructuredOutput });
-    } catch (error) {
+    } catch (_error) {
       await sleep(800);
       return await runContentAsset({ layers, schemaContext, generateStructuredOutput });
     }

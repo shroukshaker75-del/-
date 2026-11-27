@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/content-calendar/readiness — what the next calendar generation will
 // actually be built from. Lets the UI tell the user BEFORE they generate

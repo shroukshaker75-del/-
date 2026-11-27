@@ -1,7 +1,9 @@
+import { readJson } from "@/server/http/body";
+import { getCurrentUser } from "@/server/auth/session";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { createComment, listCommentsForEntity } from "@/lib/approval-features";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { createComment, listCommentsForEntity } from "@/features/approvals/server/service";
 
 const CreateSchema = z.object({
   organizationId: z.string().optional(),
@@ -13,6 +15,8 @@ const CreateSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const human = await getCurrentUser();
+  if (!human) return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
   const organizationId = await resolveOrganizationId(req);
   if (!organizationId) {
     return NextResponse.json({ error: "Organization required" }, { status: 403 });
@@ -28,13 +32,15 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const human = await getCurrentUser();
+  if (!human) return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
   const organizationId = await resolveOrganizationId(req);
   if (!organizationId) {
     return NextResponse.json({ error: "Organization required" }, { status: 403 });
   }
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -46,7 +52,7 @@ export async function POST(req: NextRequest) {
   try {
     const comment = await createComment({
       organizationId,
-      authorId: d.authorId,
+      authorId: human.id,
       entityType: d.entityType,
       entityId: d.entityId,
       body: d.body,

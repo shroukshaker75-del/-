@@ -1,8 +1,10 @@
+import { MUSIC_MOODS } from "@/features/short-video/contracts/music";
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { MUSIC_MOODS, searchLibraryMusic } from "@/lib/commons-music";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { searchLibraryMusic } from "@/features/short-video/server/commons-music";
 
 export const runtime = "nodejs";
 
@@ -19,7 +21,7 @@ const BodySchema = z.object({
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

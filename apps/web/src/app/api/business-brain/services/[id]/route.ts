@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import type { Prisma } from "@ai-marketing-os/db";
 import { ServiceInputSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -36,7 +37,7 @@ export async function PATCH(req: NextRequest, ctx: Context) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { requestPasswordReset } from "@/lib/password-reset";
-import { withBodySizeLimit } from "@/lib/request-limits";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
+import { requestPasswordReset } from "@/server/auth/password-reset";
+import { withBodySizeLimit } from "@/server/security/request-limits";
 
 /**
  * POST /api/auth/forgot-password — start a reset.
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
 
   let raw: unknown;
   try {
-    raw = await req.json();
+    raw = await readJson(req);
   } catch {
     // Same shape as success: no oracle for body-shape probing.
     return Response.json({ ok: true }, { status: 200 });

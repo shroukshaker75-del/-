@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { readJson } from "@/server/http/body";
+import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
 import {
@@ -7,10 +8,10 @@ import {
   runBrandNames,
   type BrandingEvidence,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
-import { findFreshGeneration } from "@/lib/llm-cache";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, toProviderErrorResponse } from "@/server/ai/ai-gateway";
+import { findFreshGeneration } from "@/server/ai/llm-cache";
 
 // POST /api/branding/names â€” generate brand name ideas
 // Body: { target?: "business"|"product"|"service", description?, count? }
@@ -22,7 +23,7 @@ import { findFreshGeneration } from "@/lib/llm-cache";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

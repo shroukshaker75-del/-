@@ -17,7 +17,8 @@ function fakeDb(rows: Array<StuckPublishTargetRow & { status: string }>) {
   const activity: unknown[] = [];
   const db: RecoveryDb = {
     publishTarget: {
-      async findMany(args: any) {
+      async findMany(raw: unknown) {
+        const args = raw as { where?: { updatedAt?: { lt?: Date } }; take?: number };
         const lt = args?.where?.updatedAt?.lt as Date | undefined;
         const take = args?.take ?? 50;
         return rows
@@ -25,7 +26,8 @@ function fakeDb(rows: Array<StuckPublishTargetRow & { status: string }>) {
           .filter((row) => !lt || row.updatedAt.getTime() < lt.getTime())
           .slice(0, take);
       },
-      async updateMany(args: any) {
+      async updateMany(raw: unknown) {
+        const args = raw as { where?: { id?: string; updatedAt?: { lt?: Date } }; data: { status: string } };
         const id = args?.where?.id;
         const lt = args?.where?.updatedAt?.lt as Date | undefined;
         const row = rows.find(

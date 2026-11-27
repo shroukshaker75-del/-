@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { definitionOf, fullValidate, loadWorkflow } from "@/lib/workflows";
-import { enqueueWorkflowRun } from "@/lib/workflow-queue";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { definitionOf, fullValidate, loadWorkflow } from "@/features/automations/server/workflows";
+import { enqueueWorkflowRun } from "@/server/queues/workflow-queue";
 
 // GET /api/workflows/[id]/runs — run history with step summaries
 // POST — manual run (validates first; stays QUEUED if the queue is down)
@@ -55,7 +56,7 @@ export async function POST(
   }
   let rawBody: unknown = {};
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     // No body — fine.
   }

@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import type { TranscriptSegment } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { detectSilences, keepSegmentsFor, speechPauses } from "@/lib/edit-engine";
-import { probeVideoFile } from "@/lib/video-postprocess";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { detectSilences, keepSegmentsFor, speechPauses } from "@/features/short-video/server/edit-engine";
+import { probeVideoFile } from "@/features/short-video/server/video-postprocess";
 
 // POST /api/media/video/edit/analyze — probe an ingested source video and map
 // its silences, so the Edit Studio wizard can show real numbers (duration,
@@ -15,7 +16,7 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

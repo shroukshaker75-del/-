@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
@@ -15,9 +16,9 @@ import {
   type ContentCalendarSchemaContext,
 } from "@ai-marketing-os/domain";
 import { z } from "zod";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getMeteredGateway, toProviderErrorResponse } from "@/server/ai/ai-gateway";
 
 // POST /api/content-calendar — generate the monthly content calendar
 // Body: { month?: "YYYY-MM", organizationId? }
@@ -33,7 +34,7 @@ import { getMeteredGateway, toProviderErrorResponse } from "@/lib/ai-gateway";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

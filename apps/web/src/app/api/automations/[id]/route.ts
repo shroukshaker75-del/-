@@ -1,14 +1,15 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { AUTOMATION_ACTIONS, AUTOMATION_TRIGGERS } from "@/lib/automations";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { AUTOMATION_ACTIONS, AUTOMATION_TRIGGERS } from "@/features/automations/server/automations";
 import {
   extractPlatforms,
   hasStoredToken,
   requireActiveSocialAccounts,
-} from "@/lib/social-gate";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+} from "@/features/publishing/server/accounts";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // PATCH /api/automations/:id — rename / toggle / retarget a rule
 // DELETE /api/automations/:id
@@ -32,7 +33,7 @@ export async function PATCH(
   const { id } = await params;
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

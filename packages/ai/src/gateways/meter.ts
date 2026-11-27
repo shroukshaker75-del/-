@@ -1,8 +1,8 @@
-import type { GenerativeModel } from "@google/generative-ai";
-import { GeminiGateway } from "./gemini";
+
+import "./gemini";
 import { resolveTierModel, type LLMProviderName } from "./models";
 import { isQuotaError } from "./tokenrouter";
-import type { AiCallRecord, AiUsageSink, LLMGateway, LLMOptions, LLMResponse, StructuredOutputOptions } from "./types";
+import type { AiUsageSink, LLMGateway, LLMOptions, LLMResponse, StructuredOutputOptions } from "./types";
 
 // ─── Metered gateway wrapper ─────────────────────────────────────────────────
 // Wraps any meter-compatible gateway (Gemini or TokenRouter) and records every

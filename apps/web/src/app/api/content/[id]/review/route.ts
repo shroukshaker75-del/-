@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { enqueueReview } from "@/lib/publishing-queue";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { enqueueReview } from "@/server/queues/publishing-queue";
 
 // POST /api/content/:id/review — enqueue the AI review gate (Feature 20)
 //

@@ -1,9 +1,10 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { getAutopilotConfig } from "@/lib/learning-features";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { getAutopilotConfig } from "@/features/agents/server/learning";
 import { applyAutopilotGate, describeLimits, type AutopilotLimits } from "@ai-marketing-os/domain";
 
 const toJson = (value: unknown): Prisma.InputJsonValue =>
@@ -59,7 +60,7 @@ export async function PATCH(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

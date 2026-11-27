@@ -15,7 +15,7 @@ const MAX_ITEM_CHARS = 160;
 /** Trim, strip control chars, cap length. Returns null when effectively empty. */
 export function sanitizePromptField(value: string | null | undefined): string | null {
   if (value === null || value === undefined) return null;
-  const cleaned = value.replace(/[\u0000-\u001f]+/g, " ").trim();
+  const cleaned = stripControls(value).trim();
   if (cleaned.length === 0) return null;
   return cleaned.length > MAX_FIELD_CHARS ? cleaned.slice(0, MAX_FIELD_CHARS) : cleaned;
 }
@@ -35,4 +35,13 @@ export function sanitizePromptArray(
 /** Hard cap for long multi-paragraph text (research narratives, descriptions). */
 export function capPromptText(value: string, maxChars: number): string {
   return value.length > maxChars ? value.slice(0, maxChars) : value;
+}
+
+function stripControls(value: string): string {
+  let result = "", inControl = false;
+  for (const char of value) {
+    if (char.charCodeAt(0) < 32) { if (!inControl) result += " "; inControl = true; }
+    else { result += char; inControl = false; }
+  }
+  return result;
 }

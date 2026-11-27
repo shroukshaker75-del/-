@@ -1,0 +1,4623 @@
+{
+  "date": "2026-11-27",
+  "branch": "refactor/team-ready",
+  "scope": "working tree; no staging/commit; pre-existing .vscode excluded and untouched; baseline/roadmap docs pre-existed untracked",
+  "added": [
+    ".node-version",
+    "CONTRIBUTING.md",
+    "apps/web/src/app/api/account/route.ts",
+    "apps/web/src/app/api/account/switch/route.ts",
+    "apps/web/src/app/api/settings/usage/route.ts",
+    "apps/web/src/components/FeatureStatusNotice.tsx",
+    "apps/web/src/features/agents/components/activity/page-view.tsx",
+    "apps/web/src/features/agents/components/page-view.tsx",
+    "apps/web/src/features/agents/contracts/rules.ts",
+    "apps/web/src/features/agents/server/learning.ts",
+    "apps/web/src/features/approvals/components/page-view.tsx",
+    "apps/web/src/features/approvals/server/service.ts",
+    "apps/web/src/features/auth/components/forgot-form.tsx",
+    "apps/web/src/features/auth/components/login-form.tsx",
+    "apps/web/src/features/auth/components/reset-form.tsx",
+    "apps/web/src/features/auth/components/signup-form.tsx",
+    "apps/web/src/features/automations/components/RecurringAutopilot.tsx",
+    "apps/web/src/features/automations/components/WorkflowBuilder.tsx",
+    "apps/web/src/features/automations/components/page-support.tsx",
+    "apps/web/src/features/automations/components/page-view.tsx",
+    "apps/web/src/features/automations/components/preset-icons.ts",
+    "apps/web/src/features/automations/server/automations.ts",
+    "apps/web/src/features/automations/server/workflows.ts",
+    "apps/web/src/features/branding/components/page-support.tsx",
+    "apps/web/src/features/branding/components/page-view.tsx",
+    "apps/web/src/features/business-brain/components/MagicAutofillBar.tsx",
+    "apps/web/src/features/business-brain/components/audiences/page-view.tsx",
+    "apps/web/src/features/business-brain/components/brain-sections.tsx",
+    "apps/web/src/features/business-brain/components/brand/page-view.tsx",
+    "apps/web/src/features/business-brain/components/competitors/page-view.tsx",
+    "apps/web/src/features/business-brain/components/completeness-overview.tsx",
+    "apps/web/src/features/business-brain/components/completeness/page-view.tsx",
+    "apps/web/src/features/business-brain/components/marketing-history/page-view.tsx",
+    "apps/web/src/features/business-brain/components/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/new/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/product-form.tsx",
+    "apps/web/src/features/business-brain/components/profile/page-view.tsx",
+    "apps/web/src/features/business-brain/components/services/page-view.tsx",
+    "apps/web/src/features/business-brain/components/social-history-section.tsx",
+    "apps/web/src/features/business-brain/contracts/autofill.ts",
+    "apps/web/src/features/business-brain/contracts/products.ts",
+    "apps/web/src/features/business-brain/hooks/use-audience-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-autofill-context.ts",
+    "apps/web/src/features/business-brain/hooks/use-brand-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-competitor-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-marketing-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-marketing-history-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-product-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-service-form.ts",
+    "apps/web/src/features/business-brain/server/brain.ts",
+    "apps/web/src/features/business-brain/server/brand-voice.ts",
+    "apps/web/src/features/business-brain/server/completeness.ts",
+    "apps/web/src/features/content-calendar/components/page-support.tsx",
+    "apps/web/src/features/content-calendar/components/page-view.tsx",
+    "apps/web/src/features/content/components/page-support.tsx",
+    "apps/web/src/features/content/components/page-view.tsx",
+    "apps/web/src/features/content/server/evidence.ts",
+    "apps/web/src/features/image-generation/components/ReferenceImagePicker.tsx",
+    "apps/web/src/features/image-generation/components/library/page-view.tsx",
+    "apps/web/src/features/image-generation/components/page-view.tsx",
+    "apps/web/src/features/image-generation/server/tags.ts",
+    "apps/web/src/features/onboarding/components/goals-page.tsx",
+    "apps/web/src/features/onboarding/components/interview-page.tsx",
+    "apps/web/src/features/onboarding/components/wizard-page.tsx",
+    "apps/web/src/features/onboarding/server/llm.ts",
+    "apps/web/src/features/onboarding/server/persist.ts",
+    "apps/web/src/features/publishing/hooks/use-account-gate.tsx",
+    "apps/web/src/features/publishing/server/accounts.ts",
+    "apps/web/src/features/publishing/server/dispatch.ts",
+    "apps/web/src/features/publishing/server/idempotency.ts",
+    "apps/web/src/features/short-video/components/CaptionsSettings.tsx",
+    "apps/web/src/features/short-video/components/editor/ReelPreviewPlayer.tsx",
+    "apps/web/src/features/short-video/components/editor/RemotionPreviewLoader.tsx",
+    "apps/web/src/features/short-video/components/page-support.tsx",
+    "apps/web/src/features/short-video/components/page-view.tsx",
+    "apps/web/src/features/short-video/components/pipeline/page-support.tsx",
+    "apps/web/src/features/short-video/components/pipeline/page-view.tsx",
+    "apps/web/src/features/short-video/components/reels/ReelEditorEngine.tsx",
+    "apps/web/src/features/short-video/components/reels/page-support.tsx",
+    "apps/web/src/features/short-video/components/reels/page-view.tsx",
+    "apps/web/src/features/short-video/components/repurpose/page-support.tsx",
+    "apps/web/src/features/short-video/components/repurpose/page-view.tsx",
+    "apps/web/src/features/short-video/components/youtube/page-view.tsx",
+    "apps/web/src/features/short-video/contracts/generation.ts",
+    "apps/web/src/features/short-video/contracts/music.ts",
+    "apps/web/src/features/short-video/contracts/remotion.ts",
+    "apps/web/src/features/short-video/server/agnes-video.ts",
+    "apps/web/src/features/short-video/server/auto-broll.ts",
+    "apps/web/src/features/short-video/server/commons-music.ts",
+    "apps/web/src/features/short-video/server/edit-engine.ts",
+    "apps/web/src/features/short-video/server/ffmpeg-encoder.ts",
+    "apps/web/src/features/short-video/server/gemini-tts.ts",
+    "apps/web/src/features/short-video/server/pexels-shorts.ts",
+    "apps/web/src/features/short-video/server/reels-caption.ts",
+    "apps/web/src/features/short-video/server/remotion/bundle.ts",
+    "apps/web/src/features/short-video/server/remotion/edit-render.ts",
+    "apps/web/src/features/short-video/server/remotion/engine-router.ts",
+    "apps/web/src/features/short-video/server/remotion/render.ts",
+    "apps/web/src/features/short-video/server/short-video-mcp.ts",
+    "apps/web/src/features/short-video/server/short-video-scenes.ts",
+    "apps/web/src/features/short-video/server/stale-video-sweep.ts",
+    "apps/web/src/features/short-video/server/transcription-engine.ts",
+    "apps/web/src/features/short-video/server/video-postprocess.ts",
+    "apps/web/src/features/short-video/server/viral-shorts.ts",
+    "apps/web/src/features/short-video/server/youtube-video.ts",
+    "apps/web/src/features/strategy/components/customer/page-view.tsx",
+    "apps/web/src/features/strategy/components/page-support.tsx",
+    "apps/web/src/features/strategy/components/page-view.tsx",
+    "apps/web/src/features/strategy/server/ad-evidence.ts",
+    "apps/web/src/features/strategy/server/plan-workflow.ts",
+    "apps/web/src/features/strategy/server/sales-evidence.ts",
+    "apps/web/src/features/workspace/components/WorkspaceSelector.tsx",
+    "apps/web/src/features/workspace/components/page-view.tsx",
+    "apps/web/src/features/workspace/contracts/account.ts",
+    "apps/web/src/features/workspace/contracts/constants.ts",
+    "apps/web/src/features/workspace/contracts/format.ts",
+    "apps/web/src/features/workspace/hooks/selection.ts",
+    "apps/web/src/features/workspace/hooks/use-accounts.ts",
+    "apps/web/src/features/workspace/hooks/use-preferences.ts",
+    "apps/web/src/features/workspace/hooks/use-usage.ts",
+    "apps/web/src/features/workspace/server/preferences.ts",
+    "apps/web/src/server/ai/ai-gateway.ts",
+    "apps/web/src/server/ai/billing.ts",
+    "apps/web/src/server/ai/credits.ts",
+    "apps/web/src/server/ai/llm-cache.ts",
+    "apps/web/src/server/ai/spend-guard.ts",
+    "apps/web/src/server/auth/auth-required.ts",
+    "apps/web/src/server/auth/auth.ts",
+    "apps/web/src/server/auth/email.ts",
+    "apps/web/src/server/auth/oauth-boot.ts",
+    "apps/web/src/server/auth/password-reset.ts",
+    "apps/web/src/server/auth/password.ts",
+    "apps/web/src/server/auth/public-origin.ts",
+    "apps/web/src/server/auth/session.ts",
+    "apps/web/src/server/http/body.test.ts",
+    "apps/web/src/server/http/body.ts",
+    "apps/web/src/server/queues/automation-queue.ts",
+    "apps/web/src/server/queues/media-queue.ts",
+    "apps/web/src/server/queues/pipeline-queue.ts",
+    "apps/web/src/server/queues/publishing-queue.ts",
+    "apps/web/src/server/queues/redis-queue.ts",
+    "apps/web/src/server/queues/repurpose-queue.ts",
+    "apps/web/src/server/queues/source-video-queue.ts",
+    "apps/web/src/server/queues/workflow-queue.ts",
+    "apps/web/src/server/security/anonymous.test.ts",
+    "apps/web/src/server/security/csrf-origin.ts",
+    "apps/web/src/server/security/rate-limit.ts",
+    "apps/web/src/server/security/regressions.test.ts",
+    "apps/web/src/server/security/request-limits.ts",
+    "apps/web/src/server/tenancy/account-server.ts",
+    "apps/web/src/server/tenancy/org-server.ts",
+    "apps/web/src/server/tenancy/org.ts",
+    "apps/web/src/server/tenancy/workspaces.ts",
+    "apps/web/src/shared/config/features.ts",
+    "apps/web/src/shared/errors/guidance.ts",
+    "apps/web/src/shared/errors/provider-busy.ts",
+    "apps/web/src/shared/hooks/persistent-state.ts",
+    "apps/web/src/shared/http/api.ts",
+    "apps/web/src/shared/utils.ts",
+    "apps/worker/src/analytics/analyst-worker.ts",
+    "apps/worker/src/analytics/plan-jobs.ts",
+    "apps/worker/src/automations/automation-worker.ts",
+    "apps/worker/src/automations/events.ts",
+    "apps/worker/src/automations/workflow-worker.ts",
+    "apps/worker/src/bootstrap/env.ts",
+    "apps/worker/src/bootstrap/index.ts",
+    "apps/worker/src/bootstrap/mvp.ts",
+    "apps/worker/src/bootstrap/redis.ts",
+    "apps/worker/src/intelligence/competitors/intel-scan.ts",
+    "apps/worker/src/intelligence/research-worker.ts",
+    "apps/worker/src/intelligence/scanner-worker.ts",
+    "apps/worker/src/intelligence/trends/trend-scan.ts",
+    "apps/worker/src/media/media-worker.ts",
+    "apps/worker/src/media/repurpose-worker.ts",
+    "apps/worker/src/media/source-video-worker.ts",
+    "apps/worker/src/media/video-pipeline-worker.ts",
+    "apps/worker/src/schedulers/automation.ts",
+    "apps/worker/src/schedulers/autopilot.ts",
+    "compose.yaml",
+    "docs/AI-INTEGRATION.md",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BASELINE.md",
+    "docs/CHANGE-INVENTORY.json",
+    "docs/COMPATIBILITY-VERIFICATION.json",
+    "docs/DATABASE.md",
+    "docs/FEATURES.md",
+    "docs/FILE-MOVES.json",
+    "docs/FINAL-VERIFICATION.json",
+    "docs/IMPLEMENTATION-REPORT.md",
+    "docs/IMPLEMENTATION-ROADMAP.md",
+    "docs/KNOWN-ISSUES.md",
+    "docs/LEGACY-CLEANUP.md",
+    "docs/SECRET-CHECK.json",
+    "docs/SECURITY.md",
+    "docs/SETUP.md",
+    "docs/SOURCE-INVENTORY.json",
+    "docs/TEAM-HANDOFF.md",
+    "docs/WORKERS.md",
+    "docs/features/01-ONBOARDING.md",
+    "docs/features/02-STRATEGY-CALENDAR.md",
+    "docs/features/03-IMAGE-GENERATION.md",
+    "docs/features/04-SHORT-VIDEO.md",
+    "docs/features/05-AGENTS-AUTOPILOT.md",
+    "docs/features/06-AUTOMATIONS.md",
+    "docs/features/07-PUBLISHING.md",
+    "docs/features/08-ANALYTICS.md",
+    "docs/features/09-COMPETITORS-TRENDS.md",
+    "packages/db/prisma/baseline/schema.sql",
+    "packages/db/src/client.ts",
+    "packages/db/src/credits.ts",
+    "packages/db/src/publishing-approval.test.ts",
+    "packages/db/src/publishing-approval.ts",
+    "packages/domain/src/server/environment.ts",
+    "packages/domain/src/server/index.ts",
+    "packages/domain/src/server/public-fetch.ts",
+    "packages/domain/src/server/publishing-proof.ts",
+    "packages/domain/src/server/redis-options.ts",
+    "packages/domain/src/server/security.test.ts",
+    "packages/domain/src/server/worker-auth.ts",
+    "scripts/check-boundaries.mjs",
+    "scripts/check-routes.mjs",
+    "scripts/init-local-db.mjs",
+    "scripts/smoke-dev.mjs",
+    "scripts/test.mjs",
+    "scripts/typecheck.mjs"
+  ],
+  "modified": [
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "apps/web/next.config.ts",
+    "apps/web/package.json",
+    "apps/web/postcss.config.mjs",
+    "apps/web/remotion/Root.tsx",
+    "apps/web/remotion/compositions/CaptionLine.tsx",
+    "apps/web/remotion/compositions/LongformEditor.tsx",
+    "apps/web/remotion/compositions/ReelEditor.tsx",
+    "apps/web/remotion/compositions/caption-layout.ts",
+    "apps/web/remotion/compositions/media-src.ts",
+    "apps/web/remotion/index.ts",
+    "apps/web/remotion/remotion.config.ts",
+    "apps/web/scripts/remotion-bundle.mjs",
+    "apps/web/src/app/(auth)/forgot-password/page.tsx",
+    "apps/web/src/app/(auth)/login/page.tsx",
+    "apps/web/src/app/(auth)/reset-password/page.tsx",
+    "apps/web/src/app/(auth)/signup/page.tsx",
+    "apps/web/src/app/(dashboard)/agents/activity/page.tsx",
+    "apps/web/src/app/(dashboard)/agents/page.tsx",
+    "apps/web/src/app/(dashboard)/approvals/page.tsx",
+    "apps/web/src/app/(dashboard)/automations/page.tsx",
+    "apps/web/src/app/(dashboard)/branding/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/audiences/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/brand/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/competitors/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/completeness/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/marketing-history/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/products/new/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/products/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/profile/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/services/page.tsx",
+    "apps/web/src/app/(dashboard)/content-calendar/page.tsx",
+    "apps/web/src/app/(dashboard)/content/page.tsx",
+    "apps/web/src/app/(dashboard)/creative-library/page.tsx",
+    "apps/web/src/app/(dashboard)/layout.tsx",
+    "apps/web/src/app/(dashboard)/loading.tsx",
+    "apps/web/src/app/(dashboard)/media/image/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/pipeline/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/reels/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/repurpose/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/youtube/page.tsx",
+    "apps/web/src/app/(dashboard)/settings/page.tsx",
+    "apps/web/src/app/(dashboard)/strategy/customer/page.tsx",
+    "apps/web/src/app/(dashboard)/strategy/page.tsx",
+    "apps/web/src/app/(onboarding)/interview/layout.tsx",
+    "apps/web/src/app/(onboarding)/interview/page.tsx",
+    "apps/web/src/app/(onboarding)/layout.tsx",
+    "apps/web/src/app/(onboarding)/onboarding/goals/page.tsx",
+    "apps/web/src/app/(onboarding)/onboarding/page.tsx",
+    "apps/web/src/app/api/approvals/[id]/route.ts",
+    "apps/web/src/app/api/approvals/route.ts",
+    "apps/web/src/app/api/auth/[...nextauth]/route.ts",
+    "apps/web/src/app/api/auth/forgot-password/route.ts",
+    "apps/web/src/app/api/auth/me/route.ts",
+    "apps/web/src/app/api/auth/register/route.ts",
+    "apps/web/src/app/api/auth/reset-password/route.ts",
+    "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+    "apps/web/src/app/api/automation-schedules/route.ts",
+    "apps/web/src/app/api/automations/[id]/route.ts",
+    "apps/web/src/app/api/automations/[id]/run/route.ts",
+    "apps/web/src/app/api/automations/route.ts",
+    "apps/web/src/app/api/automations/trigger/route.ts",
+    "apps/web/src/app/api/automations/workflows/route.ts",
+    "apps/web/src/app/api/autopilot/route.ts",
+    "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+    "apps/web/src/app/api/branding/book/route.ts",
+    "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+    "apps/web/src/app/api/branding/names/route.ts",
+    "apps/web/src/app/api/business-brain/autofill-context/route.ts",
+    "apps/web/src/app/api/business-brain/modes/route.ts",
+    "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+    "apps/web/src/app/api/business-brain/products/import/route.ts",
+    "apps/web/src/app/api/business-brain/products/route.ts",
+    "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+    "apps/web/src/app/api/business-brain/services/route.ts",
+    "apps/web/src/app/api/comments/[id]/route.ts",
+    "apps/web/src/app/api/comments/route.ts",
+    "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+    "apps/web/src/app/api/content-calendar/[id]/route.ts",
+    "apps/web/src/app/api/content-calendar/readiness/route.ts",
+    "apps/web/src/app/api/content-calendar/route.ts",
+    "apps/web/src/app/api/content/[id]/approve/route.ts",
+    "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+    "apps/web/src/app/api/content/[id]/review/route.ts",
+    "apps/web/src/app/api/content/[id]/schedule/route.ts",
+    "apps/web/src/app/api/content/batch/route.ts",
+    "apps/web/src/app/api/content/route.ts",
+    "apps/web/src/app/api/creative-library/[id]/tag/route.ts",
+    "apps/web/src/app/api/creative-library/route.ts",
+    "apps/web/src/app/api/creative-library/tag-batch/route.ts",
+    "apps/web/src/app/api/creative-library/upload/route.ts",
+    "apps/web/src/app/api/infra/health/route.ts",
+    "apps/web/src/app/api/interview/route.ts",
+    "apps/web/src/app/api/media/file/[id]/route.ts",
+    "apps/web/src/app/api/media/image/route.ts",
+    "apps/web/src/app/api/media/upload/[id]/route.ts",
+    "apps/web/src/app/api/media/upload/route.ts",
+    "apps/web/src/app/api/media/video/[id]/dispatch/route.ts",
+    "apps/web/src/app/api/media/video/[id]/route.ts",
+    "apps/web/src/app/api/media/video/agnes/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/dispatch/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/download/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+    "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts",
+    "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+    "apps/web/src/app/api/media/video/edit/analyze/route.ts",
+    "apps/web/src/app/api/media/video/edit/music/route.ts",
+    "apps/web/src/app/api/media/video/edit/music/search/route.ts",
+    "apps/web/src/app/api/media/video/edit/preview/route.ts",
+    "apps/web/src/app/api/media/video/edit/run/route.ts",
+    "apps/web/src/app/api/media/video/edit/search-broll/route.ts",
+    "apps/web/src/app/api/media/video/edit/versions/route.ts",
+    "apps/web/src/app/api/media/video/pipeline/[id]/route.ts",
+    "apps/web/src/app/api/media/video/pipeline/route.ts",
+    "apps/web/src/app/api/media/video/reels/route.ts",
+    "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+    "apps/web/src/app/api/media/video/repurpose/route.ts",
+    "apps/web/src/app/api/media/video/route.ts",
+    "apps/web/src/app/api/media/video/source/[id]/route.ts",
+    "apps/web/src/app/api/media/video/source/route.ts",
+    "apps/web/src/app/api/media/video/youtube/route.ts",
+    "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+    "apps/web/src/app/api/recommendations/[id]/route.ts",
+    "apps/web/src/app/api/recommendations/route.ts",
+    "apps/web/src/app/api/rules/[id]/route.ts",
+    "apps/web/src/app/api/rules/route.ts",
+    "apps/web/src/app/api/settings/alert-checks/route.ts",
+    "apps/web/src/app/api/settings/brand-assets/route.ts",
+    "apps/web/src/app/api/settings/export/route.ts",
+    "apps/web/src/app/api/settings/route.ts",
+    "apps/web/src/app/api/settings/test-ping/route.ts",
+    "apps/web/src/app/api/settings/workspace/route.ts",
+    "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+    "apps/web/src/app/api/strategy/[id]/budget/route.ts",
+    "apps/web/src/app/api/strategy/[id]/channels/route.ts",
+    "apps/web/src/app/api/strategy/[id]/evolve/route.ts",
+    "apps/web/src/app/api/strategy/[id]/execution-plan/route.ts",
+    "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+    "apps/web/src/app/api/strategy/[id]/share/route.ts",
+    "apps/web/src/app/api/strategy/route.ts",
+    "apps/web/src/app/api/workflows/[id]/dry-run/route.ts",
+    "apps/web/src/app/api/workflows/[id]/route.ts",
+    "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+    "apps/web/src/app/api/workflows/[id]/validate/route.ts",
+    "apps/web/src/app/api/workflows/dry-run-draft/route.ts",
+    "apps/web/src/app/api/workflows/route.ts",
+    "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+    "apps/web/src/app/api/workflows/runs/route.ts",
+    "apps/web/src/app/api/workflows/validate-draft/route.ts",
+    "apps/web/src/app/layout.tsx",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/components/BrandLogo.tsx",
+    "apps/web/src/components/ConfirmDialog.tsx",
+    "apps/web/src/components/EmptyState.tsx",
+    "apps/web/src/components/ErrorNotice.tsx",
+    "apps/web/src/components/PageHeader.tsx",
+    "apps/web/src/components/VideoLightbox.tsx",
+    "apps/web/src/components/auth/google-mark.tsx",
+    "apps/web/src/components/auth/provider-marks.tsx",
+    "apps/web/src/components/ui/badge.tsx",
+    "apps/web/src/components/ui/button.tsx",
+    "apps/web/src/components/ui/card.tsx",
+    "apps/web/src/components/ui/checkbox.tsx",
+    "apps/web/src/components/ui/field-error.tsx",
+    "apps/web/src/components/ui/input.tsx",
+    "apps/web/src/components/ui/label.tsx",
+    "apps/web/src/components/ui/radio-group.tsx",
+    "apps/web/src/components/ui/select.tsx",
+    "apps/web/src/components/ui/textarea.tsx",
+    "apps/web/src/instrumentation.ts",
+    "apps/web/src/middleware.ts",
+    "apps/worker/package.json",
+    "apps/worker/src/analytics/analytics-poll.ts",
+    "apps/worker/src/publishing-worker.ts",
+    "apps/worker/src/publishing/outcome.test.ts",
+    "apps/worker/src/publishing/outcome.ts",
+    "apps/worker/src/publishing/platforms/linkedin.test.ts",
+    "apps/worker/src/publishing/platforms/linkedin.ts",
+    "apps/worker/src/publishing/platforms/meta.test.ts",
+    "apps/worker/src/publishing/platforms/meta.ts",
+    "apps/worker/src/publishing/platforms/registry.ts",
+    "apps/worker/src/publishing/platforms/snapchat.ts",
+    "apps/worker/src/publishing/platforms/tiktok.test.ts",
+    "apps/worker/src/publishing/platforms/tiktok.ts",
+    "apps/worker/src/publishing/platforms/types.ts",
+    "apps/worker/src/publishing/platforms/x.ts",
+    "apps/worker/src/publishing/platforms/youtube.ts",
+    "apps/worker/src/publishing/rate-limit.ts",
+    "apps/worker/src/publishing/recovery.test.ts",
+    "apps/worker/src/publishing/recovery.ts",
+    "apps/worker/src/publishing/shared.test.ts",
+    "apps/worker/src/publishing/shared.ts",
+    "apps/worker/src/publishing/target-validation.test.ts",
+    "apps/worker/src/publishing/target-validation.ts",
+    "apps/worker/src/publishing/token-refresh.test.ts",
+    "apps/worker/src/publishing/token-refresh.ts",
+    "eslint.config.js",
+    "package.json",
+    "packages/ai/package.json",
+    "packages/ai/src/gateways/anthropic.ts",
+    "packages/ai/src/gateways/factory.ts",
+    "packages/ai/src/gateways/gemini-media.ts",
+    "packages/ai/src/gateways/gemini.ts",
+    "packages/ai/src/gateways/groq.ts",
+    "packages/ai/src/gateways/http.ts",
+    "packages/ai/src/gateways/image-factory.test.ts",
+    "packages/ai/src/gateways/image-factory.ts",
+    "packages/ai/src/gateways/jev.test.ts",
+    "packages/ai/src/gateways/jev.ts",
+    "packages/ai/src/gateways/json.ts",
+    "packages/ai/src/gateways/local-whisper.ts",
+    "packages/ai/src/gateways/meter.test.ts",
+    "packages/ai/src/gateways/meter.ts",
+    "packages/ai/src/gateways/models.test.ts",
+    "packages/ai/src/gateways/models.ts",
+    "packages/ai/src/gateways/nvidia.ts",
+    "packages/ai/src/gateways/openai-whisper.ts",
+    "packages/ai/src/gateways/openai.ts",
+    "packages/ai/src/gateways/opencode.ts",
+    "packages/ai/src/gateways/openrouter.ts",
+    "packages/ai/src/gateways/pollinations-image.test.ts",
+    "packages/ai/src/gateways/pollinations-image.ts",
+    "packages/ai/src/gateways/pollinations-text.ts",
+    "packages/ai/src/gateways/tokenrouter.ts",
+    "packages/ai/src/gateways/types.ts",
+    "packages/ai/src/gateways/zod-json-schema.test.ts",
+    "packages/ai/src/gateways/zod-json-schema.ts",
+    "packages/ai/src/index.ts",
+    "packages/db/package.json",
+    "packages/db/prisma/schema.prisma",
+    "packages/db/src/index.ts",
+    "packages/db/src/social-account-crypto.test.ts",
+    "packages/db/src/social-account-crypto.ts",
+    "packages/db/src/token-cipher.test.ts",
+    "packages/db/src/token-cipher.ts",
+    "packages/domain/package.json",
+    "packages/domain/src/ads/analytics.test.ts",
+    "packages/domain/src/ads/analytics.ts",
+    "packages/domain/src/ads/anomalies.test.ts",
+    "packages/domain/src/ads/anomalies.ts",
+    "packages/domain/src/ads/attribution.test.ts",
+    "packages/domain/src/ads/attribution.ts",
+    "packages/domain/src/ads/creative-analytics.test.ts",
+    "packages/domain/src/ads/creative-analytics.ts",
+    "packages/domain/src/ads/creative.ts",
+    "packages/domain/src/ads/experiment.test.ts",
+    "packages/domain/src/ads/experiment.ts",
+    "packages/domain/src/ads/fatigue.test.ts",
+    "packages/domain/src/ads/fatigue.ts",
+    "packages/domain/src/ads/hooks.test.ts",
+    "packages/domain/src/ads/hooks.ts",
+    "packages/domain/src/ads/memory.test.ts",
+    "packages/domain/src/ads/memory.ts",
+    "packages/domain/src/ads/optimizer.ts",
+    "packages/domain/src/ads/types.ts",
+    "packages/domain/src/analytics/analytics.test.ts",
+    "packages/domain/src/analytics/catalog.ts",
+    "packages/domain/src/analytics/derived.ts",
+    "packages/domain/src/analytics/index.ts",
+    "packages/domain/src/analytics/normalize.ts",
+    "packages/domain/src/analytics/types.ts",
+    "packages/domain/src/approvals/approvals.test.ts",
+    "packages/domain/src/approvals/approvals.ts",
+    "packages/domain/src/approvals/collaboration.test.ts",
+    "packages/domain/src/approvals/collaboration.ts",
+    "packages/domain/src/billing/catalog.ts",
+    "packages/domain/src/billing/credits.test.ts",
+    "packages/domain/src/billing/credits.ts",
+    "packages/domain/src/billing/entitlements.ts",
+    "packages/domain/src/billing/index.ts",
+    "packages/domain/src/brand/index.ts",
+    "packages/domain/src/brand/voice.ts",
+    "packages/domain/src/branding/engine.ts",
+    "packages/domain/src/branding/index.ts",
+    "packages/domain/src/branding/prompt.ts",
+    "packages/domain/src/branding/types.ts",
+    "packages/domain/src/business-brain/completeness.ts",
+    "packages/domain/src/business-brain/index.ts",
+    "packages/domain/src/campaign-goal.ts",
+    "packages/domain/src/capabilities/index.ts",
+    "packages/domain/src/capabilities/registry.test.ts",
+    "packages/domain/src/capabilities/registry.ts",
+    "packages/domain/src/capabilities/types.ts",
+    "packages/domain/src/client.ts",
+    "packages/domain/src/community/engine.ts",
+    "packages/domain/src/community/index.ts",
+    "packages/domain/src/community/types.ts",
+    "packages/domain/src/competitor-intel/competitor-intel.test.ts",
+    "packages/domain/src/competitor-intel/index.ts",
+    "packages/domain/src/competitor-intel/scanner.ts",
+    "packages/domain/src/competitor-intel/types.ts",
+    "packages/domain/src/content-calendar/engine.test.ts",
+    "packages/domain/src/content-calendar/engine.ts",
+    "packages/domain/src/content-calendar/index.ts",
+    "packages/domain/src/content-calendar/prompt.ts",
+    "packages/domain/src/content-calendar/types.test.ts",
+    "packages/domain/src/content-calendar/types.ts",
+    "packages/domain/src/content/catalog.test.ts",
+    "packages/domain/src/content/catalog.ts",
+    "packages/domain/src/content/engine.test.ts",
+    "packages/domain/src/content/engine.ts",
+    "packages/domain/src/content/index.ts",
+    "packages/domain/src/content/prompt.test.ts",
+    "packages/domain/src/content/prompt.ts",
+    "packages/domain/src/content/types.test.ts",
+    "packages/domain/src/content/types.ts",
+    "packages/domain/src/content/variants.test.ts",
+    "packages/domain/src/crm/lead-scoring.test.ts",
+    "packages/domain/src/crm/lead-scoring.ts",
+    "packages/domain/src/crm/sales-insights.test.ts",
+    "packages/domain/src/crm/sales-insights.ts",
+    "packages/domain/src/google-ads/catalog.ts",
+    "packages/domain/src/google-ads/google-ads.test.ts",
+    "packages/domain/src/google-ads/index.ts",
+    "packages/domain/src/google-ads/types.ts",
+    "packages/domain/src/index.ts",
+    "packages/domain/src/interview/concerns.ts",
+    "packages/domain/src/interview/engine.ts",
+    "packages/domain/src/interview/facts.ts",
+    "packages/domain/src/interview/index.ts",
+    "packages/domain/src/interview/parser.ts",
+    "packages/domain/src/interview/prompts.ts",
+    "packages/domain/src/interview/snapshot.ts",
+    "packages/domain/src/interview/types.ts",
+    "packages/domain/src/learning/autopilot.test.ts",
+    "packages/domain/src/learning/autopilot.ts",
+    "packages/domain/src/learning/experimentation.test.ts",
+    "packages/domain/src/learning/experimentation.ts",
+    "packages/domain/src/learning/learning.test.ts",
+    "packages/domain/src/learning/learning.ts",
+    "packages/domain/src/learning/memory.test.ts",
+    "packages/domain/src/learning/memory.ts",
+    "packages/domain/src/learning/recommendations.test.ts",
+    "packages/domain/src/learning/recommendations.ts",
+    "packages/domain/src/learning/rules.test.ts",
+    "packages/domain/src/learning/rules.ts",
+    "packages/domain/src/learning/strategy.test.ts",
+    "packages/domain/src/learning/strategy.ts",
+    "packages/domain/src/linkedin/catalog.ts",
+    "packages/domain/src/linkedin/index.ts",
+    "packages/domain/src/linkedin/linkedin.test.ts",
+    "packages/domain/src/linkedin/types.ts",
+    "packages/domain/src/media/catalog.test.ts",
+    "packages/domain/src/media/catalog.ts",
+    "packages/domain/src/media/index.ts",
+    "packages/domain/src/media/prompt.test.ts",
+    "packages/domain/src/media/prompt.ts",
+    "packages/domain/src/media/storage.test.ts",
+    "packages/domain/src/media/storage.ts",
+    "packages/domain/src/media/types.test.ts",
+    "packages/domain/src/media/types.ts",
+    "packages/domain/src/meta/catalog.ts",
+    "packages/domain/src/meta/index.ts",
+    "packages/domain/src/meta/meta.test.ts",
+    "packages/domain/src/meta/types.ts",
+    "packages/domain/src/month.test.ts",
+    "packages/domain/src/month.ts",
+    "packages/domain/src/persona/engine.ts",
+    "packages/domain/src/persona/grounding.test.ts",
+    "packages/domain/src/persona/grounding.ts",
+    "packages/domain/src/persona/index.ts",
+    "packages/domain/src/persona/prompt.ts",
+    "packages/domain/src/persona/types.ts",
+    "packages/domain/src/plan/assumptions.ts",
+    "packages/domain/src/plan/confidence.ts",
+    "packages/domain/src/plan/epistemic.ts",
+    "packages/domain/src/plan/funnel.ts",
+    "packages/domain/src/plan/index.ts",
+    "packages/domain/src/plan/tier-policy.ts",
+    "packages/domain/src/positioning/engine.ts",
+    "packages/domain/src/positioning/index.ts",
+    "packages/domain/src/positioning/prompt.ts",
+    "packages/domain/src/positioning/types.ts",
+    "packages/domain/src/prompt-utils.ts",
+    "packages/domain/src/publishing/catalog.test.ts",
+    "packages/domain/src/publishing/catalog.ts",
+    "packages/domain/src/publishing/dispatch.test.ts",
+    "packages/domain/src/publishing/dispatch.ts",
+    "packages/domain/src/publishing/heal.test.ts",
+    "packages/domain/src/publishing/heal.ts",
+    "packages/domain/src/publishing/index.ts",
+    "packages/domain/src/publishing/review.test.ts",
+    "packages/domain/src/publishing/review.ts",
+    "packages/domain/src/publishing/types.test.ts",
+    "packages/domain/src/publishing/types.ts",
+    "packages/domain/src/repurpose/engine.ts",
+    "packages/domain/src/repurpose/index.ts",
+    "packages/domain/src/repurpose/prompt.ts",
+    "packages/domain/src/repurpose/types.test.ts",
+    "packages/domain/src/repurpose/types.ts",
+    "packages/domain/src/research/engine.ts",
+    "packages/domain/src/research/index.ts",
+    "packages/domain/src/research/prompt.ts",
+    "packages/domain/src/research/research.test.ts",
+    "packages/domain/src/research/types.ts",
+    "packages/domain/src/revenue-intel/economics.ts",
+    "packages/domain/src/revenue-intel/executive.ts",
+    "packages/domain/src/revenue-intel/forecasting.ts",
+    "packages/domain/src/revenue-intel/health.ts",
+    "packages/domain/src/revenue-intel/offers.ts",
+    "packages/domain/src/revenue-intel/pricing.ts",
+    "packages/domain/src/revenue-intel/revenue-intel.test.ts",
+    "packages/domain/src/scanner/audit-engine.ts",
+    "packages/domain/src/scanner/audit-prompt.ts",
+    "packages/domain/src/scanner/index.ts",
+    "packages/domain/src/scanner/types.ts",
+    "packages/domain/src/schemas/audience.ts",
+    "packages/domain/src/schemas/autofill-context.test.ts",
+    "packages/domain/src/schemas/autofill-prompt.test.ts",
+    "packages/domain/src/schemas/autofill-prompt.ts",
+    "packages/domain/src/schemas/autofill.test.ts",
+    "packages/domain/src/schemas/autofill.ts",
+    "packages/domain/src/schemas/brand.ts",
+    "packages/domain/src/schemas/business-brain.ts",
+    "packages/domain/src/schemas/competitor.ts",
+    "packages/domain/src/schemas/index.ts",
+    "packages/domain/src/schemas/marketing-history.ts",
+    "packages/domain/src/schemas/product.ts",
+    "packages/domain/src/schemas/service.test.ts",
+    "packages/domain/src/schemas/service.ts",
+    "packages/domain/src/schemas/suggest-context.ts",
+    "packages/domain/src/scraper/errors.ts",
+    "packages/domain/src/scraper/extract.ts",
+    "packages/domain/src/scraper/http.ts",
+    "packages/domain/src/scraper/index.ts",
+    "packages/domain/src/scraper/normalize.ts",
+    "packages/domain/src/scraper/playwright.ts",
+    "packages/domain/src/scraper/scrape.ts",
+    "packages/domain/src/scraper/signals.ts",
+    "packages/domain/src/scraper/summary.ts",
+    "packages/domain/src/social/catalog.ts",
+    "packages/domain/src/social/index.ts",
+    "packages/domain/src/social/types.test.ts",
+    "packages/domain/src/social/types.ts",
+    "packages/domain/src/social/warmup.test.ts",
+    "packages/domain/src/social/warmup.ts",
+    "packages/domain/src/strategy/engine.ts",
+    "packages/domain/src/strategy/index.ts",
+    "packages/domain/src/strategy/prompt.ts",
+    "packages/domain/src/strategy/types.ts",
+    "packages/domain/src/trends/index.ts",
+    "packages/domain/src/trends/scanner.ts",
+    "packages/domain/src/trends/trends.test.ts",
+    "packages/domain/src/trends/types.ts",
+    "packages/domain/src/types/index.ts",
+    "packages/domain/src/video/ffmpeg.test.ts",
+    "packages/domain/src/video/ffmpeg.ts",
+    "packages/domain/src/video/index.ts",
+    "packages/domain/src/video/pipeline-engine.test.ts",
+    "packages/domain/src/video/pipeline-engine.ts",
+    "packages/domain/src/video/pipeline-prompt.ts",
+    "packages/domain/src/video/pipeline-types.test.ts",
+    "packages/domain/src/video/pipeline-types.ts",
+    "packages/domain/src/video/prompt.test.ts",
+    "packages/domain/src/video/reels-engine.test.ts",
+    "packages/domain/src/video/reels-engine.ts",
+    "packages/domain/src/video/reels-prompt.ts",
+    "packages/domain/src/video/reels-types.test.ts",
+    "packages/domain/src/video/reels-types.ts",
+    "pnpm-lock.yaml",
+    "turbo.json"
+  ],
+  "movedImplementations": [
+    {
+      "from": "apps/web/src/lib/account-server.ts",
+      "to": "apps/web/src/server/tenancy/account-server.ts"
+    },
+    {
+      "from": "apps/web/src/lib/account-types.ts",
+      "to": "apps/web/src/features/workspace/contracts/account.ts"
+    },
+    {
+      "from": "apps/web/src/lib/ads-features.ts",
+      "to": "apps/web/src/features/strategy/server/ad-evidence.ts"
+    },
+    {
+      "from": "apps/web/src/lib/agnes-video.ts",
+      "to": "apps/web/src/features/short-video/server/agnes-video.ts"
+    },
+    {
+      "from": "apps/web/src/lib/ai-gateway.ts",
+      "to": "apps/web/src/server/ai/ai-gateway.ts"
+    },
+    {
+      "from": "apps/web/src/lib/api.ts",
+      "to": "apps/web/src/shared/http/api.ts"
+    },
+    {
+      "from": "apps/web/src/lib/approval-features.ts",
+      "to": "apps/web/src/features/approvals/server/service.ts"
+    },
+    {
+      "from": "apps/web/src/lib/auth-required.ts",
+      "to": "apps/web/src/server/auth/auth-required.ts"
+    },
+    {
+      "from": "apps/web/src/lib/auth.ts",
+      "to": "apps/web/src/server/auth/auth.ts"
+    },
+    {
+      "from": "apps/web/src/lib/auto-broll.ts",
+      "to": "apps/web/src/features/short-video/server/auto-broll.ts"
+    },
+    {
+      "from": "apps/web/src/lib/autofill.ts",
+      "to": "apps/web/src/features/business-brain/contracts/autofill.ts"
+    },
+    {
+      "from": "apps/web/src/lib/automation-queue.ts",
+      "to": "apps/web/src/server/queues/automation-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/automations.ts",
+      "to": "apps/web/src/features/automations/server/automations.ts"
+    },
+    {
+      "from": "apps/web/src/lib/billing.ts",
+      "to": "apps/web/src/server/ai/billing.ts"
+    },
+    {
+      "from": "apps/web/src/lib/brain-products.ts",
+      "to": "apps/web/src/features/business-brain/contracts/products.ts"
+    },
+    {
+      "from": "apps/web/src/lib/brand-voice.ts",
+      "to": "apps/web/src/features/business-brain/server/brand-voice.ts"
+    },
+    {
+      "from": "apps/web/src/lib/business-brain.ts",
+      "to": "apps/web/src/features/business-brain/server/brain.ts"
+    },
+    {
+      "from": "apps/web/src/lib/commons-music.ts",
+      "to": "apps/web/src/features/short-video/server/commons-music.ts"
+    },
+    {
+      "from": "apps/web/src/lib/completeness.ts",
+      "to": "apps/web/src/features/business-brain/server/completeness.ts"
+    },
+    {
+      "from": "apps/web/src/lib/content-evidence.ts",
+      "to": "apps/web/src/features/content/server/evidence.ts"
+    },
+    {
+      "from": "apps/web/src/lib/creative-tags.ts",
+      "to": "apps/web/src/features/image-generation/server/tags.ts"
+    },
+    {
+      "from": "apps/web/src/lib/credits.ts",
+      "to": "apps/web/src/server/ai/credits.ts"
+    },
+    {
+      "from": "apps/web/src/lib/crm-features.ts",
+      "to": "apps/web/src/features/strategy/server/sales-evidence.ts"
+    },
+    {
+      "from": "apps/web/src/lib/csrf-origin.ts",
+      "to": "apps/web/src/server/security/csrf-origin.ts"
+    },
+    {
+      "from": "apps/web/src/lib/dispatch-idempotency.ts",
+      "to": "apps/web/src/features/publishing/server/idempotency.ts"
+    },
+    {
+      "from": "apps/web/src/lib/edit-engine.ts",
+      "to": "apps/web/src/features/short-video/server/edit-engine.ts"
+    },
+    {
+      "from": "apps/web/src/lib/email.ts",
+      "to": "apps/web/src/server/auth/email.ts"
+    },
+    {
+      "from": "apps/web/src/lib/error-guidance.ts",
+      "to": "apps/web/src/shared/errors/guidance.ts"
+    },
+    {
+      "from": "apps/web/src/lib/ffmpeg-encoder.ts",
+      "to": "apps/web/src/features/short-video/server/ffmpeg-encoder.ts"
+    },
+    {
+      "from": "apps/web/src/lib/flags.ts",
+      "to": "apps/web/src/shared/config/features.ts"
+    },
+    {
+      "from": "apps/web/src/lib/gemini-tts.ts",
+      "to": "apps/web/src/features/short-video/server/gemini-tts.ts"
+    },
+    {
+      "from": "apps/web/src/lib/interview-llm.ts",
+      "to": "apps/web/src/features/onboarding/server/llm.ts"
+    },
+    {
+      "from": "apps/web/src/lib/interview-persist.ts",
+      "to": "apps/web/src/features/onboarding/server/persist.ts"
+    },
+    {
+      "from": "apps/web/src/lib/learning-features.ts",
+      "to": "apps/web/src/features/agents/server/learning.ts"
+    },
+    {
+      "from": "apps/web/src/lib/llm-cache.ts",
+      "to": "apps/web/src/server/ai/llm-cache.ts"
+    },
+    {
+      "from": "apps/web/src/lib/media-queue.ts",
+      "to": "apps/web/src/server/queues/media-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/oauth-boot.ts",
+      "to": "apps/web/src/server/auth/oauth-boot.ts"
+    },
+    {
+      "from": "apps/web/src/lib/org-client.ts",
+      "to": "apps/web/src/features/workspace/hooks/selection.ts"
+    },
+    {
+      "from": "apps/web/src/lib/org-constants.ts",
+      "to": "apps/web/src/features/workspace/contracts/constants.ts"
+    },
+    {
+      "from": "apps/web/src/lib/org-server.ts",
+      "to": "apps/web/src/server/tenancy/org-server.ts"
+    },
+    {
+      "from": "apps/web/src/lib/org.ts",
+      "to": "apps/web/src/server/tenancy/org.ts"
+    },
+    {
+      "from": "apps/web/src/lib/password-reset.ts",
+      "to": "apps/web/src/server/auth/password-reset.ts"
+    },
+    {
+      "from": "apps/web/src/lib/password.ts",
+      "to": "apps/web/src/server/auth/password.ts"
+    },
+    {
+      "from": "apps/web/src/lib/persistent-state.ts",
+      "to": "apps/web/src/shared/hooks/persistent-state.ts"
+    },
+    {
+      "from": "apps/web/src/lib/pexels-shorts.ts",
+      "to": "apps/web/src/features/short-video/server/pexels-shorts.ts"
+    },
+    {
+      "from": "apps/web/src/lib/pipeline-queue.ts",
+      "to": "apps/web/src/server/queues/pipeline-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/plan-workflow.ts",
+      "to": "apps/web/src/features/strategy/server/plan-workflow.ts"
+    },
+    {
+      "from": "apps/web/src/lib/provider-busy.ts",
+      "to": "apps/web/src/shared/errors/provider-busy.ts"
+    },
+    {
+      "from": "apps/web/src/lib/public-origin.ts",
+      "to": "apps/web/src/server/auth/public-origin.ts"
+    },
+    {
+      "from": "apps/web/src/lib/publishing-queue.ts",
+      "to": "apps/web/src/server/queues/publishing-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/rate-limit.ts",
+      "to": "apps/web/src/server/security/rate-limit.ts"
+    },
+    {
+      "from": "apps/web/src/lib/redis-queue.ts",
+      "to": "apps/web/src/server/queues/redis-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/reels-caption.ts",
+      "to": "apps/web/src/features/short-video/server/reels-caption.ts"
+    },
+    {
+      "from": "apps/web/src/lib/remotion/bundle.ts",
+      "to": "apps/web/src/features/short-video/server/remotion/bundle.ts"
+    },
+    {
+      "from": "apps/web/src/lib/remotion/edit-render.ts",
+      "to": "apps/web/src/features/short-video/server/remotion/edit-render.ts"
+    },
+    {
+      "from": "apps/web/src/lib/remotion/engine-router.ts",
+      "to": "apps/web/src/features/short-video/server/remotion/engine-router.ts"
+    },
+    {
+      "from": "apps/web/src/lib/remotion/props.ts",
+      "to": "apps/web/src/features/short-video/contracts/remotion.ts"
+    },
+    {
+      "from": "apps/web/src/lib/remotion/render.ts",
+      "to": "apps/web/src/features/short-video/server/remotion/render.ts"
+    },
+    {
+      "from": "apps/web/src/lib/repurpose-queue.ts",
+      "to": "apps/web/src/server/queues/repurpose-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/request-limits.ts",
+      "to": "apps/web/src/server/security/request-limits.ts"
+    },
+    {
+      "from": "apps/web/src/lib/rules-schema.ts",
+      "to": "apps/web/src/features/agents/contracts/rules.ts"
+    },
+    {
+      "from": "apps/web/src/lib/session.ts",
+      "to": "apps/web/src/server/auth/session.ts"
+    },
+    {
+      "from": "apps/web/src/lib/short-video-mcp.ts",
+      "to": "apps/web/src/features/short-video/server/short-video-mcp.ts"
+    },
+    {
+      "from": "apps/web/src/lib/short-video-scenes.ts",
+      "to": "apps/web/src/features/short-video/server/short-video-scenes.ts"
+    },
+    {
+      "from": "apps/web/src/lib/social-gate.ts",
+      "to": "apps/web/src/features/publishing/server/accounts.ts"
+    },
+    {
+      "from": "apps/web/src/lib/source-video-queue.ts",
+      "to": "apps/web/src/server/queues/source-video-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/spend-guard.ts",
+      "to": "apps/web/src/server/ai/spend-guard.ts"
+    },
+    {
+      "from": "apps/web/src/lib/stale-video-sweep.ts",
+      "to": "apps/web/src/features/short-video/server/stale-video-sweep.ts"
+    },
+    {
+      "from": "apps/web/src/lib/transcription-engine.ts",
+      "to": "apps/web/src/features/short-video/server/transcription-engine.ts"
+    },
+    {
+      "from": "apps/web/src/lib/use-account-gate.tsx",
+      "to": "apps/web/src/features/publishing/hooks/use-account-gate.tsx"
+    },
+    {
+      "from": "apps/web/src/lib/use-accounts.ts",
+      "to": "apps/web/src/features/workspace/hooks/use-accounts.ts"
+    },
+    {
+      "from": "apps/web/src/lib/use-autofill-context.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-autofill-context.ts"
+    },
+    {
+      "from": "apps/web/src/lib/use-marketing-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-marketing-form.ts"
+    },
+    {
+      "from": "apps/web/src/lib/use-plan.ts",
+      "to": "apps/web/src/features/workspace/hooks/use-usage.ts"
+    },
+    {
+      "from": "apps/web/src/lib/use-workspace-prefs.ts",
+      "to": "apps/web/src/features/workspace/hooks/use-preferences.ts"
+    },
+    {
+      "from": "apps/web/src/lib/utils.ts",
+      "to": "apps/web/src/shared/utils.ts"
+    },
+    {
+      "from": "apps/web/src/lib/video-postprocess.ts",
+      "to": "apps/web/src/features/short-video/server/video-postprocess.ts"
+    },
+    {
+      "from": "apps/web/src/lib/viral-shorts.ts",
+      "to": "apps/web/src/features/short-video/server/viral-shorts.ts"
+    },
+    {
+      "from": "apps/web/src/lib/workflow-queue.ts",
+      "to": "apps/web/src/server/queues/workflow-queue.ts"
+    },
+    {
+      "from": "apps/web/src/lib/workflows.ts",
+      "to": "apps/web/src/features/automations/server/workflows.ts"
+    },
+    {
+      "from": "apps/web/src/lib/workspace-format.ts",
+      "to": "apps/web/src/features/workspace/contracts/format.ts"
+    },
+    {
+      "from": "apps/web/src/lib/workspace-prefs.ts",
+      "to": "apps/web/src/features/workspace/server/preferences.ts"
+    },
+    {
+      "from": "apps/web/src/lib/workspaces.ts",
+      "to": "apps/web/src/server/tenancy/workspaces.ts"
+    },
+    {
+      "from": "apps/web/src/lib/youtube-video.ts",
+      "to": "apps/web/src/features/short-video/server/youtube-video.ts"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/agents/activity/page.tsx",
+      "to": "apps/web/src/features/agents/components/activity/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/agents/page.tsx",
+      "to": "apps/web/src/features/agents/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/approvals/page.tsx",
+      "to": "apps/web/src/features/approvals/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/automations/RecurringAutopilot.tsx",
+      "to": "apps/web/src/features/automations/components/RecurringAutopilot.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/automations/WorkflowBuilder.tsx",
+      "to": "apps/web/src/features/automations/components/WorkflowBuilder.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/automations/page.tsx",
+      "to": "apps/web/src/features/automations/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/automations/preset-icons.ts",
+      "to": "apps/web/src/features/automations/components/preset-icons.ts"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/branding/page.tsx",
+      "to": "apps/web/src/features/branding/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/audiences/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/audiences/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/brain-sections.tsx",
+      "to": "apps/web/src/features/business-brain/components/brain-sections.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/brand/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/brand/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/competitors/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/competitors/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/completeness-overview.tsx",
+      "to": "apps/web/src/features/business-brain/components/completeness-overview.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/completeness/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/completeness/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/marketing-history/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/marketing-history/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/products/new/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/products/new/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/products/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/products/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/products/product-form.tsx",
+      "to": "apps/web/src/features/business-brain/components/products/product-form.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/profile/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/profile/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/business-brain/services/page.tsx",
+      "to": "apps/web/src/features/business-brain/components/services/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/content-calendar/page.tsx",
+      "to": "apps/web/src/features/content-calendar/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/content/page.tsx",
+      "to": "apps/web/src/features/content/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/creative-library/page.tsx",
+      "to": "apps/web/src/features/image-generation/components/library/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/image/page.tsx",
+      "to": "apps/web/src/features/image-generation/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/page.tsx",
+      "to": "apps/web/src/features/short-video/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/pipeline/page.tsx",
+      "to": "apps/web/src/features/short-video/components/pipeline/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/reels/ReelEditorEngine.tsx",
+      "to": "apps/web/src/features/short-video/components/reels/ReelEditorEngine.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/reels/page.tsx",
+      "to": "apps/web/src/features/short-video/components/reels/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/repurpose/page.tsx",
+      "to": "apps/web/src/features/short-video/components/repurpose/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/media/video/youtube/page.tsx",
+      "to": "apps/web/src/features/short-video/components/youtube/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/settings/page.tsx",
+      "to": "apps/web/src/features/workspace/components/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/strategy/customer/page.tsx",
+      "to": "apps/web/src/features/strategy/components/customer/page-view.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(dashboard)/strategy/page.tsx",
+      "to": "apps/web/src/features/strategy/components/page-view.tsx"
+    },
+    {
+      "from": "apps/worker/src/index.ts",
+      "to": "apps/worker/src/bootstrap/index.ts"
+    },
+    {
+      "from": "apps/worker/src/mvp.ts",
+      "to": "apps/worker/src/bootstrap/mvp.ts"
+    },
+    {
+      "from": "apps/worker/src/env.ts",
+      "to": "apps/worker/src/bootstrap/env.ts"
+    },
+    {
+      "from": "apps/worker/src/redis.ts",
+      "to": "apps/worker/src/bootstrap/redis.ts"
+    },
+    {
+      "from": "apps/worker/src/automation-worker.ts",
+      "to": "apps/worker/src/automations/automation-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/workflow-worker.ts",
+      "to": "apps/worker/src/automations/workflow-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/worker-automation.ts",
+      "to": "apps/worker/src/automations/events.ts"
+    },
+    {
+      "from": "apps/worker/src/automation-scheduler.ts",
+      "to": "apps/worker/src/schedulers/automation.ts"
+    },
+    {
+      "from": "apps/worker/src/autopilot-scheduler.ts",
+      "to": "apps/worker/src/schedulers/autopilot.ts"
+    },
+    {
+      "from": "apps/worker/src/media-worker.ts",
+      "to": "apps/worker/src/media/media-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/video-pipeline-worker.ts",
+      "to": "apps/worker/src/media/video-pipeline-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/source-video-worker.ts",
+      "to": "apps/worker/src/media/source-video-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/repurpose-worker.ts",
+      "to": "apps/worker/src/media/repurpose-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/research-worker.ts",
+      "to": "apps/worker/src/intelligence/research-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/scanner-worker.ts",
+      "to": "apps/worker/src/intelligence/scanner-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/competitor-intel/intel-scan.ts",
+      "to": "apps/worker/src/intelligence/competitors/intel-scan.ts"
+    },
+    {
+      "from": "apps/worker/src/trends/trend-scan.ts",
+      "to": "apps/worker/src/intelligence/trends/trend-scan.ts"
+    },
+    {
+      "from": "apps/worker/src/analyst/analyst-worker.ts",
+      "to": "apps/worker/src/analytics/analyst-worker.ts"
+    },
+    {
+      "from": "apps/worker/src/plan/plan-jobs.ts",
+      "to": "apps/worker/src/analytics/plan-jobs.ts"
+    },
+    {
+      "from": "apps/web/src/app/(auth)/login/login-form.tsx",
+      "to": "apps/web/src/features/auth/components/login-form.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(auth)/signup/signup-form.tsx",
+      "to": "apps/web/src/features/auth/components/signup-form.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(auth)/forgot-password/forgot-form.tsx",
+      "to": "apps/web/src/features/auth/components/forgot-form.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(auth)/reset-password/reset-form.tsx",
+      "to": "apps/web/src/features/auth/components/reset-form.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(onboarding)/interview/page.tsx",
+      "to": "apps/web/src/features/onboarding/components/interview-page.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(onboarding)/onboarding/page.tsx",
+      "to": "apps/web/src/features/onboarding/components/wizard-page.tsx"
+    },
+    {
+      "from": "apps/web/src/app/(onboarding)/onboarding/goals/page.tsx",
+      "to": "apps/web/src/features/onboarding/components/goals-page.tsx"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/social-history-section.tsx",
+      "to": "apps/web/src/features/business-brain/components/social-history-section.tsx"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-audience-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-audience-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-brand-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-brand-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-competitor-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-competitor-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-marketing-history-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-marketing-history-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-product-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-product-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/business-brain/use-service-form.ts",
+      "to": "apps/web/src/features/business-brain/hooks/use-service-form.ts"
+    },
+    {
+      "from": "apps/web/src/components/brain/MagicAutofillBar.tsx",
+      "to": "apps/web/src/features/business-brain/components/MagicAutofillBar.tsx"
+    },
+    {
+      "from": "apps/web/src/components/editor/ReelPreviewPlayer.tsx",
+      "to": "apps/web/src/features/short-video/components/editor/ReelPreviewPlayer.tsx"
+    },
+    {
+      "from": "apps/web/src/components/editor/RemotionPreviewLoader.tsx",
+      "to": "apps/web/src/features/short-video/components/editor/RemotionPreviewLoader.tsx"
+    },
+    {
+      "from": "apps/web/src/components/CaptionsSettings.tsx",
+      "to": "apps/web/src/features/short-video/components/CaptionsSettings.tsx"
+    },
+    {
+      "from": "apps/web/src/components/ReferenceImagePicker.tsx",
+      "to": "apps/web/src/features/image-generation/components/ReferenceImagePicker.tsx"
+    }
+  ],
+  "removedOriginalFiles": [
+    "apps/web/src/app/(dashboard)/settings/plans/page.tsx",
+    "packages/domain/src/ads/index.ts"
+  ],
+  "rawWorkingTree": [
+    {
+      "status": " M",
+      "path": ".env.example"
+    },
+    {
+      "status": " M",
+      "path": ".gitignore"
+    },
+    {
+      "status": " M",
+      "path": "README.md"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/next.config.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/package.json"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/postcss.config.mjs"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/Root.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/compositions/CaptionLine.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/compositions/LongformEditor.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/compositions/ReelEditor.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/compositions/caption-layout.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/compositions/media-src.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/remotion/remotion.config.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/scripts/remotion-bundle.mjs"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(auth)/forgot-password/forgot-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(auth)/forgot-password/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(auth)/login/login-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(auth)/login/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(auth)/reset-password/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(auth)/reset-password/reset-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(auth)/signup/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(auth)/signup/signup-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/agents/activity/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/agents/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/approvals/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/automations/RecurringAutopilot.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/automations/WorkflowBuilder.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/automations/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/automations/preset-icons.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/branding/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/audiences/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/business-brain/brain-sections.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/brand/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/competitors/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/business-brain/completeness-overview.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/completeness/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/marketing-history/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/products/new/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/products/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/business-brain/products/product-form.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/profile/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/business-brain/services/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/content-calendar/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/content/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/creative-library/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/layout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/loading.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/image/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/video/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/video/pipeline/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/media/video/reels/ReelEditorEngine.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/video/reels/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/video/repurpose/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/media/video/youtube/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/settings/page.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/app/(dashboard)/settings/plans/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/strategy/customer/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(dashboard)/strategy/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(onboarding)/interview/layout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(onboarding)/interview/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(onboarding)/layout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(onboarding)/onboarding/goals/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/(onboarding)/onboarding/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/approvals/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/approvals/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/auth/[...nextauth]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/auth/forgot-password/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/auth/me/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/auth/register/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/auth/reset-password/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automation-schedules/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automations/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automations/[id]/run/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automations/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automations/trigger/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/automations/workflows/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/autopilot/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/branding/book/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/branding/names/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/autofill-context/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/modes/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/products/import/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/products/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/business-brain/services/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/comments/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/comments/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content-calendar/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/[id]/review/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/batch/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/content/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/creative-library/[id]/tag/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/creative-library/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/creative-library/tag-batch/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/creative-library/upload/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/infra/health/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/interview/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/file/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/image/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/upload/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/upload/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/[id]/dispatch/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/dispatch/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/download/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/analyze/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/music/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/music/search/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/preview/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/search-broll/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/edit/versions/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/pipeline/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/pipeline/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/reels/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/repurpose/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/source/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/source/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/recommendations/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/recommendations/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/rules/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/rules/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/brand-assets/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/export/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/test-ping/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/settings/workspace/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/budget/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/channels/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/evolve/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/execution-plan/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/[id]/share/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/strategy/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/[id]/dry-run/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/[id]/runs/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/[id]/validate/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/dry-run-draft/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/runs/[runId]/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/runs/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/api/workflows/validate-draft/route.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/layout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/app/page.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/BrandLogo.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/CaptionsSettings.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ConfirmDialog.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/EmptyState.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ErrorNotice.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/PageHeader.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/ReferenceImagePicker.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/VideoLightbox.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/auth/google-mark.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/auth/provider-marks.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/brain/MagicAutofillBar.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/social-history-section.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-audience-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-brand-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-competitor-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-marketing-history-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-product-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/business-brain/use-service-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/editor/ReelPreviewPlayer.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/components/editor/RemotionPreviewLoader.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/badge.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/button.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/card.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/checkbox.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/field-error.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/input.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/label.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/radio-group.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/select.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/components/ui/textarea.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/instrumentation.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/account-server.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/account-types.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/ads-features.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/agnes-video.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/ai-gateway.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/api.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/approval-features.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/auth-required.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/auth.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/auto-broll.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/autofill.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/automation-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/automations.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/billing.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/brain-products.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/brand-voice.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/business-brain.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/commons-music.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/completeness.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/content-evidence.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/creative-tags.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/credits.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/crm-features.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/csrf-origin.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/dispatch-idempotency.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/edit-engine.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/email.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/error-guidance.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/ffmpeg-encoder.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/flags.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/gemini-tts.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/interview-llm.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/interview-persist.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/learning-features.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/llm-cache.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/media-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/oauth-boot.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/org-client.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/org-constants.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/org-server.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/org.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/password-reset.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/password.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/persistent-state.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/pexels-shorts.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/pipeline-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/plan-workflow.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/provider-busy.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/public-origin.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/publishing-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/rate-limit.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/redis-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/reels-caption.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/remotion/bundle.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/remotion/edit-render.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/remotion/engine-router.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/remotion/props.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/remotion/render.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/repurpose-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/request-limits.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/rules-schema.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/session.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/short-video-mcp.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/short-video-scenes.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/social-gate.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/source-video-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/spend-guard.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/stale-video-sweep.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/transcription-engine.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-account-gate.tsx"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-accounts.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-autofill-context.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-marketing-form.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-plan.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/use-workspace-prefs.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/utils.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/video-postprocess.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/viral-shorts.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/workflow-queue.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/workflows.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/workspace-format.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/workspace-prefs.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/workspaces.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/web/src/lib/youtube-video.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/web/src/middleware.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/package.json"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/analyst/analyst-worker.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/analytics/analytics-poll.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/automation-scheduler.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/automation-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/autopilot-scheduler.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/competitor-intel/intel-scan.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/env.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/index.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/media-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/mvp.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/plan/plan-jobs.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing-worker.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/outcome.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/outcome.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/linkedin.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/linkedin.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/meta.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/meta.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/registry.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/snapchat.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/tiktok.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/tiktok.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/x.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/platforms/youtube.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/rate-limit.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/recovery.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/recovery.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/shared.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/shared.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/target-validation.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/target-validation.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/token-refresh.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/worker/src/publishing/token-refresh.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/redis.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/repurpose-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/research-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/scanner-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/source-video-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/trends/trend-scan.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/video-pipeline-worker.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/worker-automation.ts"
+    },
+    {
+      "status": " D",
+      "path": "apps/worker/src/workflow-worker.ts"
+    },
+    {
+      "status": " M",
+      "path": "eslint.config.js"
+    },
+    {
+      "status": " M",
+      "path": "package.json"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/package.json"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/anthropic.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/factory.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/gemini-media.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/gemini.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/groq.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/http.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/image-factory.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/image-factory.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/jev.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/jev.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/json.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/local-whisper.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/meter.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/meter.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/models.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/models.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/nvidia.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/openai-whisper.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/openai.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/opencode.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/openrouter.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/pollinations-image.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/pollinations-image.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/pollinations-text.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/tokenrouter.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/zod-json-schema.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/gateways/zod-json-schema.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/ai/src/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/package.json"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/prisma/schema.prisma"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/src/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/src/social-account-crypto.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/src/social-account-crypto.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/src/token-cipher.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/db/src/token-cipher.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/package.json"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/analytics.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/analytics.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/anomalies.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/anomalies.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/attribution.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/attribution.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/creative-analytics.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/creative-analytics.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/creative.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/experiment.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/experiment.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/fatigue.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/fatigue.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/hooks.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/hooks.ts"
+    },
+    {
+      "status": " D",
+      "path": "packages/domain/src/ads/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/memory.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/memory.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/optimizer.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/ads/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/analytics.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/derived.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/normalize.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/analytics/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/approvals/approvals.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/approvals/approvals.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/approvals/collaboration.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/approvals/collaboration.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/billing/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/billing/credits.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/billing/credits.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/billing/entitlements.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/billing/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/brand/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/brand/voice.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/branding/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/branding/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/branding/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/branding/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/business-brain/completeness.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/business-brain/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/campaign-goal.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/capabilities/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/capabilities/registry.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/capabilities/registry.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/capabilities/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/client.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/community/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/community/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/community/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/competitor-intel/competitor-intel.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/competitor-intel/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/competitor-intel/scanner.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/competitor-intel/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/engine.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content-calendar/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/catalog.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/engine.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/prompt.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/content/variants.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/crm/lead-scoring.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/crm/lead-scoring.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/crm/sales-insights.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/crm/sales-insights.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/google-ads/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/google-ads/google-ads.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/google-ads/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/google-ads/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/concerns.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/facts.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/parser.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/prompts.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/snapshot.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/interview/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/autopilot.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/autopilot.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/experimentation.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/experimentation.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/learning.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/learning.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/memory.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/memory.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/recommendations.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/recommendations.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/rules.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/rules.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/strategy.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/learning/strategy.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/linkedin/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/linkedin/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/linkedin/linkedin.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/linkedin/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/catalog.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/prompt.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/storage.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/storage.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/media/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/meta/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/meta/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/meta/meta.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/meta/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/month.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/month.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/grounding.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/grounding.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/persona/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/assumptions.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/confidence.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/epistemic.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/funnel.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/plan/tier-policy.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/positioning/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/positioning/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/positioning/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/positioning/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/prompt-utils.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/catalog.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/dispatch.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/dispatch.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/heal.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/heal.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/review.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/review.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/publishing/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/repurpose/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/repurpose/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/repurpose/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/repurpose/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/repurpose/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/research/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/research/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/research/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/research/research.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/research/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/economics.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/executive.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/forecasting.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/health.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/offers.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/pricing.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/revenue-intel/revenue-intel.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scanner/audit-engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scanner/audit-prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scanner/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scanner/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/audience.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/autofill-context.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/autofill-prompt.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/autofill-prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/autofill.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/autofill.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/brand.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/business-brain.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/competitor.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/marketing-history.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/product.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/service.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/service.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/schemas/suggest-context.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/errors.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/extract.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/http.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/normalize.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/playwright.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/scrape.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/signals.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/scraper/summary.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/catalog.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/warmup.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/social/warmup.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/strategy/engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/strategy/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/strategy/prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/strategy/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/trends/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/trends/scanner.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/trends/trends.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/trends/types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/types/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/ffmpeg.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/ffmpeg.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/pipeline-engine.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/pipeline-engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/pipeline-prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/pipeline-types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/pipeline-types.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/prompt.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/reels-engine.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/reels-engine.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/reels-prompt.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/reels-types.test.ts"
+    },
+    {
+      "status": " M",
+      "path": "packages/domain/src/video/reels-types.ts"
+    },
+    {
+      "status": " M",
+      "path": "pnpm-lock.yaml"
+    },
+    {
+      "status": " M",
+      "path": "turbo.json"
+    },
+    {
+      "status": "??",
+      "path": ".node-version"
+    },
+    {
+      "status": "??",
+      "path": "CONTRIBUTING.md"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/app/api/account/route.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/app/api/account/switch/route.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/app/api/settings/usage/route.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/components/FeatureStatusNotice.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/agents/components/activity/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/agents/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/agents/contracts/rules.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/agents/server/learning.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/approvals/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/approvals/server/service.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/auth/components/forgot-form.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/auth/components/login-form.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/auth/components/reset-form.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/auth/components/signup-form.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/components/RecurringAutopilot.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/components/WorkflowBuilder.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/components/preset-icons.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/server/automations.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/automations/server/workflows.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/branding/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/branding/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/MagicAutofillBar.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/audiences/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/brain-sections.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/brand/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/competitors/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/completeness-overview.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/completeness/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/marketing-history/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/products/new/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/products/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/products/product-form.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/profile/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/services/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/components/social-history-section.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/contracts/autofill.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/contracts/products.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-audience-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-autofill-context.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-brand-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-competitor-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-marketing-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-marketing-history-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-product-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/hooks/use-service-form.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/server/brain.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/server/brand-voice.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/business-brain/server/completeness.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/content-calendar/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/content-calendar/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/content/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/content/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/content/server/evidence.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/image-generation/components/ReferenceImagePicker.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/image-generation/components/library/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/image-generation/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/image-generation/server/tags.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/onboarding/components/goals-page.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/onboarding/components/interview-page.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/onboarding/components/wizard-page.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/onboarding/server/llm.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/onboarding/server/persist.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/publishing/hooks/use-account-gate.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/publishing/server/accounts.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/publishing/server/dispatch.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/publishing/server/idempotency.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/CaptionsSettings.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/editor/ReelPreviewPlayer.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/editor/RemotionPreviewLoader.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/pipeline/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/pipeline/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/reels/ReelEditorEngine.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/reels/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/reels/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/repurpose/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/repurpose/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/components/youtube/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/contracts/generation.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/contracts/music.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/contracts/remotion.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/agnes-video.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/auto-broll.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/commons-music.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/edit-engine.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/ffmpeg-encoder.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/gemini-tts.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/pexels-shorts.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/reels-caption.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/remotion/bundle.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/remotion/edit-render.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/remotion/engine-router.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/remotion/render.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/short-video-mcp.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/short-video-scenes.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/stale-video-sweep.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/transcription-engine.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/video-postprocess.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/viral-shorts.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/short-video/server/youtube-video.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/components/customer/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/components/page-support.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/server/ad-evidence.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/components/WorkspaceSelector.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/components/page-view.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/contracts/account.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/contracts/constants.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/contracts/format.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/hooks/selection.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/hooks/use-accounts.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/hooks/use-preferences.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/hooks/use-usage.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/features/workspace/server/preferences.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/ai/ai-gateway.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/ai/billing.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/ai/credits.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/ai/llm-cache.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/ai/spend-guard.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/auth-required.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/auth.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/email.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/oauth-boot.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/password-reset.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/password.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/public-origin.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/auth/session.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/http/body.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/http/body.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/automation-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/media-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/pipeline-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/publishing-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/redis-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/repurpose-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/source-video-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/queues/workflow-queue.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/security/anonymous.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/security/csrf-origin.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/security/rate-limit.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/security/regressions.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/security/request-limits.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/tenancy/account-server.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/tenancy/org-server.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/tenancy/org.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/server/tenancy/workspaces.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/config/features.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/errors/guidance.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/errors/provider-busy.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/hooks/persistent-state.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/http/api.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/web/src/shared/utils.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/analytics/analyst-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/analytics/plan-jobs.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/automations/automation-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/automations/events.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/automations/workflow-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/bootstrap/env.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/bootstrap/index.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/bootstrap/mvp.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/bootstrap/redis.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/intelligence/research-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/intelligence/scanner-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/media/media-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/media/repurpose-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/media/source-video-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/media/video-pipeline-worker.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/schedulers/automation.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/worker/src/schedulers/autopilot.ts"
+    },
+    {
+      "status": "??",
+      "path": "compose.yaml"
+    },
+    {
+      "status": "??",
+      "path": "docs/AI-INTEGRATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/API.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/ARCHITECTURE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/BASELINE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/CHANGE-INVENTORY.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/COMPATIBILITY-VERIFICATION.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/DATABASE.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/FEATURES.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/FILE-MOVES.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/FINAL-VERIFICATION.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/IMPLEMENTATION-REPORT.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/IMPLEMENTATION-ROADMAP.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/KNOWN-ISSUES.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/LEGACY-CLEANUP.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/SECRET-CHECK.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/SECURITY.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/SETUP.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/SOURCE-INVENTORY.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/TEAM-HANDOFF.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/WORKERS.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/01-ONBOARDING.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/02-STRATEGY-CALENDAR.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/03-IMAGE-GENERATION.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/04-SHORT-VIDEO.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/05-AGENTS-AUTOPILOT.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/06-AUTOMATIONS.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/07-PUBLISHING.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/08-ANALYTICS.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/features/09-COMPETITORS-TRENDS.md"
+    },
+    {
+      "status": "??",
+      "path": "packages/db/prisma/baseline/schema.sql"
+    },
+    {
+      "status": "??",
+      "path": "packages/db/src/client.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/db/src/credits.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/db/src/publishing-approval.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/db/src/publishing-approval.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/environment.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/index.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/public-fetch.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/publishing-proof.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/redis-options.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/security.test.ts"
+    },
+    {
+      "status": "??",
+      "path": "packages/domain/src/server/worker-auth.ts"
+    },
+    {
+      "status": "??",
+      "path": "scripts/check-boundaries.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/check-routes.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/init-local-db.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/smoke-dev.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "scripts/typecheck.mjs"
+    }
+  ]
+}

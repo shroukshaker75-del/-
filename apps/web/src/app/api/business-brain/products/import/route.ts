@@ -1,13 +1,14 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 import {
   getBusinessBrain,
   brainMissingResponse,
   normalizeProductName,
   clampProductName,
-} from "@/lib/business-brain";
+} from "@/features/business-brain/server/brain";
 
 // POST /api/business-brain/products/import — turn onboarding names into catalog
 // rows. The manual counterpart to the automatic promotion in /api/onboarding,
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

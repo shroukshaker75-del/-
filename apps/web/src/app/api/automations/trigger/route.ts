@@ -1,9 +1,11 @@
+import { readJson } from "@/server/http/body";
+import { validWorkerSecret } from "@ai-marketing-os/domain/server";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { z } from "zod";
-import { resolveOrganizationId } from "@/lib/org";
-import { enqueueTrigger } from "@/lib/automation-queue";
-import { AUTOMATION_TRIGGERS } from "@/lib/automations";
+
+import { enqueueTrigger } from "@/server/queues/automation-queue";
+import { AUTOMATION_TRIGGERS } from "@/features/automations/server/automations";
 
 // ─── Worker-triggered automation endpoint ─────────────────────────────────────
 // Workers call this to fire automation triggers asynchronously.
@@ -22,13 +24,13 @@ export async function POST(req: NextRequest) {
   // Verify this is an internal worker request (check for worker secret)
   const workerSecret = req.headers.get("x-worker-secret");
   const expectedSecret = process.env.WORKER_SECRET;
-  if (expectedSecret && workerSecret !== expectedSecret) {
+  if (!validWorkerSecret(workerSecret, expectedSecret)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -46,8 +48,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Organization not found" }, { status: 404 });
   }
 
+  const brain = await prisma.businessBrain.findFirst({ where: { id: businessBrainId, organizationId }, select: { id: true } });
+  if (!brain) return NextResponse.json({ error: "Business brain mismatch" }, { status: 403 });
+  if (ruleId && !await prisma.automationRule.findFirst({ where: { id: ruleId, organizationId }, select: { id: true } })) return NextResponse.json({ error: "Rule forbidden" }, { status: 403 });
   // Enqueue the automation trigger
-  const enqueued = await enqueueTrigger(trigger, context ?? {}, { organizationId, businessBrainId, ruleId });
+  const enqueued = await enqueueTrigger(trigger, { ...context, organizationId, businessBrainId }, { organizationId, businessBrainId, ruleId });
 
   if (!enqueued) {
     return NextResponse.json({ error: "Queue unavailable", fallback: "sync" }, { status: 503 });

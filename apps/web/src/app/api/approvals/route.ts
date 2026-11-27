@@ -1,11 +1,12 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { requireOrg, resolveOrganizationId, orgErrorResponse, OrgAccessError } from "@/lib/org";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { requireOrg, resolveOrganizationId, orgErrorResponse, OrgAccessError } from "@/server/tenancy/org";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 import {
   listApprovalRequests,
   submitForApproval,
-} from "@/lib/approval-features";
+} from "@/features/approvals/server/service";
 
 const SubmitSchema = z.object({
   organizationId: z.string().optional(),
@@ -58,9 +59,10 @@ export async function POST(req: NextRequest) {
     if (error instanceof OrgAccessError) return orgErrorResponse(error);
     throw error;
   }
+  if (!filerId) return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -77,7 +79,7 @@ export async function POST(req: NextRequest) {
       title: d.title,
       snapshot: d.snapshot,
       workflow: d.workflow,
-      requestedById: filerId ?? d.requestedById,
+      requestedById: filerId,
       assignedReviewerId: d.assignedReviewerId,
       clientName: d.clientName || null,
       clientEmail: d.clientEmail || null,

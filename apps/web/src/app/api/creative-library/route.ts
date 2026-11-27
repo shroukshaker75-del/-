@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/creative-library — the org's unified asset library (real data).
 // Returns MediaAsset rows (IMAGE + VIDEO, newest 60) plus honest aggregate

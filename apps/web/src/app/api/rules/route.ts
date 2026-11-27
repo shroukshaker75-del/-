@@ -1,10 +1,11 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import "zod";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { checkCompliance } from "@/lib/learning-features";
-import { RuleCategorySchema, RuleCreateSchema } from "@/lib/rules-schema";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { checkCompliance } from "@/features/agents/server/learning";
+import { RuleCreateSchema } from "@/features/agents/contracts/rules";
 
 // GET /api/rules — Feature 59: marketing rules inherited by all agents.
 // POST /api/rules — create a rule, or check text compliance via { check: "…" }.
@@ -24,7 +25,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

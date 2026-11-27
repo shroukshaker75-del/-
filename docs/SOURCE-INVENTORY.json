@@ -1,0 +1,6471 @@
+{
+  "generatedAt": "2026-11-27",
+  "workspaces": [
+    {
+      "path": "apps/web",
+      "name": "@ai-marketing-os/web",
+      "internalDependencies": [
+        "@ai-marketing-os/ai",
+        "@ai-marketing-os/db",
+        "@ai-marketing-os/domain"
+      ]
+    },
+    {
+      "path": "apps/worker",
+      "name": "@ai-marketing-os/worker",
+      "internalDependencies": [
+        "@ai-marketing-os/ai",
+        "@ai-marketing-os/db",
+        "@ai-marketing-os/domain"
+      ]
+    },
+    {
+      "path": "packages/ai",
+      "name": "@ai-marketing-os/ai",
+      "internalDependencies": []
+    },
+    {
+      "path": "packages/db",
+      "name": "@ai-marketing-os/db",
+      "internalDependencies": [
+        "@ai-marketing-os/domain"
+      ]
+    },
+    {
+      "path": "packages/domain",
+      "name": "@ai-marketing-os/domain",
+      "internalDependencies": []
+    }
+  ],
+  "routes": [
+    {
+      "path": "apps/web/src/app/api/account/route.ts",
+      "url": "/api/account",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/account/switch/route.ts",
+      "url": "/api/account/switch",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/approvals/route.ts",
+      "url": "/api/approvals",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/approvals/[id]/route.ts",
+      "url": "/api/approvals/[id]",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/auth/forgot-password/route.ts",
+      "url": "/api/auth/forgot-password",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/auth/me/route.ts",
+      "url": "/api/auth/me",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/auth/register/route.ts",
+      "url": "/api/auth/register",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/auth/reset-password/route.ts",
+      "url": "/api/auth/reset-password",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/auth/[...nextauth]/route.ts",
+      "url": "/api/auth/[...nextauth]",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "url": "/api/automation-schedules",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "url": "/api/automation-schedules/[id]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "url": "/api/automations",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automations/trigger/route.ts",
+      "url": "/api/automations/trigger",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automations/workflows/route.ts",
+      "url": "/api/automations/workflows",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "url": "/api/automations/[id]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/run/route.ts",
+      "url": "/api/automations/[id]/run",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/autopilot/route.ts",
+      "url": "/api/autopilot",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "url": "/api/branding/book",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "url": "/api/branding/book/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/route.ts",
+      "url": "/api/branding/names",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "url": "/api/branding/names/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/autofill-context/route.ts",
+      "url": "/api/business-brain/autofill-context",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/modes/route.ts",
+      "url": "/api/business-brain/modes",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/import/route.ts",
+      "url": "/api/business-brain/products/import",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/route.ts",
+      "url": "/api/business-brain/products",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "url": "/api/business-brain/products/[id]",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/route.ts",
+      "url": "/api/business-brain/services",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "url": "/api/business-brain/services/[id]",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/comments/route.ts",
+      "url": "/api/comments",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/comments/[id]/route.ts",
+      "url": "/api/comments/[id]",
+      "methods": [
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/batch/route.ts",
+      "url": "/api/content/batch",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/route.ts",
+      "url": "/api/content",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "url": "/api/content/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "url": "/api/content/[id]/publish-targets",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/review/route.ts",
+      "url": "/api/content/[id]/review",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "url": "/api/content/[id]/schedule",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "url": "/api/content-calendar/readiness",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "url": "/api/content-calendar",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+      "url": "/api/content-calendar/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts",
+      "url": "/api/content-calendar/[id]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "url": "/api/creative-library",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/tag-batch/route.ts",
+      "url": "/api/creative-library/tag-batch",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/upload/route.ts",
+      "url": "/api/creative-library/upload",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/[id]/tag/route.ts",
+      "url": "/api/creative-library/[id]/tag",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/infra/health/route.ts",
+      "url": "/api/infra/health",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/interview/route.ts",
+      "url": "/api/interview",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/file/[id]/route.ts",
+      "url": "/api/media/file/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/image/route.ts",
+      "url": "/api/media/image",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/route.ts",
+      "url": "/api/media/upload",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/[id]/route.ts",
+      "url": "/api/media/upload/[id]",
+      "methods": [
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "url": "/api/media/video/agnes",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "url": "/api/media/video/ai-shorts",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/dispatch/route.ts",
+      "url": "/api/media/video/ai-shorts/[id]/dispatch",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/download/route.ts",
+      "url": "/api/media/video/ai-shorts/[id]/download",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts",
+      "url": "/api/media/video/ai-shorts/[id]/edit",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts",
+      "url": "/api/media/video/ai-shorts/[id]/insert",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts",
+      "url": "/api/media/video/clips/[id]/caption",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+      "url": "/api/media/video/clips/[id]/restyle",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/analyze/route.ts",
+      "url": "/api/media/video/edit/analyze",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/music/route.ts",
+      "url": "/api/media/video/edit/music",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/music/search/route.ts",
+      "url": "/api/media/video/edit/music/search",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/preview/route.ts",
+      "url": "/api/media/video/edit/preview",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "url": "/api/media/video/edit/run",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/search-broll/route.ts",
+      "url": "/api/media/video/edit/search-broll",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/versions/route.ts",
+      "url": "/api/media/video/edit/versions",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/route.ts",
+      "url": "/api/media/video/pipeline",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/[id]/route.ts",
+      "url": "/api/media/video/pipeline/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/reels/route.ts",
+      "url": "/api/media/video/reels",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts",
+      "url": "/api/media/video/repurpose",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+      "url": "/api/media/video/repurpose/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/route.ts",
+      "url": "/api/media/video",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "url": "/api/media/video/source",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/[id]/route.ts",
+      "url": "/api/media/video/source/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts",
+      "url": "/api/media/video/youtube",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/[id]/dispatch/route.ts",
+      "url": "/api/media/video/[id]/dispatch",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/[id]/route.ts",
+      "url": "/api/media/video/[id]",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/route.ts",
+      "url": "/api/recommendations",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+      "url": "/api/recommendations/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "url": "/api/recommendations/[id]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/rules/route.ts",
+      "url": "/api/rules",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/rules/[id]/route.ts",
+      "url": "/api/rules/[id]",
+      "methods": [
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "url": "/api/settings/alert-checks",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/brand-assets/route.ts",
+      "url": "/api/settings/brand-assets",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "url": "/api/settings/export",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "url": "/api/settings",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/test-ping/route.ts",
+      "url": "/api/settings/test-ping",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/usage/route.ts",
+      "url": "/api/settings/usage",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/settings/workspace/route.ts",
+      "url": "/api/settings/workspace",
+      "methods": [
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "url": "/api/strategy",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "url": "/api/strategy/[id]/approve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/budget/route.ts",
+      "url": "/api/strategy/[id]/budget",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/channels/route.ts",
+      "url": "/api/strategy/[id]/channels",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/evolve/route.ts",
+      "url": "/api/strategy/[id]/evolve",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/execution-plan/route.ts",
+      "url": "/api/strategy/[id]/execution-plan",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "url": "/api/strategy/[id]/plan",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/share/route.ts",
+      "url": "/api/strategy/[id]/share",
+      "methods": [
+        "POST",
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/dry-run-draft/route.ts",
+      "url": "/api/workflows/dry-run-draft",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/route.ts",
+      "url": "/api/workflows",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/route.ts",
+      "url": "/api/workflows/runs",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+      "url": "/api/workflows/runs/[runId]",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/validate-draft/route.ts",
+      "url": "/api/workflows/validate-draft",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/dry-run/route.ts",
+      "url": "/api/workflows/[id]/dry-run",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts",
+      "url": "/api/workflows/[id]",
+      "methods": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+      "url": "/api/workflows/[id]/runs",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/validate/route.ts",
+      "url": "/api/workflows/[id]/validate",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "path": "apps/web/src/app/api/account/switch/route.ts",
+      "line": 13,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/approvals/[id]/route.ts",
+      "line": 55,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/approvals/[id]/route.ts",
+      "line": 116,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/auth/register/route.ts",
+      "line": 68,
+      "model": "user",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/auth/register/route.ts",
+      "line": 87,
+      "model": "user",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "line": 50,
+      "model": "automationSchedule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "line": 108,
+      "model": "product",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "line": 114,
+      "model": "service",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "line": 140,
+      "model": "socialAccount",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/route.ts",
+      "line": 168,
+      "model": "automationSchedule",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "line": 56,
+      "model": "automationSchedule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "line": 64,
+      "model": "product",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "line": 70,
+      "model": "service",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "line": 127,
+      "model": "automationSchedule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+      "line": 143,
+      "model": "automationSchedule",
+      "operation": "deleteMany"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 100,
+      "model": "automationRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 118,
+      "model": "socialAccount",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 125,
+      "model": "publishTarget",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 126,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 127,
+      "model": "inboxMessage",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/route.ts",
+      "line": 184,
+      "model": "automationRule",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/trigger/route.ts",
+      "line": 46,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/trigger/route.ts",
+      "line": 51,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/trigger/route.ts",
+      "line": 53,
+      "model": "automationRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 48,
+      "model": "automationRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 82,
+      "model": "automationRule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 111,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 127,
+      "model": "publishTarget",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 179,
+      "model": "automationRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/route.ts",
+      "line": 186,
+      "model": "automationRule",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/run/route.ts",
+      "line": 33,
+      "model": "automationRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/run/route.ts",
+      "line": 52,
+      "model": "lead",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/automations/[id]/run/route.ts",
+      "line": 57,
+      "model": "inboxMessage",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/autopilot/route.ts",
+      "line": 72,
+      "model": "autopilotConfig",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/autopilot/route.ts",
+      "line": 73,
+      "model": "autopilotConfig",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "line": 52,
+      "model": "brandBook",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "line": 84,
+      "model": "positioning",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "line": 90,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "line": 112,
+      "model": "brandBook",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/route.ts",
+      "line": 161,
+      "model": "brandBook",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 28,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 79,
+      "model": "brandBook",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 84,
+      "model": "brandBook",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 90,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 102,
+      "model": "brand",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 107,
+      "model": "brand",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+      "line": 109,
+      "model": "brand",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/route.ts",
+      "line": 65,
+      "model": "brandNameIdea",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/route.ts",
+      "line": 107,
+      "model": "positioning",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/route.ts",
+      "line": 132,
+      "model": "brandNameIdea",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/route.ts",
+      "line": 172,
+      "model": "brandNameIdea",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 30,
+      "model": "brandNameIdea",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 47,
+      "model": "brandNameIdea",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 51,
+      "model": "brandNameIdea",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 56,
+      "model": "brandNameIdea",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 64,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 69,
+      "model": "brand",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 74,
+      "model": "brand",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+      "line": 79,
+      "model": "brand",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/autofill-context/route.ts",
+      "line": 35,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/modes/route.ts",
+      "line": 67,
+      "model": "businessBrain",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/import/route.ts",
+      "line": 52,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/import/route.ts",
+      "line": 68,
+      "model": "product",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/route.ts",
+      "line": 24,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/route.ts",
+      "line": 69,
+      "model": "product",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "line": 18,
+      "model": "product",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "line": 56,
+      "model": "product",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "line": 78,
+      "model": "product",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "line": 101,
+      "model": "product",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+      "line": 109,
+      "model": "product",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/route.ts",
+      "line": 39,
+      "model": "service",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/route.ts",
+      "line": 77,
+      "model": "service",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "line": 18,
+      "model": "service",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "line": 55,
+      "model": "service",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "line": 74,
+      "model": "service",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "line": 97,
+      "model": "service",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+      "line": 105,
+      "model": "service",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/comments/[id]/route.ts",
+      "line": 18,
+      "model": "comment",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/comments/[id]/route.ts",
+      "line": 19,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/content/batch/route.ts",
+      "line": 202,
+      "model": "contentBatch",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/content/batch/route.ts",
+      "line": 266,
+      "model": "contentBatch",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/content/batch/route.ts",
+      "line": 297,
+      "model": "contentBatch",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/content/batch/route.ts",
+      "line": 333,
+      "model": "contentAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/content/route.ts",
+      "line": 72,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/route.ts",
+      "line": 175,
+      "model": "contentAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/content/route.ts",
+      "line": 195,
+      "model": "publishTarget",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/route.ts",
+      "line": 249,
+      "model": "contentAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "line": 33,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "line": 70,
+      "model": "contentAsset",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "line": 78,
+      "model": "contentAsset",
+      "operation": "findUniqueOrThrow"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "line": 89,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/approve/route.ts",
+      "line": 100,
+      "model": "approvalRequest",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "line": 44,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "line": 63,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "line": 70,
+      "model": "publishTarget",
+      "operation": "deleteMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "line": 75,
+      "model": "publishTarget",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+      "line": 98,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/review/route.ts",
+      "line": 26,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 57,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 78,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 118,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 168,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 201,
+      "model": "campaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 229,
+      "model": "publishTarget",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 274,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content/[id]/schedule/route.ts",
+      "line": 279,
+      "model": "contentAsset",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 21,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 36,
+      "model": "product",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 37,
+      "model": "service",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 38,
+      "model": "audience",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 42,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 55,
+      "model": "customerPersona",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 56,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/readiness/route.ts",
+      "line": 61,
+      "model": "marketingHistory",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 71,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 125,
+      "model": "customerPersona",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 131,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 136,
+      "model": "marketingHistory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 239,
+      "model": "contentCalendar",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/route.ts",
+      "line": 284,
+      "model": "contentCalendar",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+      "line": 27,
+      "model": "contentCalendar",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+      "line": 49,
+      "model": "contentCalendar",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+      "line": 57,
+      "model": "contentCalendar",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+      "line": 67,
+      "model": "contentCalendar",
+      "operation": "findUniqueOrThrow"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts",
+      "line": 49,
+      "model": "contentCalendar",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts",
+      "line": 78,
+      "model": "contentCalendar",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts",
+      "line": 103,
+      "model": "contentCalendar",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/content-calendar/[id]/route.ts",
+      "line": 120,
+      "model": "contentCalendar",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 20,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 36,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 37,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 38,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 39,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 42,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/route.ts",
+      "line": 43,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/tag-batch/route.ts",
+      "line": 58,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/tag-batch/route.ts",
+      "line": 74,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/upload/route.ts",
+      "line": 110,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/[id]/tag/route.ts",
+      "line": 39,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/creative-library/[id]/tag/route.ts",
+      "line": 56,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/interview/route.ts",
+      "line": 141,
+      "model": "businessBrain",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/interview/route.ts",
+      "line": 250,
+      "model": "businessBrain",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/interview/route.ts",
+      "line": 321,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/file/[id]/route.ts",
+      "line": 86,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/file/[id]/route.ts",
+      "line": 91,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/file/[id]/route.ts",
+      "line": 106,
+      "model": "productImage",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/image/route.ts",
+      "line": 146,
+      "model": "productImage",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/image/route.ts",
+      "line": 265,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/image/route.ts",
+      "line": 339,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/route.ts",
+      "line": 113,
+      "model": "productImage",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/route.ts",
+      "line": 155,
+      "model": "productImage",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/[id]/route.ts",
+      "line": 30,
+      "model": "productImage",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/upload/[id]/route.ts",
+      "line": 38,
+      "model": "productImage",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 102,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 108,
+      "model": "productImage",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 390,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 449,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 475,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/agnes/route.ts",
+      "line": 490,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 149,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 169,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 203,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 229,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 251,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 311,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 327,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 354,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 367,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 409,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+      "line": 437,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/download/route.ts",
+      "line": 32,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts",
+      "line": 39,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts",
+      "line": 170,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts",
+      "line": 56,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts",
+      "line": 166,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts",
+      "line": 32,
+      "model": "videoClip",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts",
+      "line": 97,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+      "line": 58,
+      "model": "videoClip",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+      "line": 187,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+      "line": 212,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/analyze/route.ts",
+      "line": 37,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/preview/route.ts",
+      "line": 50,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "line": 151,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "line": 171,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "line": 344,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "line": 416,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/run/route.ts",
+      "line": 525,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/edit/versions/route.ts",
+      "line": 23,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/route.ts",
+      "line": 76,
+      "model": "videoProject",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/route.ts",
+      "line": 113,
+      "model": "videoProject",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/route.ts",
+      "line": 141,
+      "model": "videoProject",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/pipeline/[id]/route.ts",
+      "line": 20,
+      "model": "videoProject",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/reels/route.ts",
+      "line": 19,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts",
+      "line": 54,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts",
+      "line": 88,
+      "model": "repurposeProject",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts",
+      "line": 116,
+      "model": "repurposeProject",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/route.ts",
+      "line": 142,
+      "model": "repurposeProject",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+      "line": 24,
+      "model": "repurposeProject",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+      "line": 51,
+      "model": "contentBatch",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+      "line": 71,
+      "model": "videoClip",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/route.ts",
+      "line": 121,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/route.ts",
+      "line": 164,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/route.ts",
+      "line": 204,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "line": 94,
+      "model": "sourceVideo",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "line": 109,
+      "model": "sourceVideo",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "line": 163,
+      "model": "sourceVideo",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "line": 178,
+      "model": "sourceVideo",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/route.ts",
+      "line": 214,
+      "model": "sourceVideo",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/source/[id]/route.ts",
+      "line": 20,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts",
+      "line": 109,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts",
+      "line": 150,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts",
+      "line": 157,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/youtube/route.ts",
+      "line": 207,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/[id]/route.ts",
+      "line": 29,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/[id]/route.ts",
+      "line": 78,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/media/video/[id]/route.ts",
+      "line": 86,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/route.ts",
+      "line": 21,
+      "model": "recommendation",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+      "line": 20,
+      "model": "recommendation",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+      "line": 34,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+      "line": 50,
+      "model": "recommendation",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 21,
+      "model": "recommendation",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 35,
+      "model": "recommendation",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 42,
+      "model": "marketingLearning",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 54,
+      "model": "approvalRequest",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 72,
+      "model": "recommendation",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/recommendations/[id]/route.ts",
+      "line": 76,
+      "model": "recommendation",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/route.ts",
+      "line": 18,
+      "model": "marketingRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/route.ts",
+      "line": 58,
+      "model": "marketingRule",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/[id]/route.ts",
+      "line": 24,
+      "model": "marketingRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/[id]/route.ts",
+      "line": 39,
+      "model": "marketingRule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/[id]/route.ts",
+      "line": 61,
+      "model": "marketingRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/rules/[id]/route.ts",
+      "line": 65,
+      "model": "marketingRule",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 37,
+      "model": "alert",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 46,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 62,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 67,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 68,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 69,
+      "model": "campaign",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 70,
+      "model": "aiUsage",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 95,
+      "model": "customer",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 124,
+      "model": "adCampaignDaily",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 149,
+      "model": "adCampaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/alert-checks/route.ts",
+      "line": 194,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/brand-assets/route.ts",
+      "line": 81,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/brand-assets/route.ts",
+      "line": 142,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/brand-assets/route.ts",
+      "line": 151,
+      "model": "organization",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 20,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 31,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 32,
+      "model": "campaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 33,
+      "model": "mediaAsset",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 38,
+      "model": "lead",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 39,
+      "model": "customer",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 40,
+      "model": "deal",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 41,
+      "model": "marketingStrategy",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 46,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/export/route.ts",
+      "line": 50,
+      "model": "alert",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 98,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 107,
+      "model": "product",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 108,
+      "model": "mediaAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 109,
+      "model": "campaign",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 110,
+      "model": "socialAccount",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 146,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 155,
+      "model": "organization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/route.ts",
+      "line": 194,
+      "model": "organization",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/test-ping/route.ts",
+      "line": 22,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/workspace/route.ts",
+      "line": 38,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/settings/workspace/route.ts",
+      "line": 53,
+      "model": "organization",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 72,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 89,
+      "model": "marketingStrategy",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 96,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 105,
+      "model": "positioning",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 110,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 115,
+      "model": "customerPersona",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 121,
+      "model": "marketingAudit",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 126,
+      "model": "marketingHistory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 138,
+      "model": "marketReport",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 241,
+      "model": "marketingStrategy",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 322,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 326,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 327,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 330,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 331,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 346,
+      "model": "evidence",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 361,
+      "model": "evidence",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 379,
+      "model": "planAssumption",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 414,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/route.ts",
+      "line": 433,
+      "model": "marketingStrategy",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 39,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 55,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 61,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 67,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 85,
+      "model": "planAssumption",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 86,
+      "model": "planAssumption",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+      "line": 91,
+      "model": "planAssumption",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/budget/route.ts",
+      "line": 17,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/channels/route.ts",
+      "line": 17,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/execution-plan/route.ts",
+      "line": 24,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 42,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 102,
+      "model": "recommendation",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 107,
+      "model": "experiment",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 112,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 116,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 117,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 124,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 125,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 129,
+      "model": "deal",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 134,
+      "model": "marketReport",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 140,
+      "model": "customerJourney",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+      "line": 145,
+      "model": "positioning",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/share/route.ts",
+      "line": 36,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/share/route.ts",
+      "line": 54,
+      "model": "shareToken",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/strategy/[id]/share/route.ts",
+      "line": 86,
+      "model": "shareToken",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/route.ts",
+      "line": 19,
+      "model": "workflow",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/route.ts",
+      "line": 57,
+      "model": "workflow",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/route.ts",
+      "line": 72,
+      "model": "workflowVersion",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/route.ts",
+      "line": 12,
+      "model": "workflowRun",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+      "line": 26,
+      "model": "workflowRun",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+      "line": 55,
+      "model": "workflowRun",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+      "line": 68,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts",
+      "line": 29,
+      "model": "workflow",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts",
+      "line": 88,
+      "model": "workflowVersion",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts",
+      "line": 111,
+      "model": "workflow",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/route.ts",
+      "line": 145,
+      "model": "workflow",
+      "operation": "deleteMany"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+      "line": 25,
+      "model": "workflowRun",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+      "line": 65,
+      "model": "workflowRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+      "line": 69,
+      "model": "workflowRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 19,
+      "model": "adCampaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 27,
+      "model": "adCampaignDaily",
+      "operation": "groupBy"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 61,
+      "model": "adCreative",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 106,
+      "model": "marketingLearning",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 117,
+      "model": "marketingLearning",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 122,
+      "model": "marketingLearning",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 145,
+      "model": "marketingMemory",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 150,
+      "model": "marketingMemory",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 156,
+      "model": "marketingMemory",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 170,
+      "model": "winningCreative",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 190,
+      "model": "marketingLearning",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 213,
+      "model": "marketingMemory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 227,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 234,
+      "model": "marketingMemory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 239,
+      "model": "marketingLearning",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 240,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 241,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 277,
+      "model": "marketingStrategy",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 309,
+      "model": "marketingMemory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 310,
+      "model": "marketingLearning",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 334,
+      "model": "experiment",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 378,
+      "model": "recommendation",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 383,
+      "model": "recommendation",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 386,
+      "model": "recommendation",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 411,
+      "model": "autopilotConfig",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 413,
+      "model": "autopilotConfig",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/agents/server/learning.ts",
+      "line": 421,
+      "model": "marketingRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 50,
+      "model": "contentAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 60,
+      "model": "contentBatch",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 62,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 64,
+      "model": "contentCalendar",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 111,
+      "model": "approvalRequest",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 126,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 145,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 163,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 209,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 240,
+      "model": "approvalRequest",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 289,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 294,
+      "model": "approvalRequest",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 310,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 314,
+      "model": "approvalRequest",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 345,
+      "model": "activityLog",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 359,
+      "model": "activityLog",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 372,
+      "model": "activityLog",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 391,
+      "model": "entityVersion",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 398,
+      "model": "entityVersion",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 427,
+      "model": "entityVersion",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 450,
+      "model": "collaborationTask",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 491,
+      "model": "collaborationTask",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 514,
+      "model": "collaborationTask",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 526,
+      "model": "collaborationTask",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 539,
+      "model": "collaborationTask",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 541,
+      "model": "collaborationTask",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 560,
+      "model": "comment",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 562,
+      "model": "user",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 569,
+      "model": "comment",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 599,
+      "model": "comment",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 607,
+      "model": "comment",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 609,
+      "model": "comment",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 613,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 617,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 618,
+      "model": "contentBatch",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 619,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/approvals/server/service.ts",
+      "line": 620,
+      "model": "contentCalendar",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 157,
+      "model": "automationRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 194,
+      "model": "automationRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 206,
+      "model": "automationRule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 232,
+      "model": "workflow",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 244,
+      "model": "workflowRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 246,
+      "model": "workflowRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 298,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 329,
+      "model": "lead",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 345,
+      "model": "inboxMessage",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 361,
+      "model": "inboxMessage",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 388,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 393,
+      "model": "collaborationTask",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/automations.ts",
+      "line": 413,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/workflows.ts",
+      "line": 24,
+      "model": "workflow",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/workflows.ts",
+      "line": 122,
+      "model": "socialAccount",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/features/automations/server/workflows.ts",
+      "line": 137,
+      "model": "socialAccount",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/features/business-brain/server/brain.ts",
+      "line": 10,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/business-brain/server/brain.ts",
+      "line": 20,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/business-brain/server/brand-voice.ts",
+      "line": 43,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/business-brain/server/completeness.ts",
+      "line": 20,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/content/server/evidence.ts",
+      "line": 82,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/content/server/evidence.ts",
+      "line": 131,
+      "model": "customerPersona",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/content/server/evidence.ts",
+      "line": 137,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/content/server/evidence.ts",
+      "line": 152,
+      "model": "marketingHistory",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/content/server/evidence.ts",
+      "line": 158,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 111,
+      "model": "businessBrain",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 117,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 127,
+      "model": "businessBrain",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 163,
+      "model": "businessBrain",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 171,
+      "model": "businessBrain",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 195,
+      "model": "audience",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 200,
+      "model": "audience",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 202,
+      "model": "audience",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 224,
+      "model": "brand",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 229,
+      "model": "brand",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 231,
+      "model": "brand",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 250,
+      "model": "competitor",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 255,
+      "model": "competitor",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 257,
+      "model": "competitor",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 276,
+      "model": "marketingHistory",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 281,
+      "model": "marketingHistory",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 283,
+      "model": "marketingHistory",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 297,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/server/persist.ts",
+      "line": 307,
+      "model": "product",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/accounts.ts",
+      "line": 104,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 39,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 178,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 185,
+      "model": "contentAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 201,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 224,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 234,
+      "model": "publishTarget",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 274,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/publishing/server/dispatch.ts",
+      "line": 279,
+      "model": "contentAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/short-video/server/stale-video-sweep.ts",
+      "line": 27,
+      "model": "mediaAsset",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/ad-evidence.ts",
+      "line": 7,
+      "model": "adCampaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 28,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 43,
+      "model": "recommendation",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 47,
+      "model": "evidence",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 52,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 77,
+      "model": "agentCalibration",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 86,
+      "model": "recommendation",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 107,
+      "model": "recommendation",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 111,
+      "model": "planAssumption",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/plan-workflow.ts",
+      "line": 121,
+      "model": "marketingStrategy",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 68,
+      "model": "lead",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 72,
+      "model": "revenue",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 76,
+      "model": "adCampaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 114,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 115,
+      "model": "lead",
+      "operation": "groupBy"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 116,
+      "model": "lead",
+      "operation": "groupBy"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 117,
+      "model": "customer",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 123,
+      "model": "deal",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 128,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 156,
+      "model": "lead",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 159,
+      "model": "customer",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 180,
+      "model": "lead",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/features/strategy/server/sales-evidence.ts",
+      "line": 186,
+      "model": "deal",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/features/workspace/server/preferences.ts",
+      "line": 58,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/ai/ai-gateway.ts",
+      "line": 49,
+      "model": "aiUsage",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/server/ai/ai-gateway.ts",
+      "line": 69,
+      "model": "aiCreditLedger",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 79,
+      "model": "aiCreditWallet",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 81,
+      "model": "aiCreditWallet",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 82,
+      "model": "aiCreditLedger",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 85,
+      "model": "aiCreditWallet",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 86,
+      "model": "aiCreditLedger",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 91,
+      "model": "aiCreditLedger",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 121,
+      "model": "aiCreditWallet",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/server/ai/credits.ts",
+      "line": 123,
+      "model": "aiCreditLedger",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/server/ai/spend-guard.ts",
+      "line": 121,
+      "model": "aiUsage",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/server/ai/spend-guard.ts",
+      "line": 125,
+      "model": "aiUsage",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/web/src/server/auth/auth.ts",
+      "line": 374,
+      "model": "user",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 24,
+      "model": "user",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 27,
+      "model": "passwordResetToken",
+      "operation": "count"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 29,
+      "model": "passwordResetToken",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 30,
+      "model": "passwordResetToken",
+      "operation": "create"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 31,
+      "model": "passwordResetToken",
+      "operation": "deleteMany"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 49,
+      "model": "passwordResetToken",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 52,
+      "model": "passwordResetToken",
+      "operation": "update"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 54,
+      "model": "user",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/server/auth/password-reset.ts",
+      "line": 56,
+      "model": "passwordResetToken",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/account-server.ts",
+      "line": 52,
+      "model": "userOrganization",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/account-server.ts",
+      "line": 63,
+      "model": "organization",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/org.ts",
+      "line": 81,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/org.ts",
+      "line": 96,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/org.ts",
+      "line": 110,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/org.ts",
+      "line": 201,
+      "model": "userOrganization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/workspaces.ts",
+      "line": 58,
+      "model": "organization",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/web/src/server/tenancy/workspaces.ts",
+      "line": 104,
+      "model": "organization",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 136,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 146,
+      "model": "campaign",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 152,
+      "model": "lead",
+      "operation": "groupBy"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 153,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 154,
+      "model": "trend",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 160,
+      "model": "contentAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 161,
+      "model": "contentAsset",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 162,
+      "model": "publishTarget",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 163,
+      "model": "postAnalytics",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 168,
+      "model": "inboxMessage",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 252,
+      "model": "businessBrain",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 324,
+      "model": "alert",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 329,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 345,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 350,
+      "model": "marketReport",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 374,
+      "model": "marketReport",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 396,
+      "model": "marketReport",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 410,
+      "model": "marketReport",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 417,
+      "model": "marketReport",
+      "operation": "deleteMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analytics-poll.ts",
+      "line": 57,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/analytics-poll.ts",
+      "line": 115,
+      "model": "postAnalytics",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/worker/src/analytics/analytics-poll.ts",
+      "line": 162,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 43,
+      "model": "organization",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 59,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 63,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 64,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 67,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 77,
+      "model": "funnelFact",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 93,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 102,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 103,
+      "model": "lead",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 110,
+      "model": "revenue",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 111,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 117,
+      "model": "adCampaignDaily",
+      "operation": "aggregate"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 118,
+      "model": "customer",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 127,
+      "model": "planAssumption",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 134,
+      "model": "planAssumption",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 144,
+      "model": "recommendation",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 174,
+      "model": "recommendation",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 197,
+      "model": "agentCalibration",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 65,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 86,
+      "model": "lead",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 98,
+      "model": "inboxMessage",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 110,
+      "model": "inboxMessage",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 131,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 136,
+      "model": "collaborationTask",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 158,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 214,
+      "model": "publishTarget",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 277,
+      "model": "lead",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 278,
+      "model": "deal",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 279,
+      "model": "customer",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 291,
+      "model": "marketingHealthSnapshot",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 389,
+      "model": "automationRule",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 394,
+      "model": "automationRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 406,
+      "model": "automationRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 416,
+      "model": "automationRule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 424,
+      "model": "automationRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 443,
+      "model": "automationRule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 454,
+      "model": "automationRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 464,
+      "model": "automationRule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 472,
+      "model": "automationRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 130,
+      "model": "workflow",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 144,
+      "model": "workflow",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 153,
+      "model": "workflowRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 155,
+      "model": "workflowRun",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 167,
+      "model": "workflow",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 177,
+      "model": "workflowRun",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 182,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 188,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 191,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 200,
+      "model": "workflowRun",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 217,
+      "model": "activityLog",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 230,
+      "model": "workflowRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 233,
+      "model": "workflow",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 235,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 244,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 253,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 262,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 274,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 280,
+      "model": "workflowVersion",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 286,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 299,
+      "model": "workflowStepRun",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 311,
+      "model": "workflowRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 323,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 332,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 342,
+      "model": "workflowStepRun",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 358,
+      "model": "workflowStepRun",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 364,
+      "model": "workflowStepRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 393,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 402,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 411,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 424,
+      "model": "workflowRun",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 487,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 501,
+      "model": "collaborationTask",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 516,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 533,
+      "model": "lead",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 543,
+      "model": "inboxMessage",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 566,
+      "model": "marketingHealthSnapshot",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 599,
+      "model": "automationSchedule",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 64,
+      "model": "competitor",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 81,
+      "model": "competitorSnapshot",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 108,
+      "model": "competitor",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 116,
+      "model": "competitor",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 156,
+      "model": "competitorSnapshot",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 274,
+      "model": "competitorSnapshot",
+      "operation": "upsert"
+    },
+    {
+      "path": "apps/worker/src/intelligence/research-worker.ts",
+      "line": 79,
+      "model": "marketReport",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/research-worker.ts",
+      "line": 145,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/research-worker.ts",
+      "line": 178,
+      "model": "marketReport",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/intelligence/scanner-worker.ts",
+      "line": 42,
+      "model": "marketingAudit",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/scanner-worker.ts",
+      "line": 72,
+      "model": "marketingAudit",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/intelligence/scanner-worker.ts",
+      "line": 85,
+      "model": "marketingAudit",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 73,
+      "model": "trend",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 79,
+      "model": "postAnalytics",
+      "operation": "groupBy"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 96,
+      "model": "postAnalytics",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 142,
+      "model": "trend",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 148,
+      "model": "trend",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 159,
+      "model": "trend",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 191,
+      "model": "businessBrain",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 216,
+      "model": "trend",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 251,
+      "model": "trend",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 275,
+      "model": "trend",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 309,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 338,
+      "model": "trend",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 348,
+      "model": "trend",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 68,
+      "model": "aiCreditLedger",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 117,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 133,
+      "model": "mediaAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 180,
+      "model": "mediaAsset",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 211,
+      "model": "videoVariant",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 215,
+      "model": "videoProject",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 262,
+      "model": "videoVariant",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 266,
+      "model": "videoProject",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 96,
+      "model": "repurposeProject",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 108,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 133,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 153,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 163,
+      "model": "videoClip",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 202,
+      "model": "videoClip",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 242,
+      "model": "videoClip",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 255,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 269,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 300,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 305,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 361,
+      "model": "contentBatch",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 376,
+      "model": "contentAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 396,
+      "model": "repurposeProject",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 407,
+      "model": "repurposeProject",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 450,
+      "model": "repurposeProject",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 84,
+      "model": "sourceVideo",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 111,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 124,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 159,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 185,
+      "model": "videoClip",
+      "operation": "count"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 215,
+      "model": "videoClip",
+      "operation": "createMany"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 235,
+      "model": "videoClip",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 248,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 263,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 293,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 298,
+      "model": "videoClip",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 310,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 344,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 348,
+      "model": "sourceVideo",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 82,
+      "model": "videoProject",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 106,
+      "model": "videoProject",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 112,
+      "model": "marketingStrategy",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 152,
+      "model": "videoVariant",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 163,
+      "model": "contentAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 188,
+      "model": "videoVariant",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 200,
+      "model": "videoProject",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 248,
+      "model": "videoVariant",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 266,
+      "model": "mediaAsset",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 294,
+      "model": "videoVariant",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 301,
+      "model": "mediaAsset",
+      "operation": "delete"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 307,
+      "model": "videoVariant",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 325,
+      "model": "videoProject",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 360,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 365,
+      "model": "brandBook",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 369,
+      "model": "customerPersona",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 374,
+      "model": "product",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/publishing/shared.ts",
+      "line": 106,
+      "model": "businessBrain",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/publishing/token-refresh.ts",
+      "line": 68,
+      "model": "socialAccount",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/publishing/token-refresh.ts",
+      "line": 79,
+      "model": "socialAccount",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing/token-refresh.ts",
+      "line": 91,
+      "model": "socialAccount",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 147,
+      "model": "contentAsset",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 213,
+      "model": "contentAsset",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 255,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 283,
+      "model": "publishTarget",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 335,
+      "model": "publishTarget",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 361,
+      "model": "publishTarget",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 389,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 393,
+      "model": "socialAccount",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 499,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 537,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 585,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 601,
+      "model": "socialAccount",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 688,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 731,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 739,
+      "model": "socialAccount",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 743,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 753,
+      "model": "publishTarget",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 780,
+      "model": "publishTarget",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 786,
+      "model": "contentAsset",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/automation.ts",
+      "line": 80,
+      "model": "organization",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/automation.ts",
+      "line": 91,
+      "model": "businessBrain",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 72,
+      "model": "automationSchedule",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 83,
+      "model": "automationSchedule",
+      "operation": "updateMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 98,
+      "model": "automationSchedule",
+      "operation": "findUnique"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 103,
+      "model": "automationSchedule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 120,
+      "model": "alert",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 130,
+      "model": "recommendation",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 149,
+      "model": "activityLog",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 161,
+      "model": "automationSchedule",
+      "operation": "update"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 170,
+      "model": "activityLog",
+      "operation": "create"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 254,
+      "model": "product",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 264,
+      "model": "service",
+      "operation": "findFirst"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 317,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 332,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 348,
+      "model": "socialAccount",
+      "operation": "findMany"
+    },
+    {
+      "path": "packages/ai/src/gateways/anthropic.ts",
+      "line": 42,
+      "model": "messages",
+      "operation": "create"
+    },
+    {
+      "path": "packages/ai/src/gateways/anthropic.ts",
+      "line": 73,
+      "model": "messages",
+      "operation": "create"
+    },
+    {
+      "path": "packages/db/src/client.ts",
+      "line": 74,
+      "model": "user",
+      "operation": "findUnique"
+    },
+    {
+      "path": "packages/db/src/credits.ts",
+      "line": 7,
+      "model": "aiCreditLedger",
+      "operation": "findFirst"
+    },
+    {
+      "path": "packages/db/src/credits.ts",
+      "line": 8,
+      "model": "aiCreditLedger",
+      "operation": "findFirst"
+    },
+    {
+      "path": "packages/db/src/credits.ts",
+      "line": 10,
+      "model": "aiCreditWallet",
+      "operation": "update"
+    },
+    {
+      "path": "packages/db/src/credits.ts",
+      "line": 11,
+      "model": "aiCreditLedger",
+      "operation": "create"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 24,
+      "model": "publishTarget",
+      "operation": "findFirst"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 40,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 46,
+      "model": "approvalRequest",
+      "operation": "updateMany"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 47,
+      "model": "approvalRequest",
+      "operation": "create"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 57,
+      "model": "approvalRequest",
+      "operation": "findFirst"
+    },
+    {
+      "path": "packages/db/src/publishing-approval.ts",
+      "line": 61,
+      "model": "userOrganization",
+      "operation": "findFirst"
+    }
+  ],
+  "environmentNames": [
+    "AGNES_API_KEY",
+    "AGNES_BASE_URL",
+    "AGNES_VIDEO_MODEL",
+    "AI_FALLBACK_CHAIN",
+    "AI_LITE_MODEL",
+    "AI_MODEL",
+    "AI_PROVIDER",
+    "AI_REQUEST_TIMEOUT_MS",
+    "ANTHROPIC_API_KEY",
+    "APPLE_ID",
+    "APPLE_SECRET",
+    "APP_URL",
+    "AUTH_DEBUG_OAUTH",
+    "AZURE_AD_CLIENT_ID",
+    "AZURE_AD_CLIENT_SECRET",
+    "AZURE_AD_TENANT_ID",
+    "DATABASE_URL",
+    "EMAIL_FROM",
+    "EXPERIENTIAL_API_KEY",
+    "FACEBOOK_CLIENT_ID",
+    "FACEBOOK_CLIENT_SECRET",
+    "FEATURES",
+    "FFMPEG_PATH",
+    "FFPROBE_PATH",
+    "GEMINI_API_KEY",
+    "GEMINI_BASE_URL",
+    "GEMINI_TTS_MODEL",
+    "GEMINI_TTS_VOICE",
+    "GITHUB_CLIENT_ID",
+    "GITHUB_CLIENT_SECRET",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GROQ_API_KEY",
+    "GROQ_BASE_URL",
+    "LEGACY_EDIT_ENGINE",
+    "LINKEDIN_API_VERSION",
+    "LINKEDIN_CLIENT_ID",
+    "LINKEDIN_CLIENT_SECRET",
+    "MEDIA_STORAGE_DIR",
+    "META_APP_ID",
+    "NEXTAUTH_SECRET",
+    "NEXTAUTH_URL",
+    "NEXT_PUBLIC_APP_URL",
+    "NEXT_PUBLIC_FEATURES",
+    "NEXT_RUNTIME",
+    "NODE_ENV",
+    "NVIDIA_API_KEY",
+    "NVIDIA_BASE_URL",
+    "OAUTH_BASE_URL",
+    "OAUTH_STATE_SECRET",
+    "OPENAI_API_KEY",
+    "OPENCODE_API_KEY",
+    "OPENCODE_BASE_URL",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_BASE_URL",
+    "OPENROUTER_SITE_TITLE",
+    "OPENROUTER_SITE_URL",
+    "PEXELS_API_KEY",
+    "POLLINATIONS_API_KEY",
+    "POLLINATIONS_IMAGE_BASE_URL",
+    "POLLINATIONS_TEXT_BASE_URL",
+    "PORT",
+    "PUBLIC_URL",
+    "PUBLISHING_APPROVAL_SECRET",
+    "PUBLISHING_CONCURRENCY",
+    "REDIS_URL",
+    "REMOTION_BUNDLE_DIR",
+    "RESEND_API_KEY",
+    "SHORT_VIDEO_MAKER_DISABLED",
+    "SHORT_VIDEO_MAKER_MCP_URL",
+    "SMTP_HOST",
+    "SMTP_PASS",
+    "SMTP_PORT",
+    "SMTP_SECURE",
+    "SMTP_USER",
+    "SNAPCHAT_CLIENT_ID",
+    "TEAM_READY_TEST_DATABASE_URL",
+    "TIKTOK_CLIENT_KEY",
+    "TIKTOK_POST_MODE",
+    "TIKTOK_PRIVACY_LEVEL",
+    "TOKENROUTER_API_KEY",
+    "TOKENROUTER_BASE_URL",
+    "TOKEN_ENCRYPTION_KEY",
+    "TRUST_PROXY",
+    "TWITTER_CLIENT_ID",
+    "TWITTER_CLIENT_SECRET",
+    "WEB_BASE_URL",
+    "WHISPER_MODEL",
+    "WORKER_HEALTH_PORT",
+    "WORKER_SECRET"
+  ],
+  "models": [
+    {
+      "name": "User",
+      "line": 32
+    },
+    {
+      "name": "Account",
+      "line": 78
+    },
+    {
+      "name": "Session",
+      "line": 97
+    },
+    {
+      "name": "VerificationToken",
+      "line": 106
+    },
+    {
+      "name": "PasswordResetToken",
+      "line": 120
+    },
+    {
+      "name": "Organization",
+      "line": 135
+    },
+    {
+      "name": "UserOrganization",
+      "line": 240
+    },
+    {
+      "name": "OnboardingSession",
+      "line": 261
+    },
+    {
+      "name": "BusinessBrain",
+      "line": 346
+    },
+    {
+      "name": "Product",
+      "line": 452
+    },
+    {
+      "name": "Service",
+      "line": 479
+    },
+    {
+      "name": "Audience",
+      "line": 503
+    },
+    {
+      "name": "Brand",
+      "line": 532
+    },
+    {
+      "name": "Competitor",
+      "line": 560
+    },
+    {
+      "name": "CompetitorSnapshot",
+      "line": 592
+    },
+    {
+      "name": "MarketingHistory",
+      "line": 628
+    },
+    {
+      "name": "MarketingAudit",
+      "line": 651
+    },
+    {
+      "name": "MarketReport",
+      "line": 674
+    },
+    {
+      "name": "CustomerPersona",
+      "line": 699
+    },
+    {
+      "name": "Positioning",
+      "line": 728
+    },
+    {
+      "name": "BrandNameIdea",
+      "line": 761
+    },
+    {
+      "name": "BrandBook",
+      "line": 791
+    },
+    {
+      "name": "AiUsage",
+      "line": 830
+    },
+    {
+      "name": "MarketingStrategy",
+      "line": 872
+    },
+    {
+      "name": "ContentCalendar",
+      "line": 948
+    },
+    {
+      "name": "ContentAsset",
+      "line": 983
+    },
+    {
+      "name": "ContentBatch",
+      "line": 1038
+    },
+    {
+      "name": "BusinessBrainCompleteness",
+      "line": 1069
+    },
+    {
+      "name": "ProductImage",
+      "line": 1138
+    },
+    {
+      "name": "MediaAsset",
+      "line": 1163
+    },
+    {
+      "name": "VideoProject",
+      "line": 1219
+    },
+    {
+      "name": "VideoVariant",
+      "line": 1252
+    },
+    {
+      "name": "SourceVideo",
+      "line": 1293
+    },
+    {
+      "name": "VideoClip",
+      "line": 1326
+    },
+    {
+      "name": "RepurposeProject",
+      "line": 1370
+    },
+    {
+      "name": "SocialAccount",
+      "line": 1447
+    },
+    {
+      "name": "PendingSocialConnection",
+      "line": 1505
+    },
+    {
+      "name": "SocialWarmupTask",
+      "line": 1532
+    },
+    {
+      "name": "PublishTarget",
+      "line": 1560
+    },
+    {
+      "name": "Campaign",
+      "line": 1614
+    },
+    {
+      "name": "AdsRecommendation",
+      "line": 1656
+    },
+    {
+      "name": "AdsLaunch",
+      "line": 1679
+    },
+    {
+      "name": "PostAnalytics",
+      "line": 1705
+    },
+    {
+      "name": "Trend",
+      "line": 1772
+    },
+    {
+      "name": "Lead",
+      "line": 1824
+    },
+    {
+      "name": "KnowledgeDocument",
+      "line": 1885
+    },
+    {
+      "name": "CustomerJourney",
+      "line": 1913
+    },
+    {
+      "name": "Experiment",
+      "line": 1940
+    },
+    {
+      "name": "CampaignLearning",
+      "line": 1999
+    },
+    {
+      "name": "InboxMessage",
+      "line": 2059
+    },
+    {
+      "name": "AutomationRule",
+      "line": 2090
+    },
+    {
+      "name": "AutomationRun",
+      "line": 2115
+    },
+    {
+      "name": "Workflow",
+      "line": 2136
+    },
+    {
+      "name": "WorkflowRun",
+      "line": 2171
+    },
+    {
+      "name": "WorkflowStepRun",
+      "line": 2200
+    },
+    {
+      "name": "WorkflowVersion",
+      "line": 2227
+    },
+    {
+      "name": "AutomationSchedule",
+      "line": 2249
+    },
+    {
+      "name": "Alert",
+      "line": 2299
+    },
+    {
+      "name": "SuggestedReply",
+      "line": 2333
+    },
+    {
+      "name": "AdAccount",
+      "line": 2373
+    },
+    {
+      "name": "AdCreative",
+      "line": 2412
+    },
+    {
+      "name": "AudienceSegment",
+      "line": 2462
+    },
+    {
+      "name": "AdBudgetRecommendation",
+      "line": 2497
+    },
+    {
+      "name": "AdCampaign",
+      "line": 2537
+    },
+    {
+      "name": "AdCampaignDaily",
+      "line": 2570
+    },
+    {
+      "name": "AdHook",
+      "line": 2622
+    },
+    {
+      "name": "WinningCreative",
+      "line": 2680
+    },
+    {
+      "name": "AdAnalystReport",
+      "line": 2715
+    },
+    {
+      "name": "ConversionEvent",
+      "line": 2754
+    },
+    {
+      "name": "Customer",
+      "line": 2794
+    },
+    {
+      "name": "Deal",
+      "line": 2825
+    },
+    {
+      "name": "Revenue",
+      "line": 2859
+    },
+    {
+      "name": "MarketingLearning",
+      "line": 2903
+    },
+    {
+      "name": "MarketingMemory",
+      "line": 2952
+    },
+    {
+      "name": "Recommendation",
+      "line": 2997
+    },
+    {
+      "name": "AutopilotConfig",
+      "line": 3061
+    },
+    {
+      "name": "MarketingRule",
+      "line": 3089
+    },
+    {
+      "name": "ApprovalRequest",
+      "line": 3144
+    },
+    {
+      "name": "CollaborationTask",
+      "line": 3205
+    },
+    {
+      "name": "Comment",
+      "line": 3233
+    },
+    {
+      "name": "ActivityLog",
+      "line": 3272
+    },
+    {
+      "name": "EntityVersion",
+      "line": 3291
+    },
+    {
+      "name": "OfferRecommendation",
+      "line": 3329
+    },
+    {
+      "name": "PricingSimulation",
+      "line": 3359
+    },
+    {
+      "name": "MarketingHealthSnapshot",
+      "line": 3387
+    },
+    {
+      "name": "Evidence",
+      "line": 3428
+    },
+    {
+      "name": "PlanAssumption",
+      "line": 3467
+    },
+    {
+      "name": "FunnelFact",
+      "line": 3518
+    },
+    {
+      "name": "CustomerCohort",
+      "line": 3538
+    },
+    {
+      "name": "AgentCalibration",
+      "line": 3559
+    },
+    {
+      "name": "ShareToken",
+      "line": 3583
+    },
+    {
+      "name": "ShareView",
+      "line": 3607
+    },
+    {
+      "name": "LandingPage",
+      "line": 3627
+    },
+    {
+      "name": "Plan",
+      "line": 3701
+    },
+    {
+      "name": "Subscription",
+      "line": 3728
+    },
+    {
+      "name": "CreemEvent",
+      "line": 3755
+    },
+    {
+      "name": "AiCreditWallet",
+      "line": 3764
+    },
+    {
+      "name": "AiCreditLedger",
+      "line": 3786
+    },
+    {
+      "name": "AskConversation",
+      "line": 3812
+    },
+    {
+      "name": "AskMessage",
+      "line": 3825
+    }
+  ],
+  "queues": [
+    {
+      "path": "apps/web/src/server/queues/automation-queue.ts",
+      "line": 8,
+      "constant": "AUTOMATION_QUEUE_NAME",
+      "queue": "automation"
+    },
+    {
+      "path": "apps/web/src/server/queues/media-queue.ts",
+      "line": 9,
+      "constant": "MEDIA_VIDEO_QUEUE_NAME",
+      "queue": "media-video"
+    },
+    {
+      "path": "apps/web/src/server/queues/pipeline-queue.ts",
+      "line": 9,
+      "constant": "VIDEO_PIPELINE_QUEUE_NAME",
+      "queue": "video-pipeline"
+    },
+    {
+      "path": "apps/web/src/server/queues/publishing-queue.ts",
+      "line": 8,
+      "constant": "PUBLISHING_QUEUE_NAME",
+      "queue": "publishing"
+    },
+    {
+      "path": "apps/web/src/server/queues/publishing-queue.ts",
+      "line": 106,
+      "constant": "ANALYTICS_QUEUE_NAME",
+      "queue": "analytics-poll"
+    },
+    {
+      "path": "apps/web/src/server/queues/repurpose-queue.ts",
+      "line": 9,
+      "constant": "REPURPOSE_QUEUE_NAME",
+      "queue": "repurpose"
+    },
+    {
+      "path": "apps/web/src/server/queues/source-video-queue.ts",
+      "line": 10,
+      "constant": "SOURCE_VIDEO_QUEUE_NAME",
+      "queue": "source-video"
+    },
+    {
+      "path": "apps/web/src/server/queues/workflow-queue.ts",
+      "line": 10,
+      "constant": "WORKFLOW_QUEUE_NAME",
+      "queue": "workflow"
+    },
+    {
+      "path": "apps/worker/src/analytics/analyst-worker.ts",
+      "line": 28,
+      "constant": "ANALYST_QUEUE_NAME",
+      "queue": "analyst"
+    },
+    {
+      "path": "apps/worker/src/analytics/analytics-poll.ts",
+      "line": 21,
+      "constant": "ANALYTICS_QUEUE_NAME",
+      "queue": "analytics-poll"
+    },
+    {
+      "path": "apps/worker/src/analytics/plan-jobs.ts",
+      "line": 11,
+      "constant": "PLAN_QUEUE_NAME",
+      "queue": "plan-maintenance"
+    },
+    {
+      "path": "apps/worker/src/automations/automation-worker.ts",
+      "line": 19,
+      "constant": "AUTOMATION_QUEUE_NAME",
+      "queue": "automation"
+    },
+    {
+      "path": "apps/worker/src/automations/events.ts",
+      "line": 9,
+      "constant": "AUTOMATION_QUEUE_NAME",
+      "queue": "automation"
+    },
+    {
+      "path": "apps/worker/src/automations/workflow-worker.ts",
+      "line": 19,
+      "constant": "WORKFLOW_QUEUE_NAME",
+      "queue": "workflow"
+    },
+    {
+      "path": "apps/worker/src/intelligence/competitors/intel-scan.ts",
+      "line": 24,
+      "constant": "COMPETITOR_INTEL_QUEUE_NAME",
+      "queue": "competitor-intel"
+    },
+    {
+      "path": "apps/worker/src/intelligence/research-worker.ts",
+      "line": 53,
+      "constant": "RESEARCH_QUEUE_NAME",
+      "queue": "market-research"
+    },
+    {
+      "path": "apps/worker/src/intelligence/scanner-worker.ts",
+      "line": 13,
+      "constant": "WEBSITE_SCAN_QUEUE_NAME",
+      "queue": "website-scan"
+    },
+    {
+      "path": "apps/worker/src/intelligence/trends/trend-scan.ts",
+      "line": 26,
+      "constant": "TRENDS_QUEUE_NAME",
+      "queue": "trends"
+    },
+    {
+      "path": "apps/worker/src/media/media-worker.ts",
+      "line": 87,
+      "constant": "MEDIA_VIDEO_QUEUE_NAME",
+      "queue": "media-video"
+    },
+    {
+      "path": "apps/worker/src/media/repurpose-worker.ts",
+      "line": 40,
+      "constant": "REPURPOSE_QUEUE_NAME",
+      "queue": "repurpose"
+    },
+    {
+      "path": "apps/worker/src/media/source-video-worker.ts",
+      "line": 29,
+      "constant": "SOURCE_VIDEO_QUEUE_NAME",
+      "queue": "source-video"
+    },
+    {
+      "path": "apps/worker/src/media/video-pipeline-worker.ts",
+      "line": 23,
+      "constant": "VIDEO_PIPELINE_QUEUE_NAME",
+      "queue": "video-pipeline"
+    },
+    {
+      "path": "apps/worker/src/publishing-worker.ts",
+      "line": 43,
+      "constant": "PUBLISHING_QUEUE_NAME",
+      "queue": "publishing"
+    },
+    {
+      "path": "apps/worker/src/schedulers/autopilot.ts",
+      "line": 15,
+      "constant": "AUTOPILOT_QUEUE_NAME",
+      "queue": "autopilot"
+    }
+  ],
+  "sources": [
+    "apps/web/src/app/(auth)/forgot-password/page.tsx",
+    "apps/web/src/app/(auth)/login/page.tsx",
+    "apps/web/src/app/(auth)/reset-password/page.tsx",
+    "apps/web/src/app/(auth)/signup/page.tsx",
+    "apps/web/src/app/(dashboard)/agents/activity/page.tsx",
+    "apps/web/src/app/(dashboard)/agents/page.tsx",
+    "apps/web/src/app/(dashboard)/approvals/page.tsx",
+    "apps/web/src/app/(dashboard)/automations/page.tsx",
+    "apps/web/src/app/(dashboard)/branding/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/audiences/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/brand/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/competitors/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/completeness/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/marketing-history/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/products/new/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/products/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/profile/page.tsx",
+    "apps/web/src/app/(dashboard)/business-brain/services/page.tsx",
+    "apps/web/src/app/(dashboard)/content/page.tsx",
+    "apps/web/src/app/(dashboard)/content-calendar/page.tsx",
+    "apps/web/src/app/(dashboard)/creative-library/page.tsx",
+    "apps/web/src/app/(dashboard)/layout.tsx",
+    "apps/web/src/app/(dashboard)/loading.tsx",
+    "apps/web/src/app/(dashboard)/media/image/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/pipeline/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/reels/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/repurpose/page.tsx",
+    "apps/web/src/app/(dashboard)/media/video/youtube/page.tsx",
+    "apps/web/src/app/(dashboard)/settings/page.tsx",
+    "apps/web/src/app/(dashboard)/strategy/customer/page.tsx",
+    "apps/web/src/app/(dashboard)/strategy/page.tsx",
+    "apps/web/src/app/(onboarding)/interview/layout.tsx",
+    "apps/web/src/app/(onboarding)/interview/page.tsx",
+    "apps/web/src/app/(onboarding)/layout.tsx",
+    "apps/web/src/app/(onboarding)/onboarding/goals/page.tsx",
+    "apps/web/src/app/(onboarding)/onboarding/page.tsx",
+    "apps/web/src/app/api/account/route.ts",
+    "apps/web/src/app/api/account/switch/route.ts",
+    "apps/web/src/app/api/approvals/route.ts",
+    "apps/web/src/app/api/approvals/[id]/route.ts",
+    "apps/web/src/app/api/auth/forgot-password/route.ts",
+    "apps/web/src/app/api/auth/me/route.ts",
+    "apps/web/src/app/api/auth/register/route.ts",
+    "apps/web/src/app/api/auth/reset-password/route.ts",
+    "apps/web/src/app/api/auth/[...nextauth]/route.ts",
+    "apps/web/src/app/api/automation-schedules/route.ts",
+    "apps/web/src/app/api/automation-schedules/[id]/route.ts",
+    "apps/web/src/app/api/automations/route.ts",
+    "apps/web/src/app/api/automations/trigger/route.ts",
+    "apps/web/src/app/api/automations/workflows/route.ts",
+    "apps/web/src/app/api/automations/[id]/route.ts",
+    "apps/web/src/app/api/automations/[id]/run/route.ts",
+    "apps/web/src/app/api/autopilot/route.ts",
+    "apps/web/src/app/api/branding/book/route.ts",
+    "apps/web/src/app/api/branding/book/[id]/approve/route.ts",
+    "apps/web/src/app/api/branding/names/route.ts",
+    "apps/web/src/app/api/branding/names/[id]/approve/route.ts",
+    "apps/web/src/app/api/business-brain/autofill-context/route.ts",
+    "apps/web/src/app/api/business-brain/modes/route.ts",
+    "apps/web/src/app/api/business-brain/products/import/route.ts",
+    "apps/web/src/app/api/business-brain/products/route.ts",
+    "apps/web/src/app/api/business-brain/products/[id]/route.ts",
+    "apps/web/src/app/api/business-brain/services/route.ts",
+    "apps/web/src/app/api/business-brain/services/[id]/route.ts",
+    "apps/web/src/app/api/comments/route.ts",
+    "apps/web/src/app/api/comments/[id]/route.ts",
+    "apps/web/src/app/api/content/batch/route.ts",
+    "apps/web/src/app/api/content/route.ts",
+    "apps/web/src/app/api/content/[id]/approve/route.ts",
+    "apps/web/src/app/api/content/[id]/publish-targets/route.ts",
+    "apps/web/src/app/api/content/[id]/review/route.ts",
+    "apps/web/src/app/api/content/[id]/schedule/route.ts",
+    "apps/web/src/app/api/content-calendar/readiness/route.ts",
+    "apps/web/src/app/api/content-calendar/route.ts",
+    "apps/web/src/app/api/content-calendar/[id]/approve/route.ts",
+    "apps/web/src/app/api/content-calendar/[id]/route.ts",
+    "apps/web/src/app/api/creative-library/route.ts",
+    "apps/web/src/app/api/creative-library/tag-batch/route.ts",
+    "apps/web/src/app/api/creative-library/upload/route.ts",
+    "apps/web/src/app/api/creative-library/[id]/tag/route.ts",
+    "apps/web/src/app/api/infra/health/route.ts",
+    "apps/web/src/app/api/interview/route.ts",
+    "apps/web/src/app/api/media/file/[id]/route.ts",
+    "apps/web/src/app/api/media/image/route.ts",
+    "apps/web/src/app/api/media/upload/route.ts",
+    "apps/web/src/app/api/media/upload/[id]/route.ts",
+    "apps/web/src/app/api/media/video/agnes/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/dispatch/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/download/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/edit/route.ts",
+    "apps/web/src/app/api/media/video/ai-shorts/[id]/insert/route.ts",
+    "apps/web/src/app/api/media/video/clips/[id]/caption/route.ts",
+    "apps/web/src/app/api/media/video/clips/[id]/restyle/route.ts",
+    "apps/web/src/app/api/media/video/edit/analyze/route.ts",
+    "apps/web/src/app/api/media/video/edit/music/route.ts",
+    "apps/web/src/app/api/media/video/edit/music/search/route.ts",
+    "apps/web/src/app/api/media/video/edit/preview/route.ts",
+    "apps/web/src/app/api/media/video/edit/run/route.ts",
+    "apps/web/src/app/api/media/video/edit/search-broll/route.ts",
+    "apps/web/src/app/api/media/video/edit/versions/route.ts",
+    "apps/web/src/app/api/media/video/pipeline/route.ts",
+    "apps/web/src/app/api/media/video/pipeline/[id]/route.ts",
+    "apps/web/src/app/api/media/video/reels/route.ts",
+    "apps/web/src/app/api/media/video/repurpose/route.ts",
+    "apps/web/src/app/api/media/video/repurpose/[id]/route.ts",
+    "apps/web/src/app/api/media/video/route.ts",
+    "apps/web/src/app/api/media/video/source/route.ts",
+    "apps/web/src/app/api/media/video/source/[id]/route.ts",
+    "apps/web/src/app/api/media/video/youtube/route.ts",
+    "apps/web/src/app/api/media/video/[id]/dispatch/route.ts",
+    "apps/web/src/app/api/media/video/[id]/route.ts",
+    "apps/web/src/app/api/recommendations/route.ts",
+    "apps/web/src/app/api/recommendations/[id]/approve/route.ts",
+    "apps/web/src/app/api/recommendations/[id]/route.ts",
+    "apps/web/src/app/api/rules/route.ts",
+    "apps/web/src/app/api/rules/[id]/route.ts",
+    "apps/web/src/app/api/settings/alert-checks/route.ts",
+    "apps/web/src/app/api/settings/brand-assets/route.ts",
+    "apps/web/src/app/api/settings/export/route.ts",
+    "apps/web/src/app/api/settings/route.ts",
+    "apps/web/src/app/api/settings/test-ping/route.ts",
+    "apps/web/src/app/api/settings/usage/route.ts",
+    "apps/web/src/app/api/settings/workspace/route.ts",
+    "apps/web/src/app/api/strategy/route.ts",
+    "apps/web/src/app/api/strategy/[id]/approve/route.ts",
+    "apps/web/src/app/api/strategy/[id]/budget/route.ts",
+    "apps/web/src/app/api/strategy/[id]/channels/route.ts",
+    "apps/web/src/app/api/strategy/[id]/evolve/route.ts",
+    "apps/web/src/app/api/strategy/[id]/execution-plan/route.ts",
+    "apps/web/src/app/api/strategy/[id]/plan/route.ts",
+    "apps/web/src/app/api/strategy/[id]/share/route.ts",
+    "apps/web/src/app/api/workflows/dry-run-draft/route.ts",
+    "apps/web/src/app/api/workflows/route.ts",
+    "apps/web/src/app/api/workflows/runs/route.ts",
+    "apps/web/src/app/api/workflows/runs/[runId]/route.ts",
+    "apps/web/src/app/api/workflows/validate-draft/route.ts",
+    "apps/web/src/app/api/workflows/[id]/dry-run/route.ts",
+    "apps/web/src/app/api/workflows/[id]/route.ts",
+    "apps/web/src/app/api/workflows/[id]/runs/route.ts",
+    "apps/web/src/app/api/workflows/[id]/validate/route.ts",
+    "apps/web/src/app/layout.tsx",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/components/auth/google-mark.tsx",
+    "apps/web/src/components/auth/provider-marks.tsx",
+    "apps/web/src/components/BrandLogo.tsx",
+    "apps/web/src/components/ConfirmDialog.tsx",
+    "apps/web/src/components/EmptyState.tsx",
+    "apps/web/src/components/ErrorNotice.tsx",
+    "apps/web/src/components/FeatureStatusNotice.tsx",
+    "apps/web/src/components/PageHeader.tsx",
+    "apps/web/src/components/ui/badge.tsx",
+    "apps/web/src/components/ui/button.tsx",
+    "apps/web/src/components/ui/card.tsx",
+    "apps/web/src/components/ui/checkbox.tsx",
+    "apps/web/src/components/ui/field-error.tsx",
+    "apps/web/src/components/ui/input.tsx",
+    "apps/web/src/components/ui/label.tsx",
+    "apps/web/src/components/ui/radio-group.tsx",
+    "apps/web/src/components/ui/select.tsx",
+    "apps/web/src/components/ui/textarea.tsx",
+    "apps/web/src/components/VideoLightbox.tsx",
+    "apps/web/src/features/agents/components/activity/page-view.tsx",
+    "apps/web/src/features/agents/components/page-view.tsx",
+    "apps/web/src/features/agents/contracts/rules.ts",
+    "apps/web/src/features/agents/server/learning.ts",
+    "apps/web/src/features/approvals/components/page-view.tsx",
+    "apps/web/src/features/approvals/server/service.ts",
+    "apps/web/src/features/auth/components/forgot-form.tsx",
+    "apps/web/src/features/auth/components/login-form.tsx",
+    "apps/web/src/features/auth/components/reset-form.tsx",
+    "apps/web/src/features/auth/components/signup-form.tsx",
+    "apps/web/src/features/automations/components/page-support.tsx",
+    "apps/web/src/features/automations/components/page-view.tsx",
+    "apps/web/src/features/automations/components/preset-icons.ts",
+    "apps/web/src/features/automations/components/RecurringAutopilot.tsx",
+    "apps/web/src/features/automations/components/WorkflowBuilder.tsx",
+    "apps/web/src/features/automations/server/automations.ts",
+    "apps/web/src/features/automations/server/workflows.ts",
+    "apps/web/src/features/branding/components/page-support.tsx",
+    "apps/web/src/features/branding/components/page-view.tsx",
+    "apps/web/src/features/business-brain/components/audiences/page-view.tsx",
+    "apps/web/src/features/business-brain/components/brain-sections.tsx",
+    "apps/web/src/features/business-brain/components/brand/page-view.tsx",
+    "apps/web/src/features/business-brain/components/competitors/page-view.tsx",
+    "apps/web/src/features/business-brain/components/completeness/page-view.tsx",
+    "apps/web/src/features/business-brain/components/completeness-overview.tsx",
+    "apps/web/src/features/business-brain/components/MagicAutofillBar.tsx",
+    "apps/web/src/features/business-brain/components/marketing-history/page-view.tsx",
+    "apps/web/src/features/business-brain/components/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/new/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/page-view.tsx",
+    "apps/web/src/features/business-brain/components/products/product-form.tsx",
+    "apps/web/src/features/business-brain/components/profile/page-view.tsx",
+    "apps/web/src/features/business-brain/components/services/page-view.tsx",
+    "apps/web/src/features/business-brain/components/social-history-section.tsx",
+    "apps/web/src/features/business-brain/contracts/autofill.ts",
+    "apps/web/src/features/business-brain/contracts/products.ts",
+    "apps/web/src/features/business-brain/hooks/use-audience-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-autofill-context.ts",
+    "apps/web/src/features/business-brain/hooks/use-brand-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-competitor-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-marketing-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-marketing-history-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-product-form.ts",
+    "apps/web/src/features/business-brain/hooks/use-service-form.ts",
+    "apps/web/src/features/business-brain/server/brain.ts",
+    "apps/web/src/features/business-brain/server/brand-voice.ts",
+    "apps/web/src/features/business-brain/server/completeness.ts",
+    "apps/web/src/features/content/components/page-support.tsx",
+    "apps/web/src/features/content/components/page-view.tsx",
+    "apps/web/src/features/content/server/evidence.ts",
+    "apps/web/src/features/content-calendar/components/page-support.tsx",
+    "apps/web/src/features/content-calendar/components/page-view.tsx",
+    "apps/web/src/features/image-generation/components/library/page-view.tsx",
+    "apps/web/src/features/image-generation/components/page-view.tsx",
+    "apps/web/src/features/image-generation/components/ReferenceImagePicker.tsx",
+    "apps/web/src/features/image-generation/server/tags.ts",
+    "apps/web/src/features/onboarding/components/goals-page.tsx",
+    "apps/web/src/features/onboarding/components/interview-page.tsx",
+    "apps/web/src/features/onboarding/components/wizard-page.tsx",
+    "apps/web/src/features/onboarding/server/llm.ts",
+    "apps/web/src/features/onboarding/server/persist.ts",
+    "apps/web/src/features/publishing/hooks/use-account-gate.tsx",
+    "apps/web/src/features/publishing/server/accounts.ts",
+    "apps/web/src/features/publishing/server/dispatch.ts",
+    "apps/web/src/features/publishing/server/idempotency.ts",
+    "apps/web/src/features/short-video/components/CaptionsSettings.tsx",
+    "apps/web/src/features/short-video/components/editor/ReelPreviewPlayer.tsx",
+    "apps/web/src/features/short-video/components/editor/RemotionPreviewLoader.tsx",
+    "apps/web/src/features/short-video/components/page-support.tsx",
+    "apps/web/src/features/short-video/components/page-view.tsx",
+    "apps/web/src/features/short-video/components/pipeline/page-support.tsx",
+    "apps/web/src/features/short-video/components/pipeline/page-view.tsx",
+    "apps/web/src/features/short-video/components/reels/page-support.tsx",
+    "apps/web/src/features/short-video/components/reels/page-view.tsx",
+    "apps/web/src/features/short-video/components/reels/ReelEditorEngine.tsx",
+    "apps/web/src/features/short-video/components/repurpose/page-support.tsx",
+    "apps/web/src/features/short-video/components/repurpose/page-view.tsx",
+    "apps/web/src/features/short-video/components/youtube/page-view.tsx",
+    "apps/web/src/features/short-video/contracts/generation.ts",
+    "apps/web/src/features/short-video/contracts/music.ts",
+    "apps/web/src/features/short-video/contracts/remotion.ts",
+    "apps/web/src/features/short-video/server/agnes-video.ts",
+    "apps/web/src/features/short-video/server/auto-broll.ts",
+    "apps/web/src/features/short-video/server/commons-music.ts",
+    "apps/web/src/features/short-video/server/edit-engine.ts",
+    "apps/web/src/features/short-video/server/ffmpeg-encoder.ts",
+    "apps/web/src/features/short-video/server/gemini-tts.ts",
+    "apps/web/src/features/short-video/server/pexels-shorts.ts",
+    "apps/web/src/features/short-video/server/reels-caption.ts",
+    "apps/web/src/features/short-video/server/remotion/bundle.ts",
+    "apps/web/src/features/short-video/server/remotion/edit-render.ts",
+    "apps/web/src/features/short-video/server/remotion/engine-router.ts",
+    "apps/web/src/features/short-video/server/remotion/render.ts",
+    "apps/web/src/features/short-video/server/short-video-mcp.ts",
+    "apps/web/src/features/short-video/server/short-video-scenes.ts",
+    "apps/web/src/features/short-video/server/stale-video-sweep.ts",
+    "apps/web/src/features/short-video/server/transcription-engine.ts",
+    "apps/web/src/features/short-video/server/video-postprocess.ts",
+    "apps/web/src/features/short-video/server/viral-shorts.ts",
+    "apps/web/src/features/short-video/server/youtube-video.ts",
+    "apps/web/src/features/strategy/components/customer/page-view.tsx",
+    "apps/web/src/features/strategy/components/page-support.tsx",
+    "apps/web/src/features/strategy/components/page-view.tsx",
+    "apps/web/src/features/strategy/server/ad-evidence.ts",
+    "apps/web/src/features/strategy/server/plan-workflow.ts",
+    "apps/web/src/features/strategy/server/sales-evidence.ts",
+    "apps/web/src/features/workspace/components/page-view.tsx",
+    "apps/web/src/features/workspace/components/WorkspaceSelector.tsx",
+    "apps/web/src/features/workspace/contracts/account.ts",
+    "apps/web/src/features/workspace/contracts/constants.ts",
+    "apps/web/src/features/workspace/contracts/format.ts",
+    "apps/web/src/features/workspace/hooks/selection.ts",
+    "apps/web/src/features/workspace/hooks/use-accounts.ts",
+    "apps/web/src/features/workspace/hooks/use-preferences.ts",
+    "apps/web/src/features/workspace/hooks/use-usage.ts",
+    "apps/web/src/features/workspace/server/preferences.ts",
+    "apps/web/src/instrumentation.ts",
+    "apps/web/src/middleware.ts",
+    "apps/web/src/server/ai/ai-gateway.ts",
+    "apps/web/src/server/ai/billing.ts",
+    "apps/web/src/server/ai/credits.ts",
+    "apps/web/src/server/ai/llm-cache.ts",
+    "apps/web/src/server/ai/spend-guard.ts",
+    "apps/web/src/server/auth/auth-required.ts",
+    "apps/web/src/server/auth/auth.ts",
+    "apps/web/src/server/auth/email.ts",
+    "apps/web/src/server/auth/oauth-boot.ts",
+    "apps/web/src/server/auth/password-reset.ts",
+    "apps/web/src/server/auth/password.ts",
+    "apps/web/src/server/auth/public-origin.ts",
+    "apps/web/src/server/auth/session.ts",
+    "apps/web/src/server/http/body.test.ts",
+    "apps/web/src/server/http/body.ts",
+    "apps/web/src/server/queues/automation-queue.ts",
+    "apps/web/src/server/queues/media-queue.ts",
+    "apps/web/src/server/queues/pipeline-queue.ts",
+    "apps/web/src/server/queues/publishing-queue.ts",
+    "apps/web/src/server/queues/redis-queue.ts",
+    "apps/web/src/server/queues/repurpose-queue.ts",
+    "apps/web/src/server/queues/source-video-queue.ts",
+    "apps/web/src/server/queues/workflow-queue.ts",
+    "apps/web/src/server/security/anonymous.test.ts",
+    "apps/web/src/server/security/csrf-origin.ts",
+    "apps/web/src/server/security/rate-limit.ts",
+    "apps/web/src/server/security/regressions.test.ts",
+    "apps/web/src/server/security/request-limits.ts",
+    "apps/web/src/server/tenancy/account-server.ts",
+    "apps/web/src/server/tenancy/org-server.ts",
+    "apps/web/src/server/tenancy/org.ts",
+    "apps/web/src/server/tenancy/workspaces.ts",
+    "apps/web/src/shared/config/features.ts",
+    "apps/web/src/shared/errors/guidance.ts",
+    "apps/web/src/shared/errors/provider-busy.ts",
+    "apps/web/src/shared/hooks/persistent-state.ts",
+    "apps/web/src/shared/http/api.ts",
+    "apps/web/src/shared/utils.ts",
+    "apps/worker/src/analytics/analyst-worker.ts",
+    "apps/worker/src/analytics/analytics-poll.ts",
+    "apps/worker/src/analytics/plan-jobs.ts",
+    "apps/worker/src/automations/automation-worker.ts",
+    "apps/worker/src/automations/events.ts",
+    "apps/worker/src/automations/workflow-worker.ts",
+    "apps/worker/src/bootstrap/env.ts",
+    "apps/worker/src/bootstrap/index.ts",
+    "apps/worker/src/bootstrap/mvp.ts",
+    "apps/worker/src/bootstrap/redis.ts",
+    "apps/worker/src/intelligence/competitors/intel-scan.ts",
+    "apps/worker/src/intelligence/research-worker.ts",
+    "apps/worker/src/intelligence/scanner-worker.ts",
+    "apps/worker/src/intelligence/trends/trend-scan.ts",
+    "apps/worker/src/media/media-worker.ts",
+    "apps/worker/src/media/repurpose-worker.ts",
+    "apps/worker/src/media/source-video-worker.ts",
+    "apps/worker/src/media/video-pipeline-worker.ts",
+    "apps/worker/src/publishing/outcome.test.ts",
+    "apps/worker/src/publishing/outcome.ts",
+    "apps/worker/src/publishing/platforms/linkedin.test.ts",
+    "apps/worker/src/publishing/platforms/linkedin.ts",
+    "apps/worker/src/publishing/platforms/meta.test.ts",
+    "apps/worker/src/publishing/platforms/meta.ts",
+    "apps/worker/src/publishing/platforms/registry.ts",
+    "apps/worker/src/publishing/platforms/snapchat.ts",
+    "apps/worker/src/publishing/platforms/tiktok.test.ts",
+    "apps/worker/src/publishing/platforms/tiktok.ts",
+    "apps/worker/src/publishing/platforms/types.ts",
+    "apps/worker/src/publishing/platforms/x.ts",
+    "apps/worker/src/publishing/platforms/youtube.ts",
+    "apps/worker/src/publishing/rate-limit.ts",
+    "apps/worker/src/publishing/recovery.test.ts",
+    "apps/worker/src/publishing/recovery.ts",
+    "apps/worker/src/publishing/shared.test.ts",
+    "apps/worker/src/publishing/shared.ts",
+    "apps/worker/src/publishing/target-validation.test.ts",
+    "apps/worker/src/publishing/target-validation.ts",
+    "apps/worker/src/publishing/token-refresh.test.ts",
+    "apps/worker/src/publishing/token-refresh.ts",
+    "apps/worker/src/publishing-worker.ts",
+    "apps/worker/src/schedulers/automation.ts",
+    "apps/worker/src/schedulers/autopilot.ts",
+    "packages/ai/src/gateways/anthropic.ts",
+    "packages/ai/src/gateways/factory.ts",
+    "packages/ai/src/gateways/gemini-media.ts",
+    "packages/ai/src/gateways/gemini.ts",
+    "packages/ai/src/gateways/groq.ts",
+    "packages/ai/src/gateways/http.ts",
+    "packages/ai/src/gateways/image-factory.test.ts",
+    "packages/ai/src/gateways/image-factory.ts",
+    "packages/ai/src/gateways/jev.test.ts",
+    "packages/ai/src/gateways/jev.ts",
+    "packages/ai/src/gateways/json.ts",
+    "packages/ai/src/gateways/local-whisper.ts",
+    "packages/ai/src/gateways/meter.test.ts",
+    "packages/ai/src/gateways/meter.ts",
+    "packages/ai/src/gateways/models.test.ts",
+    "packages/ai/src/gateways/models.ts",
+    "packages/ai/src/gateways/nvidia.ts",
+    "packages/ai/src/gateways/openai-whisper.ts",
+    "packages/ai/src/gateways/openai.ts",
+    "packages/ai/src/gateways/opencode.ts",
+    "packages/ai/src/gateways/openrouter.ts",
+    "packages/ai/src/gateways/pollinations-image.test.ts",
+    "packages/ai/src/gateways/pollinations-image.ts",
+    "packages/ai/src/gateways/pollinations-text.ts",
+    "packages/ai/src/gateways/tokenrouter.ts",
+    "packages/ai/src/gateways/types.ts",
+    "packages/ai/src/gateways/zod-json-schema.test.ts",
+    "packages/ai/src/gateways/zod-json-schema.ts",
+    "packages/ai/src/index.ts",
+    "packages/db/src/client.ts",
+    "packages/db/src/credits.ts",
+    "packages/db/src/index.ts",
+    "packages/db/src/publishing-approval.test.ts",
+    "packages/db/src/publishing-approval.ts",
+    "packages/db/src/social-account-crypto.test.ts",
+    "packages/db/src/social-account-crypto.ts",
+    "packages/db/src/token-cipher.test.ts",
+    "packages/db/src/token-cipher.ts",
+    "packages/domain/src/ads/analytics.test.ts",
+    "packages/domain/src/ads/analytics.ts",
+    "packages/domain/src/ads/anomalies.test.ts",
+    "packages/domain/src/ads/anomalies.ts",
+    "packages/domain/src/ads/attribution.test.ts",
+    "packages/domain/src/ads/attribution.ts",
+    "packages/domain/src/ads/creative-analytics.test.ts",
+    "packages/domain/src/ads/creative-analytics.ts",
+    "packages/domain/src/ads/creative.ts",
+    "packages/domain/src/ads/experiment.test.ts",
+    "packages/domain/src/ads/experiment.ts",
+    "packages/domain/src/ads/fatigue.test.ts",
+    "packages/domain/src/ads/fatigue.ts",
+    "packages/domain/src/ads/hooks.test.ts",
+    "packages/domain/src/ads/hooks.ts",
+    "packages/domain/src/ads/memory.test.ts",
+    "packages/domain/src/ads/memory.ts",
+    "packages/domain/src/ads/optimizer.ts",
+    "packages/domain/src/ads/types.ts",
+    "packages/domain/src/analytics/analytics.test.ts",
+    "packages/domain/src/analytics/catalog.ts",
+    "packages/domain/src/analytics/derived.ts",
+    "packages/domain/src/analytics/index.ts",
+    "packages/domain/src/analytics/normalize.ts",
+    "packages/domain/src/analytics/types.ts",
+    "packages/domain/src/approvals/approvals.test.ts",
+    "packages/domain/src/approvals/approvals.ts",
+    "packages/domain/src/approvals/collaboration.test.ts",
+    "packages/domain/src/approvals/collaboration.ts",
+    "packages/domain/src/billing/catalog.ts",
+    "packages/domain/src/billing/credits.test.ts",
+    "packages/domain/src/billing/credits.ts",
+    "packages/domain/src/billing/entitlements.ts",
+    "packages/domain/src/billing/index.ts",
+    "packages/domain/src/brand/index.ts",
+    "packages/domain/src/brand/voice.ts",
+    "packages/domain/src/branding/engine.ts",
+    "packages/domain/src/branding/index.ts",
+    "packages/domain/src/branding/prompt.ts",
+    "packages/domain/src/branding/types.ts",
+    "packages/domain/src/business-brain/completeness.ts",
+    "packages/domain/src/business-brain/index.ts",
+    "packages/domain/src/campaign-goal.ts",
+    "packages/domain/src/capabilities/index.ts",
+    "packages/domain/src/capabilities/registry.test.ts",
+    "packages/domain/src/capabilities/registry.ts",
+    "packages/domain/src/capabilities/types.ts",
+    "packages/domain/src/client.ts",
+    "packages/domain/src/community/engine.ts",
+    "packages/domain/src/community/index.ts",
+    "packages/domain/src/community/types.ts",
+    "packages/domain/src/competitor-intel/competitor-intel.test.ts",
+    "packages/domain/src/competitor-intel/index.ts",
+    "packages/domain/src/competitor-intel/scanner.ts",
+    "packages/domain/src/competitor-intel/types.ts",
+    "packages/domain/src/content/catalog.test.ts",
+    "packages/domain/src/content/catalog.ts",
+    "packages/domain/src/content/engine.test.ts",
+    "packages/domain/src/content/engine.ts",
+    "packages/domain/src/content/index.ts",
+    "packages/domain/src/content/prompt.test.ts",
+    "packages/domain/src/content/prompt.ts",
+    "packages/domain/src/content/types.test.ts",
+    "packages/domain/src/content/types.ts",
+    "packages/domain/src/content/variants.test.ts",
+    "packages/domain/src/content-calendar/engine.test.ts",
+    "packages/domain/src/content-calendar/engine.ts",
+    "packages/domain/src/content-calendar/index.ts",
+    "packages/domain/src/content-calendar/prompt.ts",
+    "packages/domain/src/content-calendar/types.test.ts",
+    "packages/domain/src/content-calendar/types.ts",
+    "packages/domain/src/crm/lead-scoring.test.ts",
+    "packages/domain/src/crm/lead-scoring.ts",
+    "packages/domain/src/crm/sales-insights.test.ts",
+    "packages/domain/src/crm/sales-insights.ts",
+    "packages/domain/src/google-ads/catalog.ts",
+    "packages/domain/src/google-ads/google-ads.test.ts",
+    "packages/domain/src/google-ads/index.ts",
+    "packages/domain/src/google-ads/types.ts",
+    "packages/domain/src/index.ts",
+    "packages/domain/src/interview/concerns.ts",
+    "packages/domain/src/interview/engine.ts",
+    "packages/domain/src/interview/facts.ts",
+    "packages/domain/src/interview/index.ts",
+    "packages/domain/src/interview/parser.ts",
+    "packages/domain/src/interview/prompts.ts",
+    "packages/domain/src/interview/snapshot.ts",
+    "packages/domain/src/interview/types.ts",
+    "packages/domain/src/learning/autopilot.test.ts",
+    "packages/domain/src/learning/autopilot.ts",
+    "packages/domain/src/learning/experimentation.test.ts",
+    "packages/domain/src/learning/experimentation.ts",
+    "packages/domain/src/learning/learning.test.ts",
+    "packages/domain/src/learning/learning.ts",
+    "packages/domain/src/learning/memory.test.ts",
+    "packages/domain/src/learning/memory.ts",
+    "packages/domain/src/learning/recommendations.test.ts",
+    "packages/domain/src/learning/recommendations.ts",
+    "packages/domain/src/learning/rules.test.ts",
+    "packages/domain/src/learning/rules.ts",
+    "packages/domain/src/learning/strategy.test.ts",
+    "packages/domain/src/learning/strategy.ts",
+    "packages/domain/src/linkedin/catalog.ts",
+    "packages/domain/src/linkedin/index.ts",
+    "packages/domain/src/linkedin/linkedin.test.ts",
+    "packages/domain/src/linkedin/types.ts",
+    "packages/domain/src/media/catalog.test.ts",
+    "packages/domain/src/media/catalog.ts",
+    "packages/domain/src/media/index.ts",
+    "packages/domain/src/media/prompt.test.ts",
+    "packages/domain/src/media/prompt.ts",
+    "packages/domain/src/media/storage.test.ts",
+    "packages/domain/src/media/storage.ts",
+    "packages/domain/src/media/types.test.ts",
+    "packages/domain/src/media/types.ts",
+    "packages/domain/src/meta/catalog.ts",
+    "packages/domain/src/meta/index.ts",
+    "packages/domain/src/meta/meta.test.ts",
+    "packages/domain/src/meta/types.ts",
+    "packages/domain/src/month.test.ts",
+    "packages/domain/src/month.ts",
+    "packages/domain/src/persona/engine.ts",
+    "packages/domain/src/persona/grounding.test.ts",
+    "packages/domain/src/persona/grounding.ts",
+    "packages/domain/src/persona/index.ts",
+    "packages/domain/src/persona/prompt.ts",
+    "packages/domain/src/persona/types.ts",
+    "packages/domain/src/plan/assumptions.ts",
+    "packages/domain/src/plan/confidence.ts",
+    "packages/domain/src/plan/epistemic.ts",
+    "packages/domain/src/plan/funnel.ts",
+    "packages/domain/src/plan/index.ts",
+    "packages/domain/src/plan/tier-policy.ts",
+    "packages/domain/src/positioning/engine.ts",
+    "packages/domain/src/positioning/index.ts",
+    "packages/domain/src/positioning/prompt.ts",
+    "packages/domain/src/positioning/types.ts",
+    "packages/domain/src/prompt-utils.ts",
+    "packages/domain/src/publishing/catalog.test.ts",
+    "packages/domain/src/publishing/catalog.ts",
+    "packages/domain/src/publishing/dispatch.test.ts",
+    "packages/domain/src/publishing/dispatch.ts",
+    "packages/domain/src/publishing/heal.test.ts",
+    "packages/domain/src/publishing/heal.ts",
+    "packages/domain/src/publishing/index.ts",
+    "packages/domain/src/publishing/review.test.ts",
+    "packages/domain/src/publishing/review.ts",
+    "packages/domain/src/publishing/types.test.ts",
+    "packages/domain/src/publishing/types.ts",
+    "packages/domain/src/repurpose/engine.ts",
+    "packages/domain/src/repurpose/index.ts",
+    "packages/domain/src/repurpose/prompt.ts",
+    "packages/domain/src/repurpose/types.test.ts",
+    "packages/domain/src/repurpose/types.ts",
+    "packages/domain/src/research/engine.ts",
+    "packages/domain/src/research/index.ts",
+    "packages/domain/src/research/prompt.ts",
+    "packages/domain/src/research/research.test.ts",
+    "packages/domain/src/research/types.ts",
+    "packages/domain/src/revenue-intel/economics.ts",
+    "packages/domain/src/revenue-intel/executive.ts",
+    "packages/domain/src/revenue-intel/forecasting.ts",
+    "packages/domain/src/revenue-intel/health.ts",
+    "packages/domain/src/revenue-intel/offers.ts",
+    "packages/domain/src/revenue-intel/pricing.ts",
+    "packages/domain/src/revenue-intel/revenue-intel.test.ts",
+    "packages/domain/src/scanner/audit-engine.ts",
+    "packages/domain/src/scanner/audit-prompt.ts",
+    "packages/domain/src/scanner/index.ts",
+    "packages/domain/src/scanner/types.ts",
+    "packages/domain/src/schemas/audience.ts",
+    "packages/domain/src/schemas/autofill-context.test.ts",
+    "packages/domain/src/schemas/autofill-prompt.test.ts",
+    "packages/domain/src/schemas/autofill-prompt.ts",
+    "packages/domain/src/schemas/autofill.test.ts",
+    "packages/domain/src/schemas/autofill.ts",
+    "packages/domain/src/schemas/brand.ts",
+    "packages/domain/src/schemas/business-brain.ts",
+    "packages/domain/src/schemas/competitor.ts",
+    "packages/domain/src/schemas/index.ts",
+    "packages/domain/src/schemas/marketing-history.ts",
+    "packages/domain/src/schemas/product.ts",
+    "packages/domain/src/schemas/service.test.ts",
+    "packages/domain/src/schemas/service.ts",
+    "packages/domain/src/schemas/suggest-context.ts",
+    "packages/domain/src/scraper/errors.ts",
+    "packages/domain/src/scraper/extract.ts",
+    "packages/domain/src/scraper/http.ts",
+    "packages/domain/src/scraper/index.ts",
+    "packages/domain/src/scraper/normalize.ts",
+    "packages/domain/src/scraper/playwright.ts",
+    "packages/domain/src/scraper/scrape.ts",
+    "packages/domain/src/scraper/signals.ts",
+    "packages/domain/src/scraper/summary.ts",
+    "packages/domain/src/server/environment.ts",
+    "packages/domain/src/server/index.ts",
+    "packages/domain/src/server/public-fetch.ts",
+    "packages/domain/src/server/publishing-proof.ts",
+    "packages/domain/src/server/redis-options.ts",
+    "packages/domain/src/server/security.test.ts",
+    "packages/domain/src/server/worker-auth.ts",
+    "packages/domain/src/social/catalog.ts",
+    "packages/domain/src/social/index.ts",
+    "packages/domain/src/social/types.test.ts",
+    "packages/domain/src/social/types.ts",
+    "packages/domain/src/social/warmup.test.ts",
+    "packages/domain/src/social/warmup.ts",
+    "packages/domain/src/strategy/engine.ts",
+    "packages/domain/src/strategy/index.ts",
+    "packages/domain/src/strategy/prompt.ts",
+    "packages/domain/src/strategy/types.ts",
+    "packages/domain/src/trends/index.ts",
+    "packages/domain/src/trends/scanner.ts",
+    "packages/domain/src/trends/trends.test.ts",
+    "packages/domain/src/trends/types.ts",
+    "packages/domain/src/types/index.ts",
+    "packages/domain/src/video/ffmpeg.test.ts",
+    "packages/domain/src/video/ffmpeg.ts",
+    "packages/domain/src/video/index.ts",
+    "packages/domain/src/video/pipeline-engine.test.ts",
+    "packages/domain/src/video/pipeline-engine.ts",
+    "packages/domain/src/video/pipeline-prompt.ts",
+    "packages/domain/src/video/pipeline-types.test.ts",
+    "packages/domain/src/video/pipeline-types.ts",
+    "packages/domain/src/video/prompt.test.ts",
+    "packages/domain/src/video/reels-engine.test.ts",
+    "packages/domain/src/video/reels-engine.ts",
+    "packages/domain/src/video/reels-prompt.ts",
+    "packages/domain/src/video/reels-types.test.ts",
+    "packages/domain/src/video/reels-types.ts"
+  ]
+}

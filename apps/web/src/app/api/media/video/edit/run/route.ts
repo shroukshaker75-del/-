@@ -1,24 +1,18 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { Prisma, prisma } from "@ai-marketing-os/db";
-import {
-  getLLMGateway,
-  hasLLMProviderConfigured,
-  meterGemini,
-  type AiUsageSink,
-  type MeterableGateway,
-  type MeteredGateway,
-} from "@ai-marketing-os/ai";
+import { getLLMGateway, hasLLMProviderConfigured, meterGemini, type AiUsageSink, type MeterableGateway } from "@ai-marketing-os/ai";
 import { TranscriptSchema, mediaStorageDir, writeMediaFile } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { pickAutoScenes } from "@/lib/auto-broll";
-import { runFullEdit, searchBroll, type BrollOp } from "@/lib/edit-engine";
-import type { SubtitleStyle } from "@/lib/video-postprocess";
-import { probeVideoFile } from "@/lib/video-postprocess";
-import { decideEditRun } from "@/lib/remotion/engine-router";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { pickAutoScenes } from "@/features/short-video/server/auto-broll";
+import { runFullEdit, searchBroll, type BrollOp } from "@/features/short-video/server/edit-engine";
+import type { SubtitleStyle } from "@/features/short-video/server/video-postprocess";
+import { probeVideoFile } from "@/features/short-video/server/video-postprocess";
+import { decideEditRun } from "@/features/short-video/server/remotion/engine-router";
 
 // POST /api/media/video/edit/run — run the full Edit Studio job in the
 // background (long videos take minutes, so: PENDING row → 202 → poll).
@@ -130,7 +124,7 @@ const SILENCE_DEFAULTS = {
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
@@ -491,7 +485,7 @@ async function runRemotionLongform(args: {
   style: SubtitleStyle;
   postCaption: string | null;
 }): Promise<void> {
-  const { renderLongformKeep } = await import("@/lib/remotion/edit-render");
+  const { renderLongformKeep } = await import("@/features/short-video/server/remotion/edit-render");
   const probed = await probeVideoFile(args.inputPath).catch(() => null);
   const sourceSeconds = probed?.durationSeconds ?? 0;
   if (!(sourceSeconds > 0)) throw new Error("Could not measure the source length.");

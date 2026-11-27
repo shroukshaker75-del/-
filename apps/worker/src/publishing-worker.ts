@@ -1,3 +1,5 @@
+import type { ApprovalStatus } from "@ai-marketing-os/db";
+import { publishApprovedTarget } from "@ai-marketing-os/db";
 import { Queue, Worker } from "bullmq";
 import type { Job } from "bullmq";
 import type IORedis from "ioredis";
@@ -18,7 +20,7 @@ import { getAdapterForPlatform } from "./publishing/platforms/registry";
 import { validateOrRefreshToken } from "./publishing/token-refresh";
 import { createConnection, errorMessage, lastStructuredUsage, llmModelLabel, recordUsage } from "./publishing/shared";
 import { acquirePublishSlot } from "./publishing/rate-limit";
-import { onPublishCompleted, onPublishFailed } from "./worker-automation";
+import { onPublishCompleted, onPublishFailed } from "./automations/events";
 import {
   classifyPublishResult,
   decideFailureAction,
@@ -61,7 +63,7 @@ export function createPublishingWorker(
 ): Worker {
   const concurrency = Math.max(
     1,
-    opts?.concurrency ?? Number(process.env.PUBLISHING_CONCURRENCY ?? 5) ?? 5,
+    opts?.concurrency ?? (Number(process.env.PUBLISHING_CONCURRENCY ?? 5) || 5),
   );
   const worker = new Worker(
     queueName,
@@ -415,6 +417,9 @@ async function handlePublish(
       return;
     }
 
+
+
+    const result = await publishApprovedTarget(organizationId, publishTargetId, async target => {
     // Compose caption: slot override (full final copy) > asset hook/body fallback.
     const caption =
       target.caption && target.caption.trim().length > 0
@@ -469,7 +474,7 @@ async function handlePublish(
             ? assetMediaKind
             : metaMediaMime;
 
-    const result = await adapter.publish({
+    return await adapter.publish({
       platform: target.socialAccount.platform,
       accountId: target.socialAccount.accountId,
       username: target.socialAccount.username,
@@ -483,6 +488,8 @@ async function handlePublish(
       caption,
       hashtags,
       cta,
+    });
+
     });
 
     const outcome = classifyPublishResult(result);
@@ -777,7 +784,7 @@ async function recomputeAggregate(contentAssetId: string): Promise<void> {
   const aggregate = aggregateAssetStatus(targets, "APPROVED");
 
   await prisma.contentAsset.updateMany({
-    where: { id: contentAssetId, status: { not: aggregate as any } },
-    data: { status: aggregate as any },
+    where: { id: contentAssetId, status: { not: aggregate as ApprovalStatus } },
+    data: { status: aggregate as ApprovalStatus },
   });
 }

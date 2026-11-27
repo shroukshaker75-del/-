@@ -54,7 +54,7 @@ export interface PlanDefinition {
   sortOrder: number;
 }
 
-const allFeaturesOn = (): PlanFeatures =>
+const _allFeaturesOn = (): PlanFeatures =>
   Object.fromEntries(FEATURE_KEYS.map((k) => [k, true])) as PlanFeatures;
 
 /**

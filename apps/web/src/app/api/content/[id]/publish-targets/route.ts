@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
 import { PublishTargetsRequestSchema } from "@ai-marketing-os/domain";
-import { resolveOrganizationId } from "@/lib/org";
-import { requirePublishableAccountIds } from "@/lib/social-gate";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { requirePublishableAccountIds } from "@/features/publishing/server/accounts";
 
 // POST /api/content/[id]/publish-targets — set the "Where do you want to
 // publish?" checklist for an existing asset (Feature 19). Upserts one
@@ -24,7 +25,7 @@ export async function POST(
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

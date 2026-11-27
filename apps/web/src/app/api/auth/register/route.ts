@@ -1,10 +1,11 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@ai-marketing-os/db";
-import { checkPassword, describePasswordProblem, hashPassword } from "@/lib/password";
-import { createWorkspaceForUser } from "@/lib/workspaces";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { withBodySizeLimit } from "@/lib/request-limits";
+import { checkPassword, describePasswordProblem, hashPassword } from "@/server/auth/password";
+import { createWorkspaceForUser } from "@/server/tenancy/workspaces";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
+import { withBodySizeLimit } from "@/server/security/request-limits";
 
 /**
  * POST /api/auth/register — create an account and its first workspace.
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
   if (!rl.allowed) return rateLimitResponse(rl.resetMs);
   let raw: unknown;
   try {
-    raw = await req.json();
+    raw = await readJson(req);
   } catch {
     return Response.json({ error: "INVALID_BODY", message: "Invalid JSON body." }, { status: 400 });
   }

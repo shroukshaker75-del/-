@@ -1,3 +1,4 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma, prisma } from "@ai-marketing-os/db";
 import { hasLLMProviderConfigured } from "@ai-marketing-os/ai";
@@ -8,12 +9,12 @@ import {
   type MediaEvidence,
   type MediaVideoPromptLayers,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { gatherContentEvidence } from "@/lib/content-evidence";
-import { enqueueMediaVideo } from "@/lib/media-queue";
-import { InsufficientCreditsError, toCreditExhaustedResponse } from "@/lib/ai-gateway";
-import { getCreditBalance, refundCredits, reserveCredits } from "@/lib/credits";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { gatherContentEvidence } from "@/features/content/server/evidence";
+import { enqueueMediaVideo } from "@/server/queues/media-queue";
+import { InsufficientCreditsError, toCreditExhaustedResponse } from "@/server/ai/ai-gateway";
+import { getCreditBalance, refundCredits, reserveCredits } from "@/server/ai/credits";
 import { CREDIT_COSTS } from "@ai-marketing-os/domain";
 
 // POST /api/media/video — request one video (asynchronous)
@@ -30,7 +31,7 @@ import { CREDIT_COSTS } from "@ai-marketing-os/domain";
 export async function POST(req: NextRequest) {
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

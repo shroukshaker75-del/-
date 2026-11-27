@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
+import { resolveOrganizationId } from "@/server/tenancy/org";
 
 // GET /api/strategy/:id/execution-plan — 30/60/90 Plan (Module 2)
 // Deterministic roadmap derived from the stored strategy: campaigns, channels,

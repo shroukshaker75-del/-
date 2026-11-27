@@ -8,7 +8,9 @@
     "generate": "prisma generate",
     "push": "prisma db push",
     "migrate": "prisma migrate dev",
-    "studio": "prisma studio"
+    "studio": "prisma studio",
+    "typecheck": "tsc --noEmit --incremental false -p tsconfig.json",
+    "lint": "eslint src"
   },
   "dependencies": {
     "@ai-marketing-os/domain": "workspace:*",

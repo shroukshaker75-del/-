@@ -1,8 +1,9 @@
+import { readJson } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@ai-marketing-os/db";
-import { resolveOrganizationId } from "@/lib/org";
-import { evaluateAutomations, type AutomationTrigger } from "@/lib/automations";
-import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { evaluateAutomations, type AutomationTrigger } from "@/features/automations/server/automations";
+import { checkRateLimit, rateLimitResponse } from "@/server/security/rate-limit";
 
 // POST /api/automations/:id/run — test a single rule.
 //
@@ -26,7 +27,7 @@ export async function POST(
     return NextResponse.json({ error: "Organization required" }, { status: 403 });
   }
 
-  const body = await req.json().catch(() => ({}));
+  const body = await readJson(req).catch(() => ({})) as { dryRun?: boolean };
   const dryRun = body?.dryRun !== false;
 
   const rule = await prisma.automationRule.findFirst({

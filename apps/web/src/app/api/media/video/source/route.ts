@@ -1,3 +1,4 @@
+import { readJson, readFormData } from "@/server/http/body";
 import { NextRequest, NextResponse } from "next/server";
 import * as path from "node:path";
 import { prisma } from "@ai-marketing-os/db";
@@ -7,9 +8,9 @@ import {
   SourceVideoRequestSchema,
   writeMediaFile,
 } from "@ai-marketing-os/domain";
-import { getBusinessBrain, brainMissingResponse } from "@/lib/business-brain";
-import { resolveOrganizationId } from "@/lib/org";
-import { enqueueSourceVideo } from "@/lib/source-video-queue";
+import { getBusinessBrain, brainMissingResponse } from "@/features/business-brain/server/brain";
+import { resolveOrganizationId } from "@/server/tenancy/org";
+import { enqueueSourceVideo } from "@/server/queues/source-video-queue";
 
 // POST /api/media/video/source — ingest an existing video for repurposing.
 //
@@ -59,7 +60,7 @@ export async function POST(req: NextRequest) {
   if (isMultipart) {
     let form: FormData;
     try {
-      form = await req.formData();
+      form = await readFormData(req);
     } catch {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
   // ─── YOUTUBE path (JSON) ───────────────────────────────────────────────────
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
+    rawBody = await readJson(req);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body — or upload a file instead" }, { status: 400 });
   }

@@ -292,7 +292,7 @@ export class InterviewEngine {
   }
 
   private async generateWrapUp(
-    parse: { facts: InterviewFacts },
+    _parse: { facts: InterviewFacts },
     _messages: InterviewMessage[],
   ): Promise<string> {
     return this.llm.generateText(buildWrapUpPrompt(), {
